@@ -14632,7 +14632,18 @@ do
             end
         end)
 
-        for _, obj in next, getgc_(true) do
+        local gcList = getgc_(true)
+        local t0 = tick()
+        local iter = 0
+        for _, obj in next, gcList do
+            iter = iter + 1
+            if iter % 2000 == 0 then
+                task.wait()
+                if tick() - t0 > 5 then
+                    K.Crumb("AC bypass: GC scan timeout, FireServer hook still active")
+                    return false
+                end
+            end
             if type(obj) ~= "function" or isexec_(obj) then continue end
             if iscc_ and iscc_(obj) then continue end
 
@@ -14679,15 +14690,17 @@ do
         return false
     end
 
-    if not findAndSilence() then
-        task.delay(3, function()
-            if not findAndSilence() then
-                if not hookedFS then
-                    K.Crumb("AC bypass: check function not found")
+    task.spawn(function()
+        if not findAndSilence() then
+            task.delay(3, function()
+                if not findAndSilence() then
+                    if not hookedFS then
+                        K.Crumb("AC bypass: check function not found")
+                    end
                 end
-            end
-        end)
-    end
+            end)
+        end
+    end)
 end
 
 --  The modules the decompiler lost (their bodies are `fn35(...) end` in
