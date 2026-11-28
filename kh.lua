@@ -12479,7 +12479,7 @@ do
         ["Auto Queue"] = "自動排隊",
         ["Auto Party"] = "自動組隊",
         ["Party Size"] = "隊伍人數",
-        ["Accounts running kh with this on, in the same server, party up by themselves. The lowest user ID leads and queues"] = "同一個伺服器裡開著這功能的 kh 帳號會自動組隊。UserId 最小的當隊長,由隊長排隊",
+        ["Accounts running kh with this on, in the same server, party up by themselves. The lowest user ID leads and queues. Auto queue waits up to 20 s for a full party"] = "同一個伺服器裡開著這功能的 kh 帳號會自動組隊。UserId 最小的當隊長,由隊長排隊。人數沒到時,自動排隊最多等 20 秒",
         ["Pause On Lost Streak"] = "連勝掉了先暫停匹配",
         ["Minimum Streak"] = "幾連勝以上才暫停",
         ["Auto Recover Streak"] = "自動恢復連勝",
@@ -46543,13 +46543,13 @@ local function fn35()
 	local replicatedStorage = cloneref(game:GetService("ReplicatedStorage"))
 	local http = cloneref(game:GetService("HttpService"))
 	local constants = tbl17.aS().Constants
+	local duelController = tbl17.aS().DuelController
 	local FOLDERS = { "kiciarebuild", "kiciarebuild/rivals", "kiciarebuild/rivals/online" }
 	local DIR = FOLDERS[#FOLDERS]
 	local STALE = 10 -- seconds without a write before an account counts as gone
 	local TICK = 1 -- one invite (or one accept) per second
 	local INVITE_AGAIN = 5 -- the same account at most this often
-	local WAIT_LIMIT = 30 -- stop holding auto queue for an account that never joins
-	local STARTUP = 8 -- give the other accounts time to report in
+	local WAIT_LIMIT = 20 -- queue anyway when the party is still not full after this long
 	local INVITE_DELAY = 3 -- no invites until the others had a chance to show up (avoids split parties)
 
 	local index2 = {}
@@ -46569,6 +46569,17 @@ local function fn35()
 
 	local function inLobby()
 		return not v102(constants, "IS_MATCHMAKING_SERVER")
+	end
+
+	-- in a match: in a match server until it is over, in the hub while in a duel
+	local function isBusy()
+		if not inLobby() then
+			return not workspace:GetAttribute("MatchmadeGameOver")
+		end
+		local ok, duel = v107(function()
+			return duelController:GetDuel(players.LocalPlayer)
+		end)
+		return ok and duel ~= nil
 	end
 
 	local function matchmakingRemote(name)
@@ -46669,7 +46680,6 @@ local function fn35()
 		return setmetatable({
 			_getConfig = getConfig,
 			_invitedAt = {},
-			_since = 0,
 			_streakHold = false,
 		}, index2)
 	end
@@ -46688,6 +46698,7 @@ local function fn35()
 			time = os.time(),
 			size = config.Size,
 			hold = arg._streakHold,
+			busy = isBusy(),
 			leader = partyLeader,
 		})
 		if ok then
@@ -46700,7 +46711,18 @@ local function fn35()
 			arg._startedAt = nil
 			arg._plan = nil
 			arg._records = nil
+			arg._since = nil
+			arg._signature = nil
 			call("delfile", filePath(players.LocalPlayer.UserId))
+		end
+	end
+
+	-- the wait for a full party restarts on every join or leave, and only runs between matches
+	index2._Track = function(arg, count, partyLeader, busy)
+		local signature = count .. "/" .. partyLeader .. "/" .. tostring(arg._plan and arg._plan.size)
+		if busy or signature ~= arg._signature then
+			arg._signature = signature
+			arg._since = os.clock()
 		end
 	end
 
@@ -46728,17 +46750,11 @@ local function fn35()
 		arg._records = records
 		arg._plan = plan
 
-		if plan == nil then
-			return
-		end
+		local busy = isBusy()
+		arg:_Track(count, partyLeader, busy)
 
-		local signature = table.concat(plan.group, ",")
-		if signature ~= arg._signature then
-			arg._signature = signature
-			arg._since = clock
-		end
-
-		if not inLobby() then
+		-- no inviting or accepting during a match; it happens once the match is over
+		if plan == nil or busy then
 			return
 		end
 
@@ -46752,7 +46768,7 @@ local function fn35()
 			-- one invite per tick, whoever has waited longest
 			local pick, pickedAt = nil, nil
 			for _, id in plan.group do
-				if id ~= myId and not party[id] then
+				if id ~= myId and not party[id] and not records[id].busy then
 					local at = arg._invitedAt[id] or -math.huge
 					if clock - at >= INVITE_AGAIN and (pick == nil or at < pickedAt) then
 						pick, pickedAt = id, at
@@ -46784,36 +46800,38 @@ local function fn35()
 		end
 
 		local myId = players.LocalPlayer.UserId
-		local party, _, partyLeader = readParty(arg._controller)
+		local party, count, partyLeader = readParty(arg._controller)
 
 		-- only the leader queues
 		if partyLeader ~= 0 and partyLeader ~= myId then
 			return true, false
 		end
 
-		local plan = arg._plan
+		if arg._since == nil then
+			return true, false
+		end
 
-		if inLobby() then
-			local clock = os.clock()
-			if arg._startedAt == nil or clock - arg._startedAt < STARTUP then
-				return true, false
-			end
-			if plan ~= nil and clock - arg._since < WAIT_LIMIT then
-				if plan.leader == myId then
-					for _, id in plan.group do
-						if id ~= myId and not party[id] then
-							return true, true
-						end
-					end
-				elseif table.find(plan.group, myId) then
-					return true, false
-				end
-			end
+		-- notice a drop right away, not only on the next tick
+		local busy = isBusy()
+		arg:_Track(count, partyLeader, busy)
+
+		local plan = arg._plan
+		local waiting = busy or os.clock() - arg._since < WAIT_LIMIT
+		local leading = partyLeader == myId or (plan ~= nil and plan.leader == myId)
+
+		if not leading then
+			-- expected in the party but not in it yet
+			return waiting and plan ~= nil and table.find(plan.group, myId) ~= nil, false
+		end
+
+		local size = plan ~= nil and plan.size or math.clamp(tonumber(config.Size) or 5, 2, 5)
+		if waiting and math.max(count, 1) < size then
+			return true, true
 		end
 
 		-- a party member still has a lost streak to recover
 		local records = arg._records
-		if partyLeader == myId and records ~= nil then
+		if records ~= nil then
 			for id in party do
 				local record = records[id]
 				if id ~= myId and record ~= nil and record.hold == true then
@@ -74838,7 +74856,7 @@ return ht.c
 end
 end
 do -- hU
-local function fn35()local I= tbl17 .hT(); tbl17 .aE();return function(l)local W=l:AddSection({Title="Auto Queue",Side="left"});W:AddToggle({Label="Enabled",Config={"AutoQueue","Enabled"}});W:AddDropdown({Label="Queue",Options=I,Config={"AutoQueue","Queue"}});W:AddToggle({Label="Pause On Lost Streak",Tooltip="Stops auto queue while a lost win streak can still be recovered",Config={"AutoQueue","PauseOnLostStreak"}});W:AddSlider({Label="Minimum Streak",Min=1,Max=200,Step=1,Config={"AutoQueue","MinStreak"}});W:AddToggle({Label="Auto Recover Streak",Tooltip="Needs Pause On Lost Streak. Spends Weapon Keys to recover, and keeps playing if keys are short or over your limit. Never buys keys",Config={"AutoQueue","AutoRecover"}});W:AddSlider({Label="Max Key Cost",Min=5,Max=1000,Step=5,Config={"AutoQueue","MaxRecoverCost"}});local P=l:AddSection({Title="Auto Party",Side="left"});P:AddToggle({Label="Enabled",Tooltip="Accounts running kh with this on, in the same server, party up by themselves. The lowest user ID leads and queues",Config={"AutoParty","Enabled"}});P:AddSlider({Label="Party Size",Min=2,Max=5,Step=1,Config={"AutoParty","Size"}});end;end
+local function fn35()local I= tbl17 .hT(); tbl17 .aE();return function(l)local W=l:AddSection({Title="Auto Queue",Side="left"});W:AddToggle({Label="Enabled",Config={"AutoQueue","Enabled"}});W:AddDropdown({Label="Queue",Options=I,Config={"AutoQueue","Queue"}});W:AddToggle({Label="Pause On Lost Streak",Tooltip="Stops auto queue while a lost win streak can still be recovered",Config={"AutoQueue","PauseOnLostStreak"}});W:AddSlider({Label="Minimum Streak",Min=1,Max=200,Step=1,Config={"AutoQueue","MinStreak"}});W:AddToggle({Label="Auto Recover Streak",Tooltip="Needs Pause On Lost Streak. Spends Weapon Keys to recover, and keeps playing if keys are short or over your limit. Never buys keys",Config={"AutoQueue","AutoRecover"}});W:AddSlider({Label="Max Key Cost",Min=5,Max=1000,Step=5,Config={"AutoQueue","MaxRecoverCost"}});local P=l:AddSection({Title="Auto Party",Side="left"});P:AddToggle({Label="Enabled",Tooltip="Accounts running kh with this on, in the same server, party up by themselves. The lowest user ID leads and queues. Auto queue waits up to 20 s for a full party",Config={"AutoParty","Enabled"}});P:AddSlider({Label="Party Size",Min=2,Max=5,Step=1,Config={"AutoParty","Size"}});end;end
 
 tbl17.hU = function()
 local hu = tbl17.cache.hU
