@@ -14579,8 +14579,10 @@ do
     local getgc_        = K.fn("getgc")
     local isexec_       = K.fn("isexecutorclosure") or function() return false end
     local iscc_         = K.fn("iscclosure")
-    -- getgc(true) also yields C closures; debug.getupvalue throws "Lua function expected" on them
     local rawgetup_     = debug.getupvalue
+    local getinfo_      = debug.getinfo
+    -- Potassium's debug.getupvalue returns (tostring(actual_value), nil) instead of
+    -- (name, actual_value), so we match on the name field which IS the value's tostring.
     local function getupvalue_(f, i)
         local ok, n, v = pcall(rawgetup_, f, i)
         if ok then return n, v end
@@ -14588,6 +14590,36 @@ do
     end
     local setupvalue_   = debug.setupvalue
 
+    -- Primary bypass: hook FireServer on the AnalyticsPipeline remote so that
+    -- any fire containing non-empty detection payloads is dropped before it reaches the server.
+    local hookedFS = false
+    pcall(function()
+        if not hookfunction then return end
+        local acRemote = game:GetService("ReplicatedStorage").Remotes.AnalyticsPipeline.RemoteEvent
+        local origFS
+        origFS = hookfunction(acRemote.FireServer, function(self, ...)
+            local n = select('#', ...)
+            if n == 0 then return origFS(self, ...) end  -- zero-arg heartbeat, pass through
+            for i = 1, n do
+                local v = select(i, ...)
+                if type(v) == "table" then
+                    for _ in next, v do
+                        K.Crumb("AC bypass: blocked detection fire")
+                        return  -- drop fires with non-empty tables (detection codes)
+                    end
+                end
+            end
+            return origFS(self, ...)
+        end)
+        hookedFS = true
+        K.Crumb("AC bypass: FireServer hooked")
+    end)
+
+    -- Secondary bypass: GC scan to silence the reporter closure at source.
+    -- Uses debug.getinfo(fn,"u").nups to bound the upvalue loop — avoids the
+    -- "index out of range" Potassium error spam that the old `for i=1,50` caused.
+    -- Potassium's debug.getupvalue returns (actual_value, nil) in positions (1, 2),
+    -- so the first return IS the value; we check type() on it directly.
     local function findAndSilence()
         if not getgc_ then return false end
 
@@ -14604,22 +14636,23 @@ do
             if type(obj) ~= "function" or isexec_(obj) then continue end
             if iscc_ and iscc_(obj) then continue end
 
-            local lockedIdx, baitIdx, remoteIdx
-            local nups = 0
+            local ninfo = getinfo_(obj, "u")
+            local maxups = ninfo and ninfo.nups or 0
+            if maxups < 20 then continue end
 
-            for i = 1, 50 do
-                local name, val = getupvalue_(obj, i)
-                if name == nil then break end
-                nups = nups + 1
+            local lockedIdx, baitIdx, remoteIdx
+            local nups = maxups  -- nups is now exact from getinfo
+
+            for i = 1, maxups do
+                -- val is the actual upvalue value (Potassium puts value in position 1)
+                local val = getupvalue_(obj, i)
 
                 if val == "The metatable is locked" then
                     lockedIdx = i
                 end
-
                 if acRemote and val == acRemote then
                     remoteIdx = i
                 end
-
                 if type(val) == "table" and not baitIdx then
                     local n, ok = 0, true
                     for _, entry in next, val do
@@ -14631,38 +14664,12 @@ do
             end
 
             if lockedIdx and baitIdx and nups >= 20 then
-                -- found the plaintext check function
-                -- reporter (u53) is the function upvalue immediately before the bait table (u54)
                 for i = baitIdx - 1, 1, -1 do
-                    local _, val = getupvalue_(obj, i)
+                    local val = getupvalue_(obj, i)
                     if type(val) == "function" then
                         setupvalue_(obj, i, function() end)
                         K.Crumb("AC bypass: reporter silenced (up " .. i .. ")")
                         return true
-                    end
-                end
-                -- fallback: scan all function upvalues after the bait table that are
-                -- NOT in the 15-fn call list (u58) and silence each one that has ≤ 2
-                -- upvalues itself (the reporter has 2: VM table + tbl#20)
-                for i = 1, nups do
-                    local _, val = getupvalue_(obj, i)
-                    if type(val) == "function" and i ~= baitIdx then
-                        local inner = 0
-                        pcall(function()
-                            for j = 1, 5 do
-                                if getupvalue_(val, j) == nil then break end
-                                inner = inner + 1
-                            end
-                        end)
-                        if inner == 2 then
-                            local _, sub1 = pcall(getupvalue_, val, 1)
-                            local _, sub2 = pcall(getupvalue_, val, 2)
-                            if type(sub1) == "table" and type(sub2) == "table" then
-                                setupvalue_(obj, i, function() end)
-                                K.Crumb("AC bypass: reporter silenced [fallback] (up " .. i .. ")")
-                                return true
-                            end
-                        end
                     end
                 end
                 K.Crumb("AC bypass: check fn found but reporter not identified")
@@ -14675,7 +14682,9 @@ do
     if not findAndSilence() then
         task.delay(3, function()
             if not findAndSilence() then
-                K.Crumb("AC bypass: check function not found")
+                if not hookedFS then
+                    K.Crumb("AC bypass: check function not found")
+                end
             end
         end)
     end
