@@ -74436,7 +74436,7 @@ return ht.c
 end
 end
 do -- hU
-local function fn35()local I= tbl17 .hT(); tbl17 .aE();return function(l)local W=l:AddSection({Title="Auto Queue",Side="left"});W:AddToggle({Label="Enabled",Config={"AutoQueue","Enabled"}});W:AddDropdown({Label="Queue",Options=I,Config={"AutoQueue","Queue"}});W:AddToggle({Label="Pause On Lost Streak",Tooltip="Stops auto queue while a lost win streak can still be recovered",Config={"AutoQueue","PauseOnLostStreak"}});W:AddSlider({Label="Minimum Streak",Min=1,Max=200,Step=1,Config={"AutoQueue","MinStreak"}});W:AddToggle({Label="Auto Recover Streak",Tooltip="Needs Pause On Lost Streak. Spends Weapon Keys to recover, and keeps playing if keys are short or over your limit. Never buys keys",Config={"AutoQueue","AutoRecover"}});W:AddSlider({Label="Max Key Cost",Min=5,Max=100,Step=5,Config={"AutoQueue","MaxRecoverCost"}});end;end
+local function fn35()local I= tbl17 .hT(); tbl17 .aE();return function(l)local W=l:AddSection({Title="Auto Queue",Side="left"});W:AddToggle({Label="Enabled",Config={"AutoQueue","Enabled"}});W:AddDropdown({Label="Queue",Options=I,Config={"AutoQueue","Queue"}});W:AddToggle({Label="Pause On Lost Streak",Tooltip="Stops auto queue while a lost win streak can still be recovered",Config={"AutoQueue","PauseOnLostStreak"}});W:AddSlider({Label="Minimum Streak",Min=1,Max=200,Step=1,Config={"AutoQueue","MinStreak"}});W:AddToggle({Label="Auto Recover Streak",Tooltip="Needs Pause On Lost Streak. Spends Weapon Keys to recover, and keeps playing if keys are short or over your limit. Never buys keys",Config={"AutoQueue","AutoRecover"}});W:AddSlider({Label="Max Key Cost",Min=5,Max=1000,Step=5,Config={"AutoQueue","MaxRecoverCost"}});end;end
 
 tbl17.hU = function()
 local hu = tbl17.cache.hU
