@@ -12477,6 +12477,19 @@ do
         ["Auto Pickup"] = "自動撿取",
         ["Pickup Types"] = "撿取類型",
         ["Auto Queue"] = "自動排隊",
+        ["Pause On Lost Streak"] = "連勝掉了先暫停匹配",
+        ["Minimum Streak"] = "幾連勝以上才暫停",
+        ["Auto Recover Streak"] = "自動恢復連勝",
+        ["Max Key Cost"] = "最多花幾把鑰匙",
+        ["Stops auto queue while a lost win streak can still be recovered"] = "掉掉的連勝還能恢復時,先停止自動排隊",
+        ["Needs Pause On Lost Streak. Spends Weapon Keys to recover, then queues again. Never buys keys"] = "要先開「連勝掉了先暫停匹配」。花武器鑰匙恢復連勝後再繼續排隊,不會幫你買鑰匙",
+        ["Auto Queue paused, lost win streak: "] = "自動排隊已暫停,掉了的連勝:",
+        ["Streak recovery failed, recover it yourself: "] = "恢復連勝失敗,請自己恢復:",
+        ["Cannot read the recovery price, lost win streak: "] = "讀不到恢復價格,掉了的連勝:",
+        ["Recovery costs more than your limit, keys needed: "] = "恢復費用超過你的上限,需要鑰匙:",
+        ["Not enough Weapon Keys to recover, keys needed: "] = "武器鑰匙不夠恢復,需要:",
+        ["Cannot send the recovery, lost win streak: "] = "送不出恢復請求,掉了的連勝:",
+        ["Recovering lost win streak: "] = "正在恢復連勝:",
         ["Queue"] = "排隊模式",
         ["Auto Respawn"] = "自動重生",
         ["Auto Map Vote"] = "自動投票選地圖",
@@ -32083,7 +32096,7 @@ break
 end
 end
 end
-if not isDetection then
+if not isDetection and not (arg3 and arg3.Important) then
 return
 end
 if K.L10N then arg2 = K.L10N.parts(arg2) end
@@ -34490,7 +34503,7 @@ return bc.c
 end
 end
 do -- bd
-local function fn35() tbl17 .o();local I= tbl17 .i().atomic;return{AutoPickupDrops={Enabled=false,Types=I({})},AutoRespawn={Enabled=false},AntiKatana={Enabled=true},RivalsHelper={Leaderboard=false,Hud=false,HidePlayers="",PlayerAlerts=false,WatchList="",WebhookUrl="",StreakAlerts=false,StreakThreshold=1000,LeaderboardX=-1,LeaderboardY=-1,HudX=-1,HudY=-1},SubspaceTripmines={AutoTrigger=false,TeamTrigger=false},AutoQueue={Enabled=false,Queue="1v1"},AutoVote={Enabled=false,Maps=I({})},AutoBan={Enabled=false,FirstWeapons=I({}),SecondWeapons=I({})},AutoLoadout={Enabled=false,PerMap=false,MultipleLoadouts=false,Loadouts=I({})},HackerDetector={Enabled=false,Notify=false,Color=Color3.fromRGB(250,170,70)},ModDetector={Enabled=false,Moderators=I({}),ModFriends=I({}),Color=Color3.fromRGB(250,170,70)}};end
+local function fn35() tbl17 .o();local I= tbl17 .i().atomic;return{AutoPickupDrops={Enabled=false,Types=I({})},AutoRespawn={Enabled=false},AntiKatana={Enabled=true},RivalsHelper={Leaderboard=false,Hud=false,HidePlayers="",PlayerAlerts=false,WatchList="",WebhookUrl="",StreakAlerts=false,StreakThreshold=1000,LeaderboardX=-1,LeaderboardY=-1,HudX=-1,HudY=-1},SubspaceTripmines={AutoTrigger=false,TeamTrigger=false},AutoQueue={Enabled=false,Queue="1v1",PauseOnLostStreak=false,MinStreak=10,AutoRecover=false,MaxRecoverCost=20},AutoVote={Enabled=false,Maps=I({})},AutoBan={Enabled=false,FirstWeapons=I({}),SecondWeapons=I({})},AutoLoadout={Enabled=false,PerMap=false,MultipleLoadouts=false,Loadouts=I({})},HackerDetector={Enabled=false,Notify=false,Color=Color3.fromRGB(250,170,70)},ModDetector={Enabled=false,Moderators=I({}),ModFriends=I({}),Color=Color3.fromRGB(250,170,70)}};end
 
 tbl17.bd = function()
 local bd = tbl17.cache.bd
@@ -46570,12 +46583,257 @@ arg._pendingQueueName = nil
 v107(task.cancel, pendingQueueTask)
 end
 
+	-- Auto Queue: stay out of the queue while a lost win streak can still be recovered
+	local replicatedStorage = cloneref(game:GetService("ReplicatedStorage"))
+	local playerDataController = tbl17.aS().PlayerDataController
+	local serverOsTime = tbl17.aS().ServerOsTime
+	local STREAK_RETRY, STREAK_TRIES = 20, 3
+
+	local function streakData()
+		local currentData = playerDataController and v102(playerDataController, "CurrentData")
+		if currentData == nil then
+			return nil
+		end
+		-- the player spoofer swaps Data for a proxy; K.RawPlayerData is the real table behind it
+		return currentData, K.RawPlayerData or v102(currentData, "Data")
+	end
+
+	local function streakNow()
+		local ok, now = v107(function()
+			return v119(serverOsTime.Get, serverOsTime)
+		end)
+		return ok and type(now) == "number" and now or os.time()
+	end
+
+	local function streakSignature(entry)
+		return tostring(entry.Value) .. ":" .. tostring(entry.ConsecutiveRecoveries)
+	end
+
+	local function countSignature(list, signature)
+		local n = 0
+		for _, entry in pairs(list) do
+			if type(entry) == "table" and streakSignature(entry) == signature then
+				n = n + 1
+			end
+		end
+		return n
+	end
+
+	-- the biggest still recoverable streak that is at least `minimum`
+	local function findStreak(list, minimum)
+		local now = streakNow()
+		local bestKey, best, bestValue
+		for key, entry in pairs(list) do
+			if type(entry) == "table" then
+				local value = tonumber(entry.Value) or 0
+				local expires = tonumber(entry.ExpirationTime)
+				if value >= minimum and (expires == nil or expires > now) and (best == nil or value > bestValue) then
+					bestKey, best, bestValue = key, entry, value
+				end
+			end
+		end
+		return bestKey, best, bestValue
+	end
+
+	-- the game's own price; nil (never spend) when it cannot be read
+	local function recoverCost(consecutive)
+		local ok, cost = v107(function()
+			local library = require(replicatedStorage:FindFirstChild("Modules"):FindFirstChild("LootLibrary"))
+			return v119(library.GetRecoverStreakCost, library, consecutive)
+		end)
+		if ok and type(cost) == "number" then
+			return cost
+		end
+		return nil
+	end
+
+	local function recoverRemote()
+		local remotes = replicatedStorage:FindFirstChild("Remotes")
+		local data = remotes and remotes:FindFirstChild("Data")
+		local remote = data and data:FindFirstChild("RecoverStreak")
+		return remote and cloneref(remote)
+	end
+
+	index2._DismissStreakNotice = function(arg)
+		local popup = arg._streakPopup
+		arg._streakPopup = nil
+		arg._streakNoticeId = nil
+		if popup ~= nil then
+			v107(function()
+				popup:Dismiss()
+			end)
+		end
+	end
+
+	index2._StreakNotice = function(arg, text, number)
+		local id = text .. tostring(number)
+		if arg._streakNoticeId == id then
+			return
+		end
+		arg:_DismissStreakNotice()
+		local ok, popup = v107(function()
+			return tbl17.aB().get():Notify(
+				{ { Text = text }, { Text = tostring(number), Accent = true } },
+				{ Important = true, Lifetime = 1e9 }
+			)
+		end)
+		if ok then
+			arg._streakNoticeId = id
+			arg._streakPopup = popup
+		end
+	end
+
+	index2._ReleaseStreakHold = function(arg)
+		local timer = arg._streakTimer
+		arg._streakTimer = nil
+		if timer ~= nil then
+			v107(task.cancel, timer)
+		end
+		arg:_DismissStreakNotice()
+	end
+
+	index2._ScheduleStreakCheck = function(arg)
+		if arg._streakTimer ~= nil then
+			return
+		end
+		arg._streakTimer = task.delay(5, function()
+			arg._streakTimer = nil
+			arg:Force()
+		end)
+	end
+
+	-- re-check the moment the game changes the stored streaks (they can arrive after the duel ends)
+	index2._WatchStreaks = function(arg, currentData)
+		if arg._watchedData == currentData then
+			return
+		end
+		local old = arg._streakConnection
+		arg._streakConnection = nil
+		if old ~= nil then
+			v107(function()
+				old:Disconnect()
+			end)
+		end
+		local ok, connection = v107(function()
+			local signal = v119(currentData.GetDataChangedSignal, currentData, "StoredStreaks")
+			return v122(signal, function()
+				task.defer(function()
+					arg:Force()
+				end)
+			end)
+		end)
+		if ok then
+			arg._watchedData = currentData
+			arg._streakConnection = connection
+		end
+	end
+
+	-- true while auto queue has to stay paused; may send one recovery request
+	index2._CheckStreakHold = function(arg)
+		local config = v120.Data.AutoQueue
+
+		if not config.PauseOnLostStreak then
+			arg:_ReleaseStreakHold()
+			return false
+		end
+
+		local currentData, data = streakData()
+
+		if currentData == nil or data == nil then
+			arg:_ScheduleStreakCheck()
+			return true
+		end
+
+		arg:_WatchStreaks(currentData)
+		local list = data.StoredStreaks
+
+		if type(list) ~= "table" then
+			arg:_ReleaseStreakHold()
+			return false
+		end
+
+		local recoveries = arg._recoveries
+
+		-- a request whose streak left the list went through
+		for signature, record in pairs(recoveries) do
+			if countSignature(list, signature) < record.count then
+				recoveries[signature] = nil
+			end
+		end
+
+		local key, entry, value = findStreak(list, tonumber(config.MinStreak) or 10)
+
+		if entry == nil then
+			arg:_ReleaseStreakHold()
+			return false
+		end
+
+		arg:_ScheduleStreakCheck()
+
+		if not config.AutoRecover then
+			arg:_StreakNotice("Auto Queue paused, lost win streak: ", value)
+			return true
+		end
+
+		local signature = streakSignature(entry)
+		local record = recoveries[signature]
+		local clock = os.clock()
+
+		-- one request at a time
+		for _, other in pairs(recoveries) do
+			if clock - other.sentAt < STREAK_RETRY then
+				return true
+			end
+		end
+
+		if record ~= nil and record.tries >= STREAK_TRIES then
+			arg:_StreakNotice("Streak recovery failed, recover it yourself: ", value)
+			return true
+		end
+
+		local cost = recoverCost(tonumber(entry.ConsecutiveRecoveries) or 0)
+
+		if cost == nil then
+			arg:_StreakNotice("Cannot read the recovery price, lost win streak: ", value)
+			return true
+		end
+
+		if cost > (tonumber(config.MaxRecoverCost) or 20) then
+			arg:_StreakNotice("Recovery costs more than your limit, keys needed: ", cost)
+			return true
+		end
+
+		local keys = tonumber(data.WeaponKeys)
+
+		if keys == nil or keys < cost then
+			arg:_StreakNotice("Not enough Weapon Keys to recover, keys needed: ", cost)
+			return true
+		end
+
+		local remote = recoverRemote()
+
+		if remote == nil then
+			arg:_StreakNotice("Cannot send the recovery, lost win streak: ", value)
+			return true
+		end
+
+		recoveries[signature] = {
+			count = countSignature(list, signature),
+			sentAt = clock,
+			tries = (record and record.tries or 0) + 1,
+		}
+		arg:_StreakNotice("Recovering lost win streak: ", value)
+		fireServer(remote, key)
+		return true
+	end
+
 index2.new = function()
 local v123 = v116.new()
 
 return setmetatable({
 _errorReporter = v123,
 _trove = v118.new("auto_queue"),
+_recoveries = {},
 _arcadeTeleportDebounce = v115.new(5, function(arg)
 v123:ReportResult(fn37(arg))
 end),
@@ -46583,6 +46841,13 @@ end),
 end
 
 index2.Destroy = function(arg)
+arg._destroyed = true
+arg:_ReleaseStreakHold()
+if arg._streakConnection ~= nil then
+v107(function()
+arg._streakConnection:Disconnect()
+end)
+end
 fn39(arg)
 arg._errorReporter:Destroy()
 arg._trove:Destroy()
@@ -46602,6 +46867,12 @@ end)
 trove:Connect(v120:GetPropertyChangedSignal({ "AutoQueue", "Queue" }), function()
 arg:Force()
 end)
+
+for _, key in { "PauseOnLostStreak", "MinStreak", "AutoRecover", "MaxRecoverCost" } do
+trove:Connect(v120:GetPropertyChangedSignal({ "AutoQueue", key }), function()
+arg:Force()
+end)
+end
 
 local IsInDuel = v121.encode("IsInDuel")
 local Status = v121.encode("Status")
@@ -46659,12 +46930,18 @@ return
 end
 
 if arg._pendingQueueTask == nil then
-arg._pendingQueueTask = task.delay(v86[63], function()
+-- give the lost streak a moment to arrive before queueing
+arg._pendingQueueTask = task.delay(v120.Data.AutoQueue.PauseOnLostStreak and 3 or v86[63], function()
 arg._pendingQueueTask = nil
 arg._pendingQueueName = nil
 if not v120.Data.AutoQueue.Enabled or v120.Data.AutoQueue.Queue ~= pendingQueueName or fn36() ~= nil then
 return
 end
+local ok, held = v107(arg._CheckStreakHold, arg)
+if ok and held then
+return
+end
+arg._autoQueued = pendingQueueName
 v119(matchmakingController.QueueInto, matchmakingController, pendingQueueName)
 end)
 
@@ -46673,8 +46950,24 @@ end
 end
 
 index2.Force = function(arg)
+if arg._destroyed then
+return
+end
 if not v120.Data.AutoQueue.Enabled then
 fn39(arg)
+arg:_ReleaseStreakHold()
+return
+end
+local ok, held = v107(arg._CheckStreakHold, arg)
+if not ok then
+arg._errorReporter:ReportResult(v117.err("AutoQueue", "streak_check", tostring(held)))
+elseif held then
+fn39(arg)
+-- only leave a queue this module joined, never one the player picked
+if arg._autoQueued ~= nil and fn36() == arg._autoQueued then
+arg._autoQueued = nil
+v119(matchmakingController.LeaveQueue, matchmakingController)
+end
 return
 end
 arg:ForceQueue(v120.Data.AutoQueue.Queue)
@@ -49035,6 +49328,7 @@ end,
 }))
 
 arg._restore = { Current = arg2, Inner = arg3 }
+K.RawPlayerData = arg3
 end
 
 index2._Revert = function(arg)
@@ -49044,6 +49338,7 @@ return
 end
 arg._restore = nil
 v103(restore.Current, "Data", restore.Inner)
+K.RawPlayerData = nil
 end
 
 index2.Set = function(arg, arg2, arg3)
@@ -74115,7 +74410,7 @@ return ht.c
 end
 end
 do -- hU
-local function fn35()local I= tbl17 .hT(); tbl17 .aE();return function(l)local W=l:AddSection({Title="Auto Queue",Side="left"});W:AddToggle({Label="Enabled",Config={"AutoQueue","Enabled"}});W:AddDropdown({Label="Queue",Options=I,Config={"AutoQueue","Queue"}});end;end
+local function fn35()local I= tbl17 .hT(); tbl17 .aE();return function(l)local W=l:AddSection({Title="Auto Queue",Side="left"});W:AddToggle({Label="Enabled",Config={"AutoQueue","Enabled"}});W:AddDropdown({Label="Queue",Options=I,Config={"AutoQueue","Queue"}});W:AddToggle({Label="Pause On Lost Streak",Tooltip="Stops auto queue while a lost win streak can still be recovered",Config={"AutoQueue","PauseOnLostStreak"}});W:AddSlider({Label="Minimum Streak",Min=1,Max=200,Step=1,Config={"AutoQueue","MinStreak"}});W:AddToggle({Label="Auto Recover Streak",Tooltip="Needs Pause On Lost Streak. Spends Weapon Keys to recover, then queues again. Never buys keys",Config={"AutoQueue","AutoRecover"}});W:AddSlider({Label="Max Key Cost",Min=5,Max=100,Step=5,Config={"AutoQueue","MaxRecoverCost"}});end;end
 
 tbl17.hU = function()
 local hu = tbl17.cache.hU
