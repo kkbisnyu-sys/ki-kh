@@ -12482,12 +12482,14 @@ do
         ["Auto Recover Streak"] = "自動恢復連勝",
         ["Max Key Cost"] = "最多花幾把鑰匙",
         ["Stops auto queue while a lost win streak can still be recovered"] = "掉掉的連勝還能恢復時,先停止自動排隊",
-        ["Needs Pause On Lost Streak. Spends Weapon Keys to recover, then queues again. Never buys keys"] = "要先開「連勝掉了先暫停匹配」。花武器鑰匙恢復連勝後再繼續排隊,不會幫你買鑰匙",
+        ["Needs Pause On Lost Streak. Spends Weapon Keys to recover, and keeps playing if keys are short or over your limit. Never buys keys"] = "要先開「連勝掉了先暫停匹配」。花武器鑰匙恢復連勝;鑰匙不夠或超過上限就繼續打,不會幫你買鑰匙",
         ["Auto Queue paused, lost win streak: "] = "自動排隊已暫停,掉了的連勝:",
         ["Streak recovery failed, recover it yourself: "] = "恢復連勝失敗,請自己恢復:",
         ["Cannot read the recovery price, lost win streak: "] = "讀不到恢復價格,掉了的連勝:",
-        ["Recovery costs more than your limit, keys needed: "] = "恢復費用超過你的上限,需要鑰匙:",
-        ["Not enough Weapon Keys to recover, keys needed: "] = "武器鑰匙不夠恢復,需要:",
+        ["Recovery costs more than your limit, playing on, keys needed: "] = "恢復費用超過你的上限,先繼續打,需要鑰匙:",
+        ["Current streak is not smaller, lost streak left alone: "] = "目前連勝沒有比較小,不恢復這筆:",
+        ["Cannot read your Weapon Keys, lost win streak: "] = "讀不到武器鑰匙數量,掉了的連勝:",
+        ["Not enough Weapon Keys, playing on, keys needed: "] = "武器鑰匙不夠恢復,先繼續打,需要:",
         ["Cannot send the recovery, lost win streak: "] = "送不出恢復請求,掉了的連勝:",
         ["Recovering lost win streak: "] = "正在恢復連勝:",
         ["Queue"] = "排隊模式",
@@ -46683,6 +46685,21 @@ end
 		end
 	end
 
+	-- nothing can be recovered right now: say so once and let auto queue carry on
+	index2._PlayOn = function(arg, text, number)
+		arg:_ReleaseStreakHold()
+		local id = text .. tostring(number)
+		if not arg._playOnShown[id] then
+			arg._playOnShown[id] = v107(function()
+				tbl17.aB().get():Notify(
+					{ { Text = text }, { Text = tostring(number), Accent = true } },
+					{ Important = true, Lifetime = 8 }
+				)
+			end)
+		end
+		return false
+	end
+
 	index2._ReleaseStreakHold = function(arg)
 		local timer = arg._streakTimer
 		arg._streakTimer = nil
@@ -46786,6 +46803,11 @@ end
 			end
 		end
 
+		-- recovering a streak no bigger than the running one gains nothing
+		if value <= (tonumber(data.StatisticDuelsWinStreak) or 0) then
+			return arg:_PlayOn("Current streak is not smaller, lost streak left alone: ", value)
+		end
+
 		if record ~= nil and record.tries >= STREAK_TRIES then
 			arg:_StreakNotice("Streak recovery failed, recover it yourself: ", value)
 			return true
@@ -46799,15 +46821,18 @@ end
 		end
 
 		if cost > (tonumber(config.MaxRecoverCost) or 20) then
-			arg:_StreakNotice("Recovery costs more than your limit, keys needed: ", cost)
-			return true
+			return arg:_PlayOn("Recovery costs more than your limit, playing on, keys needed: ", cost)
 		end
 
 		local keys = tonumber(data.WeaponKeys)
 
-		if keys == nil or keys < cost then
-			arg:_StreakNotice("Not enough Weapon Keys to recover, keys needed: ", cost)
+		if keys == nil then
+			arg:_StreakNotice("Cannot read your Weapon Keys, lost win streak: ", value)
 			return true
+		end
+
+		if keys < cost then
+			return arg:_PlayOn("Not enough Weapon Keys, playing on, keys needed: ", cost)
 		end
 
 		local remote = recoverRemote()
@@ -46834,6 +46859,7 @@ return setmetatable({
 _errorReporter = v123,
 _trove = v118.new("auto_queue"),
 _recoveries = {},
+_playOnShown = {},
 _arcadeTeleportDebounce = v115.new(5, function(arg)
 v123:ReportResult(fn37(arg))
 end),
@@ -74410,7 +74436,7 @@ return ht.c
 end
 end
 do -- hU
-local function fn35()local I= tbl17 .hT(); tbl17 .aE();return function(l)local W=l:AddSection({Title="Auto Queue",Side="left"});W:AddToggle({Label="Enabled",Config={"AutoQueue","Enabled"}});W:AddDropdown({Label="Queue",Options=I,Config={"AutoQueue","Queue"}});W:AddToggle({Label="Pause On Lost Streak",Tooltip="Stops auto queue while a lost win streak can still be recovered",Config={"AutoQueue","PauseOnLostStreak"}});W:AddSlider({Label="Minimum Streak",Min=1,Max=200,Step=1,Config={"AutoQueue","MinStreak"}});W:AddToggle({Label="Auto Recover Streak",Tooltip="Needs Pause On Lost Streak. Spends Weapon Keys to recover, then queues again. Never buys keys",Config={"AutoQueue","AutoRecover"}});W:AddSlider({Label="Max Key Cost",Min=5,Max=100,Step=5,Config={"AutoQueue","MaxRecoverCost"}});end;end
+local function fn35()local I= tbl17 .hT(); tbl17 .aE();return function(l)local W=l:AddSection({Title="Auto Queue",Side="left"});W:AddToggle({Label="Enabled",Config={"AutoQueue","Enabled"}});W:AddDropdown({Label="Queue",Options=I,Config={"AutoQueue","Queue"}});W:AddToggle({Label="Pause On Lost Streak",Tooltip="Stops auto queue while a lost win streak can still be recovered",Config={"AutoQueue","PauseOnLostStreak"}});W:AddSlider({Label="Minimum Streak",Min=1,Max=200,Step=1,Config={"AutoQueue","MinStreak"}});W:AddToggle({Label="Auto Recover Streak",Tooltip="Needs Pause On Lost Streak. Spends Weapon Keys to recover, and keeps playing if keys are short or over your limit. Never buys keys",Config={"AutoQueue","AutoRecover"}});W:AddSlider({Label="Max Key Cost",Min=5,Max=100,Step=5,Config={"AutoQueue","MaxRecoverCost"}});end;end
 
 tbl17.hU = function()
 local hu = tbl17.cache.hU
