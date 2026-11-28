@@ -13808,6 +13808,14 @@ do
 
     local function append(file, text)
         if apf then
+            -- Potassium's appendfile errors on a file that does not exist yet: the first line has to create it
+            if wrf and isf then
+                local ok, exists = pcall(isf, file)
+                if ok and not exists then
+                    pcall(wrf, file, text)
+                    return
+                end
+            end
             pcall(apf, file, text)
         elseif canWrite then
             -- no appendfile in this executor: rewrite the file (the line cap keeps it small)
@@ -85838,7 +85846,10 @@ end
 local function roundDelayLog(message)
 pcall(function()
 if appendfile ~= nil then
-appendfile("kiciarebuild/logs/round_delay.log", string.format("%s %.1f %s\n", os.date("%H:%M:%S"), os.clock(), message))
+local path = "kiciarebuild/logs/round_delay.log"
+local line = string.format("%s %.1f %s\n", os.date("%H:%M:%S"), os.clock(), message)
+-- appendfile errors on a missing file in some executors
+if isfile(path) then appendfile(path, line) else writefile(path, line) end
 end
 end)
 end
@@ -98623,7 +98634,10 @@ _env.SILENT = isfile("LOAD_SILENTLY")
 -- trace of what the loader did, kept in kiciarebuild/logs/rerun_loader.log (survives crashes)
 local function _log(m)
     pcall(function()
-        appendfile("kiciarebuild/logs/rerun_loader.log", os.date("%%H:%%M:%%S") .. " job=" .. _job .. " " .. m .. "\n")
+        local p = "kiciarebuild/logs/rerun_loader.log"
+        local line = os.date("%%H:%%M:%%S") .. " job=" .. _job .. " " .. m .. "\n"
+        -- appendfile errors on a missing file in some executors
+        if isfile(p) then appendfile(p, line) else writefile(p, line) end
     end)
 end
 _log("loader started")
