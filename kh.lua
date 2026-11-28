@@ -12477,6 +12477,9 @@ do
         ["Auto Pickup"] = "自動撿取",
         ["Pickup Types"] = "撿取類型",
         ["Auto Queue"] = "自動排隊",
+        ["Auto Party"] = "自動組隊",
+        ["Party Size"] = "隊伍人數",
+        ["Accounts running kh with this on, in the same server, party up by themselves. The lowest user ID leads and queues"] = "同一個伺服器裡開著這功能的 kh 帳號會自動組隊。UserId 最小的當隊長,由隊長排隊",
         ["Pause On Lost Streak"] = "連勝掉了先暫停匹配",
         ["Minimum Streak"] = "幾連勝以上才暫停",
         ["Auto Recover Streak"] = "自動恢復連勝",
@@ -34505,7 +34508,7 @@ return bc.c
 end
 end
 do -- bd
-local function fn35() tbl17 .o();local I= tbl17 .i().atomic;return{AutoPickupDrops={Enabled=false,Types=I({})},AutoRespawn={Enabled=false},AntiKatana={Enabled=true},RivalsHelper={Leaderboard=false,Hud=false,HidePlayers="",PlayerAlerts=false,WatchList="",WebhookUrl="",StreakAlerts=false,StreakThreshold=1000,LeaderboardX=-1,LeaderboardY=-1,HudX=-1,HudY=-1},SubspaceTripmines={AutoTrigger=false,TeamTrigger=false},AutoQueue={Enabled=false,Queue="1v1",PauseOnLostStreak=false,MinStreak=10,AutoRecover=false,MaxRecoverCost=20},AutoVote={Enabled=false,Maps=I({})},AutoBan={Enabled=false,FirstWeapons=I({}),SecondWeapons=I({})},AutoLoadout={Enabled=false,PerMap=false,MultipleLoadouts=false,Loadouts=I({})},HackerDetector={Enabled=false,Notify=false,Color=Color3.fromRGB(250,170,70)},ModDetector={Enabled=false,Moderators=I({}),ModFriends=I({}),Color=Color3.fromRGB(250,170,70)}};end
+local function fn35() tbl17 .o();local I= tbl17 .i().atomic;return{AutoPickupDrops={Enabled=false,Types=I({})},AutoRespawn={Enabled=false},AntiKatana={Enabled=true},RivalsHelper={Leaderboard=false,Hud=false,HidePlayers="",PlayerAlerts=false,WatchList="",WebhookUrl="",StreakAlerts=false,StreakThreshold=1000,LeaderboardX=-1,LeaderboardY=-1,HudX=-1,HudY=-1},SubspaceTripmines={AutoTrigger=false,TeamTrigger=false},AutoQueue={Enabled=false,Queue="1v1",PauseOnLostStreak=false,MinStreak=10,AutoRecover=false,MaxRecoverCost=20},AutoParty={Enabled=false,Size=5},AutoVote={Enabled=false,Maps=I({})},AutoBan={Enabled=false,FirstWeapons=I({}),SecondWeapons=I({})},AutoLoadout={Enabled=false,PerMap=false,MultipleLoadouts=false,Loadouts=I({})},HackerDetector={Enabled=false,Notify=false,Color=Color3.fromRGB(250,170,70)},ModDetector={Enabled=false,Moderators=I({}),ModFriends=I({}),Color=Color3.fromRGB(250,170,70)}};end
 
 tbl17.bd = function()
 local bd = tbl17.cache.bd
@@ -46533,6 +46536,340 @@ end
 return dv.c
 end
 end
+do -- hAP
+local function fn35()
+	-- Auto Party: kh accounts on this PC find each other through the executor's shared workspace folder
+	local players = cloneref(game:GetService("Players"))
+	local replicatedStorage = cloneref(game:GetService("ReplicatedStorage"))
+	local http = cloneref(game:GetService("HttpService"))
+	local constants = tbl17.aS().Constants
+	local FOLDERS = { "kiciarebuild", "kiciarebuild/rivals", "kiciarebuild/rivals/online" }
+	local DIR = FOLDERS[#FOLDERS]
+	local STALE = 10 -- seconds without a write before an account counts as gone
+	local TICK = 1 -- one invite (or one accept) per second
+	local INVITE_AGAIN = 5 -- the same account at most this often
+	local WAIT_LIMIT = 30 -- stop holding auto queue for an account that never joins
+	local STARTUP = 8 -- give the other accounts time to report in
+	local INVITE_DELAY = 3 -- no invites until the others had a chance to show up (avoids split parties)
+
+	local index2 = {}
+	index2.__index = index2
+
+	local function call(name, ...)
+		local f = K.fn(name)
+		if f == nil then
+			return false
+		end
+		return v107(f, ...)
+	end
+
+	local function filePath(id)
+		return DIR .. "/" .. tostring(id) .. ".json"
+	end
+
+	local function inLobby()
+		return not v102(constants, "IS_MATCHMAKING_SERVER")
+	end
+
+	local function matchmakingRemote(name)
+		local remotes = replicatedStorage:FindFirstChild("Remotes")
+		local folder = remotes and remotes:FindFirstChild("Matchmaking")
+		local remote = folder and folder:FindFirstChild(name)
+		return remote and cloneref(remote)
+	end
+
+	-- ids in my party, how many, and the leader's id (all empty / 0 when alone)
+	local function readParty(controller)
+		local set, count, leader = {}, 0, 0
+		local list = v102(controller, "CurrentParty")
+		if type(list) == "table" and #list >= 2 then
+			for i, member in ipairs(list) do
+				local ok, id = v107(function()
+					return member.UserId
+				end)
+				if ok then
+					set[id] = true
+					count = count + 1
+					if i == 1 then
+						leader = id
+					end
+				end
+			end
+		end
+		return set, count, leader
+	end
+
+	local function readRecords()
+		local records = {}
+		local ok, list = call("listfiles", DIR)
+		if not ok or type(list) ~= "table" then
+			return records
+		end
+		local now = os.time()
+		for _, path in list do
+			local name = string.match(path, "(%d+)%.json$")
+			if name ~= nil then
+				local okRead, body = call("readfile", filePath(name))
+				if okRead then
+					local okDecode, record = v107(http.JSONDecode, http, body)
+					if okDecode and type(record) == "table" and type(record.id) == "number" and type(record.time) == "number" and math.abs(now - record.time) <= STALE then
+						records[record.id] = record
+					end
+				end
+			end
+		end
+		return records
+	end
+
+	-- who forms the party; every account works out the same answer from the same files
+	local function makePlan(records)
+		local here = {}
+		for id, record in records do
+			if record.job == game.JobId and players:GetPlayerByUserId(id) ~= nil then
+				table.insert(here, id)
+			end
+		end
+		table.sort(here)
+
+		-- an account already leading a party keeps leading, otherwise the lowest free UserId
+		local leader = nil
+		for _, id in here do
+			if records[id].leader == id then
+				leader = id
+				break
+			end
+		end
+		if leader == nil then
+			for _, id in here do
+				if records[id].leader == 0 then
+					leader = id
+					break
+				end
+			end
+		end
+		if leader == nil then
+			return nil
+		end
+
+		local size = math.clamp(tonumber(records[leader].size) or 5, 2, 5)
+		local group = { leader }
+		-- accounts already in the party first, then the free ones
+		for _, wanted in { leader, 0 } do
+			for _, id in here do
+				if id ~= leader and records[id].leader == wanted and #group < size then
+					table.insert(group, id)
+				end
+			end
+		end
+
+		return { leader = leader, size = size, group = group }
+	end
+
+	index2.new = function(getConfig)
+		return setmetatable({
+			_getConfig = getConfig,
+			_invitedAt = {},
+			_since = 0,
+			_streakHold = false,
+		}, index2)
+	end
+
+	index2._Write = function(arg, config, partyLeader)
+		for _, folder in FOLDERS do
+			local ok, exists = call("isfolder", folder)
+			if ok and not exists then
+				call("makefolder", folder)
+			end
+		end
+		local myId = players.LocalPlayer.UserId
+		local ok, body = v107(http.JSONEncode, http, {
+			id = myId,
+			job = game.JobId,
+			time = os.time(),
+			size = config.Size,
+			hold = arg._streakHold,
+			leader = partyLeader,
+		})
+		if ok then
+			call("writefile", filePath(myId), body)
+		end
+	end
+
+	index2._Withdraw = function(arg)
+		if arg._startedAt ~= nil then
+			arg._startedAt = nil
+			arg._plan = nil
+			arg._records = nil
+			call("delfile", filePath(players.LocalPlayer.UserId))
+		end
+	end
+
+	index2.Tick = function(arg)
+		local config = arg._getConfig()
+
+		if config == nil or not config.Enabled then
+			arg:_Withdraw()
+			return
+		end
+
+		if arg._controller == nil then
+			arg._controller = require(players.LocalPlayer.PlayerScripts.Controllers.PartyController)
+		end
+
+		local clock = os.clock()
+		arg._startedAt = arg._startedAt or clock
+
+		local myId = players.LocalPlayer.UserId
+		local party, count, partyLeader = readParty(arg._controller)
+		arg:_Write(config, partyLeader)
+
+		local records = readRecords()
+		local plan = makePlan(records)
+		arg._records = records
+		arg._plan = plan
+
+		if plan == nil then
+			return
+		end
+
+		local signature = table.concat(plan.group, ",")
+		if signature ~= arg._signature then
+			arg._signature = signature
+			arg._since = clock
+		end
+
+		if not inLobby() then
+			return
+		end
+
+		if plan.leader == myId then
+			if clock - arg._startedAt < INVITE_DELAY then
+				return
+			end
+			if (partyLeader ~= 0 and partyLeader ~= myId) or count >= plan.size then
+				return
+			end
+			-- one invite per tick, whoever has waited longest
+			local pick, pickedAt = nil, nil
+			for _, id in plan.group do
+				if id ~= myId and not party[id] then
+					local at = arg._invitedAt[id] or -math.huge
+					if clock - at >= INVITE_AGAIN and (pick == nil or at < pickedAt) then
+						pick, pickedAt = id, at
+					end
+				end
+			end
+			local target = pick and players:GetPlayerByUserId(pick)
+			local remote = matchmakingRemote("SendPartyInvite")
+			if target and remote then
+				arg._invitedAt[pick] = clock
+				fireServer(remote, target)
+			end
+		elseif partyLeader == 0 and table.find(plan.group, myId) then
+			-- accepting without a pending invite does nothing, so just keep asking
+			local target = players:GetPlayerByUserId(plan.leader)
+			local remote = matchmakingRemote("AcceptPartyInvite")
+			if target and remote then
+				fireServer(remote, target)
+			end
+		end
+	end
+
+	-- returns: should auto queue wait, and may this account leave a queue it joined
+	index2.HoldQueue = function(arg)
+		local config = arg._getConfig()
+
+		if config == nil or not config.Enabled or arg._controller == nil then
+			return false, false
+		end
+
+		local myId = players.LocalPlayer.UserId
+		local party, _, partyLeader = readParty(arg._controller)
+
+		-- only the leader queues
+		if partyLeader ~= 0 and partyLeader ~= myId then
+			return true, false
+		end
+
+		local plan = arg._plan
+
+		if inLobby() then
+			local clock = os.clock()
+			if arg._startedAt == nil or clock - arg._startedAt < STARTUP then
+				return true, false
+			end
+			if plan ~= nil and clock - arg._since < WAIT_LIMIT then
+				if plan.leader == myId then
+					for _, id in plan.group do
+						if id ~= myId and not party[id] then
+							return true, true
+						end
+					end
+				elseif table.find(plan.group, myId) then
+					return true, false
+				end
+			end
+		end
+
+		-- a party member still has a lost streak to recover
+		local records = arg._records
+		if partyLeader == myId and records ~= nil then
+			for id in party do
+				local record = records[id]
+				if id ~= myId and record ~= nil and record.hold == true then
+					return true, true
+				end
+			end
+		end
+
+		return false, false
+	end
+
+	index2.SetStreakHold = function(arg, held)
+		arg._streakHold = held == true
+	end
+
+	index2.Step = function(arg)
+		if arg._destroyed then
+			return
+		end
+		local ok, err = v107(arg.Tick, arg)
+		if not ok and not arg._reported then
+			arg._reported = true
+			if K.Log then
+				K.Log("ui", "auto party: " .. tostring(err))
+			end
+		end
+	end
+
+	index2.Start = function(arg)
+		task.spawn(function()
+			while not arg._destroyed do
+				arg:Step()
+				task.wait(TICK)
+			end
+		end)
+	end
+
+	index2.Destroy = function(arg)
+		arg._destroyed = true
+		arg:_Withdraw()
+	end
+
+	return index2
+end
+
+tbl17.hAP = function()
+	local c = tbl17.cache.hAP
+
+	if not c then
+		c = { c = fn35() }
+		tbl17.cache.hAP = c
+	end
+
+	return c.c
+end
+end
 do -- dw
 local function fn35()
 tbl17.aP()
@@ -46852,6 +47189,33 @@ end
 		return true
 	end
 
+	-- auto party decides whether this account may queue right now
+	index2._HoldForParty = function(arg)
+		local party = arg._party
+		if party == nil then
+			return false
+		end
+		local ok, wait, leading = v107(party.HoldQueue, party)
+		if not ok or not wait then
+			return false
+		end
+		fn39(arg)
+		if not leading then
+			-- a member must never leave the leader's queue
+			arg._autoQueued = nil
+		elseif arg._autoQueued ~= nil and fn36() == arg._autoQueued then
+			arg._autoQueued = nil
+			v119(matchmakingController.LeaveQueue, matchmakingController)
+		end
+		if arg._partyTimer == nil then
+			arg._partyTimer = task.delay(1, function()
+				arg._partyTimer = nil
+				arg:Force()
+			end)
+		end
+		return true
+	end
+
 index2.new = function()
 local v123 = v116.new()
 
@@ -46869,6 +47233,12 @@ end
 index2.Destroy = function(arg)
 arg._destroyed = true
 arg:_ReleaseStreakHold()
+if arg._partyTimer ~= nil then
+v107(task.cancel, arg._partyTimer)
+end
+if arg._party ~= nil then
+v107(arg._party.Destroy, arg._party)
+end
 if arg._streakConnection ~= nil then
 v107(function()
 arg._streakConnection:Disconnect()
@@ -46898,6 +47268,24 @@ for _, key in { "PauseOnLostStreak", "MinStreak", "AutoRecover", "MaxRecoverCost
 trove:Connect(v120:GetPropertyChangedSignal({ "AutoQueue", key }), function()
 arg:Force()
 end)
+end
+
+local made, party = v107(function()
+return tbl17.hAP().new(function()
+return v120.Data.AutoParty
+end)
+end)
+if made then
+arg._party = party
+party:Start()
+for _, key in { "Enabled", "Size" } do
+trove:Connect(v120:GetPropertyChangedSignal({ "AutoParty", key }), function()
+party:Step()
+arg:Force()
+end)
+end
+else
+arg._errorReporter:ReportResult(v117.err("AutoQueue", "auto_party", tostring(party)))
 end
 
 local IsInDuel = v121.encode("IsInDuel")
@@ -46957,7 +47345,9 @@ end
 
 if arg._pendingQueueTask == nil then
 -- give the lost streak a moment to arrive before queueing
-arg._pendingQueueTask = task.delay(v120.Data.AutoQueue.PauseOnLostStreak and 3 or v86[63], function()
+-- in a party, also give the members time to report a lost streak
+local partyOn = v120.Data.AutoParty ~= nil and v120.Data.AutoParty.Enabled
+arg._pendingQueueTask = task.delay(partyOn and 4 or v120.Data.AutoQueue.PauseOnLostStreak and 3 or v86[63], function()
 arg._pendingQueueTask = nil
 arg._pendingQueueName = nil
 if not v120.Data.AutoQueue.Enabled or v120.Data.AutoQueue.Queue ~= pendingQueueName or fn36() ~= nil then
@@ -46965,6 +47355,9 @@ return
 end
 local ok, held = v107(arg._CheckStreakHold, arg)
 if ok and held then
+return
+end
+if arg:_HoldForParty() then
 return
 end
 arg._autoQueued = pendingQueueName
@@ -46982,9 +47375,15 @@ end
 if not v120.Data.AutoQueue.Enabled then
 fn39(arg)
 arg:_ReleaseStreakHold()
+if arg._party ~= nil then
+arg._party:SetStreakHold(false)
+end
 return
 end
 local ok, held = v107(arg._CheckStreakHold, arg)
+if arg._party ~= nil then
+arg._party:SetStreakHold(ok and held == true)
+end
 if not ok then
 arg._errorReporter:ReportResult(v117.err("AutoQueue", "streak_check", tostring(held)))
 elseif held then
@@ -46994,6 +47393,9 @@ if arg._autoQueued ~= nil and fn36() == arg._autoQueued then
 arg._autoQueued = nil
 v119(matchmakingController.LeaveQueue, matchmakingController)
 end
+return
+end
+if arg:_HoldForParty() then
 return
 end
 arg:ForceQueue(v120.Data.AutoQueue.Queue)
@@ -74436,7 +74838,7 @@ return ht.c
 end
 end
 do -- hU
-local function fn35()local I= tbl17 .hT(); tbl17 .aE();return function(l)local W=l:AddSection({Title="Auto Queue",Side="left"});W:AddToggle({Label="Enabled",Config={"AutoQueue","Enabled"}});W:AddDropdown({Label="Queue",Options=I,Config={"AutoQueue","Queue"}});W:AddToggle({Label="Pause On Lost Streak",Tooltip="Stops auto queue while a lost win streak can still be recovered",Config={"AutoQueue","PauseOnLostStreak"}});W:AddSlider({Label="Minimum Streak",Min=1,Max=200,Step=1,Config={"AutoQueue","MinStreak"}});W:AddToggle({Label="Auto Recover Streak",Tooltip="Needs Pause On Lost Streak. Spends Weapon Keys to recover, and keeps playing if keys are short or over your limit. Never buys keys",Config={"AutoQueue","AutoRecover"}});W:AddSlider({Label="Max Key Cost",Min=5,Max=1000,Step=5,Config={"AutoQueue","MaxRecoverCost"}});end;end
+local function fn35()local I= tbl17 .hT(); tbl17 .aE();return function(l)local W=l:AddSection({Title="Auto Queue",Side="left"});W:AddToggle({Label="Enabled",Config={"AutoQueue","Enabled"}});W:AddDropdown({Label="Queue",Options=I,Config={"AutoQueue","Queue"}});W:AddToggle({Label="Pause On Lost Streak",Tooltip="Stops auto queue while a lost win streak can still be recovered",Config={"AutoQueue","PauseOnLostStreak"}});W:AddSlider({Label="Minimum Streak",Min=1,Max=200,Step=1,Config={"AutoQueue","MinStreak"}});W:AddToggle({Label="Auto Recover Streak",Tooltip="Needs Pause On Lost Streak. Spends Weapon Keys to recover, and keeps playing if keys are short or over your limit. Never buys keys",Config={"AutoQueue","AutoRecover"}});W:AddSlider({Label="Max Key Cost",Min=5,Max=1000,Step=5,Config={"AutoQueue","MaxRecoverCost"}});local P=l:AddSection({Title="Auto Party",Side="left"});P:AddToggle({Label="Enabled",Tooltip="Accounts running kh with this on, in the same server, party up by themselves. The lowest user ID leads and queues",Config={"AutoParty","Enabled"}});P:AddSlider({Label="Party Size",Min=2,Max=5,Step=1,Config={"AutoParty","Size"}});end;end
 
 tbl17.hU = function()
 local hu = tbl17.cache.hU
