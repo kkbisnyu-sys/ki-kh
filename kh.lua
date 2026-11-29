@@ -12485,7 +12485,7 @@ do
         ["Auto Recover Streak"] = "自動恢復連勝",
         ["Max Key Cost"] = "最多花幾把鑰匙",
         ["Stops auto queue while a lost win streak can still be recovered, but keeps playing if Weapon Keys are short"] = "掉掉的連勝還能恢復時,先停止自動排隊;武器鑰匙不夠就繼續打",
-        ["Needs Pause On Lost Streak. Spends Weapon Keys to recover, and keeps playing if keys are short or over your limit. Never buys keys"] = "要先開「連勝掉了先暫停匹配」。花武器鑰匙恢復連勝;鑰匙不夠或超過上限就繼續打,不會幫你買鑰匙",
+        ["Needs Pause On Lost Streak; auto queue may stay off. Spends Weapon Keys to recover, and keeps playing if keys are short or over your limit. Never buys keys"] = "要先開「連勝掉了先暫停匹配」,不用開自動排隊。花武器鑰匙恢復連勝;鑰匙不夠或超過上限就繼續打,不會幫你買鑰匙",
         ["Auto Queue paused, lost win streak: "] = "自動排隊已暫停,掉了的連勝:",
         ["Streak recovery failed, recover it yourself: "] = "恢復連勝失敗,請自己恢復:",
         ["Cannot read the recovery price, lost win streak: "] = "讀不到恢復價格,掉了的連勝:",
@@ -47603,9 +47603,20 @@ return
 end
 if not v120.Data.AutoQueue.Enabled then
 fn39(arg)
-arg:_ReleaseStreakHold()
+local holding = false
+local config = v120.Data.AutoQueue
+if config.PauseOnLostStreak and config.AutoRecover then
+	-- recovering a lost streak does not need auto queue itself to be on
+	local ok, held = v107(arg._CheckStreakHold, arg)
+	if not ok then
+		arg._errorReporter:ReportResult(v117.err("AutoQueue", "streak_check", tostring(held)))
+	end
+	holding = ok and held == true
+else
+	arg:_ReleaseStreakHold()
+end
 if arg._party ~= nil then
-arg._party:SetStreakHold(false)
+arg._party:SetStreakHold(holding)
 end
 return
 end
@@ -75067,7 +75078,7 @@ return ht.c
 end
 end
 do -- hU
-local function fn35()local I= tbl17 .hT(); tbl17 .aE();return function(l)local W=l:AddSection({Title="Auto Queue",Side="left"});W:AddToggle({Label="Enabled",Config={"AutoQueue","Enabled"}});W:AddDropdown({Label="Queue",Options=I,Config={"AutoQueue","Queue"}});W:AddToggle({Label="Pause On Lost Streak",Tooltip="Stops auto queue while a lost win streak can still be recovered, but keeps playing if Weapon Keys are short",Config={"AutoQueue","PauseOnLostStreak"}});W:AddSlider({Label="Minimum Streak",Min=1,Max=200,Step=1,Config={"AutoQueue","MinStreak"}});W:AddToggle({Label="Auto Recover Streak",Tooltip="Needs Pause On Lost Streak. Spends Weapon Keys to recover, and keeps playing if keys are short or over your limit. Never buys keys",Config={"AutoQueue","AutoRecover"}});W:AddSlider({Label="Max Key Cost",Min=5,Max=1000,Step=5,Config={"AutoQueue","MaxRecoverCost"}});local P=l:AddSection({Title="Auto Party",Side="left"});P:AddToggle({Label="Enabled",Tooltip="Accounts running kh with this on, in the same server, party up by themselves. The lowest user ID leads and queues. Auto queue waits up to 20 s for a full party",Config={"AutoParty","Enabled"}});P:AddSlider({Label="Party Size",Min=2,Max=5,Step=1,Config={"AutoParty","Size"}});end;end
+local function fn35()local I= tbl17 .hT(); tbl17 .aE();return function(l)local W=l:AddSection({Title="Auto Queue",Side="left"});W:AddToggle({Label="Enabled",Config={"AutoQueue","Enabled"}});W:AddDropdown({Label="Queue",Options=I,Config={"AutoQueue","Queue"}});W:AddToggle({Label="Pause On Lost Streak",Tooltip="Stops auto queue while a lost win streak can still be recovered, but keeps playing if Weapon Keys are short",Config={"AutoQueue","PauseOnLostStreak"}});W:AddSlider({Label="Minimum Streak",Min=1,Max=200,Step=1,Config={"AutoQueue","MinStreak"}});W:AddToggle({Label="Auto Recover Streak",Tooltip="Needs Pause On Lost Streak; auto queue may stay off. Spends Weapon Keys to recover, and keeps playing if keys are short or over your limit. Never buys keys",Config={"AutoQueue","AutoRecover"}});W:AddSlider({Label="Max Key Cost",Min=5,Max=1000,Step=5,Config={"AutoQueue","MaxRecoverCost"}});local P=l:AddSection({Title="Auto Party",Side="left"});P:AddToggle({Label="Enabled",Tooltip="Accounts running kh with this on, in the same server, party up by themselves. The lowest user ID leads and queues. Auto queue waits up to 20 s for a full party",Config={"AutoParty","Enabled"}});P:AddSlider({Label="Party Size",Min=2,Max=5,Step=1,Config={"AutoParty","Size"}});end;end
 
 tbl17.hU = function()
 local hu = tbl17.cache.hU
