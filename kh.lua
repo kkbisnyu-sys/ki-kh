@@ -12413,7 +12413,7 @@ do
         ["Theme"] = "主題",
         ["Theme Colors"] = "主題顏色",
         ["UI Style"] = "選單樣式",
-        ["Classic (default) is the script's own menu. Starlight is built into the script; if it fails, the classic menu is shown for that session."] = "Classic 是腳本原本的選單。Starlight 內建在腳本裡;如果載入失敗,這次會先顯示 Classic 選單。",
+        ["Classic (default) is the script's own menu. Material 3 is the same menu in Material Design 3 colours and shapes. Starlight is built into the script; if it fails, the classic menu is shown for that session."] = "Classic 是腳本原本的選單。Material 3 是同一個選單，換成 Material Design 3 的配色和圓角。Starlight 內建在腳本裡;如果載入失敗,這次會先顯示 Classic 選單。",
         ["Low-Load Mode"] = "低負載模式",
         ["Auto (window inactive)"] = "自動(視窗不在前景時)",
         ["Auto, keep 3D on"] = "自動,保留 3D 畫面",
@@ -13170,6 +13170,60 @@ do
         ["Viewmodel position, materials, motion, and projectile effects."] = "手臂模型位置、材質、晃動和子彈效果。",
         ["Camera & Screen"] = "鏡頭與畫面",
         ["Third person, camera field of view, overlays, and screen scaling."] = "第三人稱、鏡頭視野、畫面效果和畫面拉伸。",
+        ["Music"] = "音樂",
+        ["Spotify now playing: player card or island, cover, 3D lyrics."] = "Spotify 正在播放：播放器卡片或音樂島、封面、3D 歌詞。",
+        ["Music Player"] = "音樂播放器",
+        ["Music Lyrics"] = "音樂歌詞",
+        ["Shows the song you are playing (Spotify and most players) and its lyrics. Needs NowPlaying.exe (or Now Playing) running on this PC; it is read from 127.0.0.1:9863."] = "顯示正在播放的歌曲 (Spotify 和大多數播放器) 與歌詞。需要在這台電腦執行 NowPlaying.exe (或 Now Playing)，從 127.0.0.1:9863 讀取。",
+        ["Player Style"] = "播放器樣式",
+        ["Card"] = "卡片",
+        ["Island"] = "音樂島",
+        ["Player HUD"] = "播放器介面",
+        ["Cover, title, artist, progress and the current line. Drag the card while the menu is open."] = "封面、歌名、歌手、進度和目前這一句。選單開著時可拖曳卡片。",
+        ["Cover Art"] = "封面",
+        ["The album cover (read from the Now Playing program)"] = "專輯封面 (從 Now Playing 程式讀取)",
+        ["Cover Color"] = "封面取色",
+        ["The player and the lyrics take the main color of the cover"] = "播放器和歌詞跟著封面的主色",
+        ["HUD Scale (%)"] = "介面縮放 (%)",
+        ["HUD Position X (%)"] = "介面位置 X (%)",
+        ["HUD Position Y (%)"] = "介面位置 Y (%)",
+        ["Island Top (px)"] = "音樂島離頂端 (px)",
+        ["3D Lyrics"] = "3D 歌詞",
+        ["The current line floats in front of the camera, glyph by glyph, and fills while it is sung"] = "目前這一句逐字浮在鏡頭前，唱到哪裡就填色到哪裡",
+        ["Spread Angle (deg)"] = "散布角度 (度)",
+        ["Brighter glow where it is being sung"] = "唱處更醒目",
+        ["Neon Glow"] = "霓虹發光",
+        ["The lyrics shine like a neon sign: a white-hot core in a black outline (works without Glow; Bloom / Future lighting makes it brighter)"] = "歌詞像霓虹燈一樣發光：亮白字芯加黑色外框 (不需要開啟發光；有 Bloom 或 Future 光照時更亮)",
+        ["Wiggle"] = "手繪抖動",
+        ["Hand-drawn wiggle, glyph by glyph at a low rate"] = "逐字低頻抖動",
+        ["Word Pop"] = "逐字彈出",
+        ["Each glyph pops as it appears"] = "唱到哪個字就彈出哪個字",
+        ["Rainbow"] = "彩虹色",
+        ["The glyphs that were sung turn into a rainbow gradient"] = "唱過的字按彩虹漸變",
+        ["Translation"] = "中文翻譯",
+        ["Off: only the original lyrics are shown"] = "關閉後只顯示原語言歌詞",
+        ["Follow View"] = "跟隨視角",
+        ["Off: the line stays where it appeared"] = "關閉後固定在原處",
+        ["Lyric Size (%)"] = "歌詞大小 (%)",
+        ["Lyrics Source"] = "歌詞來源",
+        ["Online Lyrics Fallback"] = "線上歌詞備援",
+        ["When the program finds no lyric, ask lrclib.net with the title and artist"] = "程式找不到歌詞時，用歌名和歌手向 lrclib.net 查詢",
+        ["Lyric Offset (ms)"] = "歌詞時間偏移 (ms)",
+        ["Active stop"] = "目前色標",
+        ["Stop position (%)"] = "色標位置 (%)",
+        ["Add stop"] = "新增色標",
+        ["Remove stop"] = "刪除色標",
+        ["Alpha min (%)"] = "透明度下限 (%)",
+        ["Alpha max (%)"] = "透明度上限 (%)",
+        ["Neon Intensity"] = "霓虹強度",
+        ["Lyrics Bloom"] = "歌詞泛光",
+        ["A bloom of its own for the neon lyrics (with Neon Glow): only pixels brighter than the threshold glow, so the scene stays sharp; it is separate from the hub's Bloom"] = "歌詞專用的泛光 (需開霓虹發光)：只有比門檻更亮的畫素會發光，場景不會糊；和 Hub 自己的泛光互相獨立",
+        ["Bloom Strength"] = "泛光強度",
+        ["Bloom Threshold"] = "泛光門檻",
+        ["Stick To Walls"] = "貼在牆上",
+        ["The line is pasted on the wall in front of you (facing out of it; the farther the wall, the smaller it looks) instead of floating in front of the camera; with no wall in range it floats as usual"] = "歌詞貼在你前方的牆上 (朝牆外；牆越遠看起來越小)，不再浮在鏡頭前；範圍內沒有牆時照常浮在前方",
+        ["Show Descriptions"] = "顯示功能說明",
+        ["Show the small description under each feature in the Material 3 menu (off by default)"] = "在 Material 3 選單的每個功能底下顯示說明文字 (預設關閉)",
         ["Sound ESP"] = "聲音透視",
         ["Visualize footsteps and other sounds by source and loudness."] = "依來源和音量把腳步聲等聲音標在畫面上。",
         ["Atmosphere"] = "大氣",
@@ -15256,7 +15310,12 @@ tbl17.iQ = function()
         end
         side("Enemies", "Enemy", "left")
         side("Teammates", "Team", "right")
+    end
+end
 
+--  iQH: the Visuals > HUD page (Division HUD, Team HUD, Score HUD)
+tbl17.iQH = function()
+    return function(_, _, grid)
         --  Division HUD: the self HUD under the crosshair (see the DH block near the end of the script)
         local dh = grid:AddSection({ Title = "Division HUD", Side = "right" })
         local function D(...) return { "DivisionHud", ... } end
@@ -15346,10 +15405,737 @@ end
 --  every form and keep their look). getgenv().KiciaClassicGlass = false switches the whole layer off (the old
 --  opaque look, palette and font); getgenv().KiciaClassicAcrylic = false keeps the glass but drops the blur.
 --==========================================================================
+--  Material 3 components: the Material-Design-3-Roblox-lua-ui library (github.com/engnyg/Material-Design-3-Roblox-lua-ui),
+--  downloaded once when the "Material 3" UI Style is built. The menu keeps the Classic layout; its controls and its colour
+--  scheme (generated by the library's Theme from a seed colour) come from the library. If the download fails the menu
+--  uses a fixed M3 palette and its own switch.
+K.MD3 = (function()
+    local M = { Url = "https://raw.githubusercontent.com/engnyg/Material-Design-3-Roblox-lua-ui/main/dist/MaterialDesign3.luau" }
+    local tried = false
+local PICKER_PATCHES = {
+    {
+[==[	local function normalize(value)
+]==],
+[==[	-- LY: gradient / animation state ------------------------------------------
+	local ext = { mode = "Solid", stops = nil, sel = nil, anim = "None", speed = 1, restoring = false }
+	local function toColor(v)
+		if typeof(v) == "Color3" then
+			return v
+		elseif type(v) == "string" then
+			local ok, color = pcall(Color3.fromHex, v)
+			if ok then
+				return color
+			end
+		end
+		return nil
+	end
+	function ext.parse(value)
+		if type(value.Mode) ~= "string" then
+			return
+		end
+		ext.restoring = true
+		ext.mode = if value.Mode == "Gradient" then "Gradient" else "Solid"
+		ext.anim = if value.Anim == "Breathing" or value.Anim == "Rainbow" or value.Anim == "Cycle" then value.Anim else "None"
+		if type(value.Speed) == "number" then
+			ext.speed = math.clamp(value.Speed, 0.1, 5)
+		end
+		local solid = toColor(value.Color)
+		if solid then
+			ext.solid = solid
+		end
+		if type(value.Stops) == "table" then
+			local list = {}
+			for _, stop in value.Stops do
+				local col = type(stop) == "table" and toColor(stop.Color) or nil
+				if col and type(stop.Pos) == "number" then
+					table.insert(list, { pos = math.clamp(stop.Pos, 0, 1), color = col })
+				end
+			end
+			if #list >= 2 then
+				table.sort(list, function(a, b)
+					return a.pos < b.pos
+				end)
+				ext.stops = list
+				ext.sel = list[1]
+			end
+		end
+	end
+
+	local function normalize(value)
+]==],
+    },
+    {
+[==[			value = value.Color
+]==],
+[==[			ext.parse(value)
+			value = value.Color
+]==],
+    },
+    {
+[==[	element.Value = normalize(props.Default or props.Value or props.Color)
+	local hue, sat, val = element.Value:ToHSV()
+]==],
+[==[	element.Value = normalize(props.Default or props.Value or props.Color)
+	ext.solid = ext.solid or element.Value
+	if not ext.stops then
+		local h0, s0, v0 = ext.solid:ToHSV()
+		ext.stops = {
+			{ pos = 0, color = ext.solid },
+			{ pos = 1, color = Color3.fromHSV((h0 + 0.12) % 1, s0, v0) },
+		}
+		ext.sel = ext.stops[1]
+	end
+	local LY_GRAD = props.LYGradient == true
+	local LY_ANIMS = props.LYAnims
+	local hue, sat, val = element.Value:ToHSV()
+]==],
+    },
+    {
+[==[	local panelHeight = infoY + 30
+]==],
+[==[	local panelHeight = infoY + 32 + ((props.LYGradient == true) and 72 or 0) + ((props.LYAnims ~= nil) and 72 or 0)
+]==],
+    },
+    {
+[==[	local function paint()
+		local color = element.Value
+		swatch.BackgroundColor3 = color
+]==],
+[==[	-- LY: solid / gradient stops / animation controls --------------------------
+	local paint, paintBase
+	local getEdit, setEdit, refresh, paintExtras, syncAnim
+	local EXTRA_Y = infoY + 40
+	local MAX_STOPS = 8
+
+	local function sortStops()
+		table.sort(ext.stops, function(a, b)
+			return a.pos < b.pos
+		end)
+	end
+
+	function getEdit()
+		if ext.mode == "Gradient" and ext.sel then
+			return ext.sel.color
+		end
+		return ext.solid
+	end
+
+	function setEdit(color)
+		if ext.mode == "Gradient" and ext.sel then
+			ext.sel.color = color
+		else
+			ext.solid = color
+		end
+	end
+
+	local function loadEditIntoHSV()
+		local h, s, v = getEdit():ToHSV()
+		if s > 0 then
+			hue = h
+		end
+		sat, val = s, v
+	end
+
+	local function sampleList(list, p)
+		if p <= list[1].pos then
+			return list[1].color
+		end
+		for i = 2, #list do
+			if p <= list[i].pos then
+				local a, b = list[i - 1], list[i]
+				return a.color:Lerp(b.color, (p - a.pos) / math.max(b.pos - a.pos, 1e-4))
+			end
+		end
+		return list[#list].color
+	end
+
+	local function sampleLoop(p)
+		local list = table.clone(ext.stops)
+		table.insert(list, { pos = ext.stops[1].pos + 1, color = ext.stops[1].color })
+		return sampleList(list, ext.stops[1].pos + p)
+	end
+
+	local function evaluate(t)
+		if true then return if ext.mode == "Gradient" then ext.stops[1].color else ext.solid end
+		local anim, speed = ext.anim, ext.speed
+		if anim == "Rainbow" then
+			return Color3.fromHSV((t * speed * 0.15) % 1, 1, 1)
+		end
+		if ext.mode == "Gradient" then
+			if anim == "Breathing" then
+				return sampleList(ext.stops, 0.5 - 0.5 * math.cos(t * speed * 1.2))
+			elseif anim == "Cycle" then
+				return sampleLoop((t * speed * 0.2) % 1)
+			end
+			return ext.stops[1].color
+		end
+		if anim == "Breathing" then
+			local f = 0.5 + 0.5 * math.sin(t * speed * 2)
+			return ext.solid:Lerp(Color3.new(0, 0, 0), (1 - f) * 0.8)
+		elseif anim == "Cycle" then
+			local h, s, v = ext.solid:ToHSV()
+			return Color3.fromHSV((h + t * speed * 0.15) % 1, s, v)
+		end
+		return ext.solid
+	end
+
+	-- One shared ~30 Hz driver per window ticks every picker that is animated.
+	local function tick()
+		local color = evaluate(os.clock())
+		element.Value = color
+		swatch.BackgroundColor3 = color
+		element:_emit(color)
+	end
+	function syncAnim()
+		if true then return end
+		local registry = window._lyPickerAnims
+		if not registry then
+			registry = {}
+			window._lyPickerAnims = registry
+			local acc = 0
+			window._maid:GiveTask(game:GetService("RunService").Heartbeat:Connect(function(dt)
+				acc += dt
+				if acc < 1 / 30 then
+					return
+				end
+				acc = 0
+				for _, fn in registry do
+					fn()
+				end
+			end))
+		end
+		if ext.anim ~= "None" then
+			if not registry[element] then
+				element._maid:GiveTask(function()
+					registry[element] = nil
+				end)
+			end
+			registry[element] = tick
+		else
+			registry[element] = nil
+		end
+	end
+
+	function refresh(emit)
+		element.Value = evaluate(os.clock())
+		paint()
+		syncAnim()
+		if emit then
+			element:_emit(element.Value)
+		end
+	end
+
+	local function makeButton(text, position, size)
+		local button = Create("TextButton") {
+			AutoButtonColor = false,
+			Text = text,
+			Position = position,
+			Size = size,
+			BorderSizePixel = 0,
+			Parent = panel,
+		}
+		Shape.Corner(Shape.Full, button)
+		Typography.Apply(button, "LabelMedium")
+		return button
+	end
+
+	local modeButtons = {
+		Solid = makeButton("Solid", UDim2.fromOffset(0, EXTRA_Y), UDim2.fromOffset(84, 26)),
+		Gradient = makeButton("Gradient", UDim2.fromOffset(90, EXTRA_Y), UDim2.fromOffset(84, 26)),
+	}
+
+	local gradY = EXTRA_Y + 34
+	local minusButton = makeButton("-", UDim2.fromOffset(0, gradY), UDim2.fromOffset(26, 26))
+	local plusButton = makeButton("+", UDim2.new(1, -26, 0, gradY), UDim2.fromOffset(26, 26))
+	local gradBar = Create("Frame") {
+		Name = "GradientBar",
+		BackgroundColor3 = Color3.new(1, 1, 1),
+		BorderSizePixel = 0,
+		Position = UDim2.fromOffset(34, gradY + 2),
+		Size = UDim2.new(1, -68, 0, 22),
+		Parent = panel,
+	}
+	Shape.Corner(Shape.Small, gradBar)
+	local gradFill = Create("UIGradient") { Parent = gradBar }
+	local markerLayer = Create("Frame") {
+		Name = "Markers",
+		BackgroundTransparency = 1,
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = 3,
+		Parent = gradBar,
+	}
+
+	local animNames = LY_ANIMS or {}
+	local animButtons = {}
+	local animY = EXTRA_Y + (if LY_GRAD then 68 else 0)
+	for i, name in animNames do
+		local aw = 1 / math.max(#animNames, 1)
+		animButtons[name] = makeButton(name, UDim2.new((i - 1) * aw, if i == 1 then 0 else 2, 0, animY), UDim2.new(aw, if i == 1 then 0 else -2, 0, 26))
+	end
+
+	local speedY = animY + 36
+	local speedLabel = Create("TextLabel") {
+		BackgroundTransparency = 1,
+		Position = UDim2.fromOffset(0, speedY),
+		Size = UDim2.fromOffset(84, 26),
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Parent = panel,
+	}
+	Typography.Apply(speedLabel, "BodySmall")
+	local speedTrack = Create("TextButton") {
+		AutoButtonColor = false,
+		Text = "",
+		Position = UDim2.new(0, 90, 0, speedY + 8),
+		Size = UDim2.new(1, -90, 0, 10),
+		BorderSizePixel = 0,
+		Parent = panel,
+	}
+	Shape.Corner(Shape.Full, speedTrack)
+	local speedFill = Create("Frame") {
+		BorderSizePixel = 0,
+		Size = UDim2.fromScale(0.5, 1),
+		Parent = speedTrack,
+	}
+	Shape.Corner(Shape.Full, speedFill)
+
+	for _, button in modeButtons do button.Visible = LY_GRAD end
+	minusButton.Visible = LY_GRAD
+	plusButton.Visible = LY_GRAD
+	gradBar.Visible = LY_GRAD
+	speedLabel.Visible = LY_ANIMS ~= nil
+	speedTrack.Visible = LY_ANIMS ~= nil
+	local dragStop, dragSpeed = nil, false
+	local rebuildMarkers
+
+	function paintExtras()
+		local c = window.Theme.Colors
+		local off = c.SurfaceContainerHighest or c.SurfaceContainer
+		local function style(button, active)
+			button.BackgroundColor3 = if active then c.SecondaryContainer else off
+			button.TextColor3 = if active then c.OnSecondaryContainer else c.OnSurfaceVariant
+		end
+		for name, button in modeButtons do
+			style(button, ext.mode == name)
+		end
+		for name, button in animButtons do
+			style(button, ext.anim == name)
+		end
+		local gradient = ext.mode == "Gradient"
+		style(minusButton, false)
+		style(plusButton, false)
+		minusButton.TextTransparency = if gradient and #ext.stops > 2 then 0 else 0.6
+		plusButton.TextTransparency = if gradient and #ext.stops < MAX_STOPS then 0 else 0.6
+		speedTrack.BackgroundColor3 = off
+		speedFill.BackgroundColor3 = c.Primary
+		speedFill.Size = UDim2.fromScale(math.clamp((ext.speed - 0.1) / 4.9, 0, 1), 1)
+		speedLabel.TextColor3 = c.OnSurfaceVariant
+		speedLabel.Text = string.format("Speed %.1fx", ext.speed)
+
+		if gradient then
+			local keys = {}
+			local first, last = ext.stops[1], ext.stops[#ext.stops]
+			if first.pos > 0 then
+				table.insert(keys, ColorSequenceKeypoint.new(0, first.color))
+			end
+			for _, stop in ext.stops do
+				table.insert(keys, ColorSequenceKeypoint.new(stop.pos, stop.color))
+			end
+			if last.pos < 1 then
+				table.insert(keys, ColorSequenceKeypoint.new(1, last.color))
+			end
+			gradFill.Color = ColorSequence.new(keys)
+		else
+			gradFill.Color = ColorSequence.new(ext.solid)
+		end
+		rebuildMarkers(c)
+	end
+
+	function rebuildMarkers(c)
+		markerLayer:ClearAllChildren()
+		if ext.mode ~= "Gradient" then
+			return
+		end
+		for _, stop in ext.stops do
+			local selected = stop == ext.sel
+			local marker = Create("TextButton") {
+				AutoButtonColor = false,
+				Text = "",
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(stop.pos, 0.5),
+				Size = UDim2.fromOffset(if selected then 12 else 9, 32),
+				BackgroundColor3 = stop.color,
+				BorderSizePixel = 0,
+				ZIndex = if selected then 5 else 4,
+				Parent = markerLayer,
+				[1] = Create("UICorner") { CornerRadius = UDim.new(0, 4) },
+				[2] = Create("UIStroke") {
+					Color = if selected then c.Primary else Color3.new(1, 1, 1),
+					Thickness = if selected then 2.5 else 1.5,
+				},
+			}
+			marker.InputBegan:Connect(function(input)
+				if isPress(input) then
+					ext.sel = stop
+					dragStop = stop
+					loadEditIntoHSV()
+					refresh(true)
+				end
+			end)
+		end
+	end
+
+	for name, button in modeButtons do
+		element._maid:GiveTask(button.Activated:Connect(function()
+			if ext.mode == name then
+				return
+			end
+			ext.mode = name
+			if name == "Gradient" and not ext.sel then
+				ext.sel = ext.stops[1]
+			end
+			loadEditIntoHSV()
+			refresh(true)
+		end))
+	end
+	for name, button in animButtons do
+		element._maid:GiveTask(button.Activated:Connect(function()
+			ext.anim = name
+			refresh(true)
+		end))
+	end
+	element._maid:GiveTask(plusButton.Activated:Connect(function()
+		if ext.mode ~= "Gradient" or #ext.stops >= MAX_STOPS then
+			return
+		end
+		local bestGap, bestAt = -1, 0.5
+		local previous = 0
+		for i = 1, #ext.stops + 1 do
+			local nextPos = if ext.stops[i] then ext.stops[i].pos else 1
+			if nextPos - previous > bestGap then
+				bestGap, bestAt = nextPos - previous, (previous + nextPos) / 2
+			end
+			previous = nextPos
+		end
+		local stop = { pos = bestAt, color = sampleList(ext.stops, bestAt) }
+		table.insert(ext.stops, stop)
+		sortStops()
+		ext.sel = stop
+		loadEditIntoHSV()
+		refresh(true)
+	end))
+	element._maid:GiveTask(minusButton.Activated:Connect(function()
+		if ext.mode ~= "Gradient" or #ext.stops <= 2 then
+			return
+		end
+		table.remove(ext.stops, table.find(ext.stops, ext.sel))
+		ext.sel = ext.stops[1]
+		loadEditIntoHSV()
+		refresh(true)
+	end))
+	element._maid:GiveTask(speedTrack.InputBegan:Connect(function(input)
+		if isPress(input) then
+			dragSpeed = true
+			ext.speed = 0.1 + 4.9 * math.clamp((input.Position.X - speedTrack.AbsolutePosition.X) / math.max(speedTrack.AbsoluteSize.X, 1), 0, 1)
+			refresh(true)
+		end
+	end))
+	element._maid:GiveTask(UserInputService.InputChanged:Connect(function(input)
+		if not isMove(input) then
+			return
+		end
+		if dragStop then
+			dragStop.pos = math.clamp((input.Position.X - gradBar.AbsolutePosition.X) / math.max(gradBar.AbsoluteSize.X, 1), 0, 1)
+			sortStops()
+			refresh(true)
+		elseif dragSpeed then
+			ext.speed = 0.1 + 4.9 * math.clamp((input.Position.X - speedTrack.AbsolutePosition.X) / math.max(speedTrack.AbsoluteSize.X, 1), 0, 1)
+			refresh(true)
+		end
+	end))
+	element._maid:GiveTask(UserInputService.InputEnded:Connect(function(input)
+		if isPress(input) then
+			dragStop = nil
+			dragSpeed = false
+		end
+	end))
+	element._maid:GiveTask(window.Theme.Changed:Connect(function()
+		paintExtras()
+	end))
+
+	function paintBase()
+		local color = getEdit()
+		swatch.BackgroundColor3 = element.Value
+]==],
+    },
+    {
+[==[	end
+
+	if alphaEnabled then
+		-- Callback / Changed get (color, transparency).
+]==],
+[==[	end
+
+	function paint()
+		paintBase()
+		paintExtras()
+	end
+
+	if alphaEnabled then
+		-- Callback / Changed get (color, transparency).
+]==],
+    },
+    {
+[==[	-- Sets only the transparency (0 = solid, 1 = invisible).
+]==],
+[==[	-- LY: what configs store (Color3 still loads through the old path).
+	function element:GetSaveValue()
+		local stops = {}
+		for i, stop in ext.stops do
+			stops[i] = { Pos = stop.pos, Color = stop.color }
+		end
+		local out = { Color = ext.solid, Mode = ext.mode, Stops = stops, Anim = ext.anim, Speed = ext.speed }
+		if alphaEnabled then
+			out.Transparency = element.Transparency
+		end
+		return out
+	end
+
+	-- LY: far end of the gradient, for features that draw a two-color gradient.
+	function element:GetColor2()
+		if ext.anim ~= "None" then
+			return evaluate(os.clock() + 0.6)
+		end
+		if ext.mode == "Gradient" then
+			return ext.stops[#ext.stops].color
+		end
+		return ext.solid
+	end
+
+	-- Sets only the transparency (0 = solid, 1 = invisible).
+]==],
+    },
+    {
+[==[	local function commit()
+		element.Value = Color3.fromHSV(hue, sat, val)
+		paint()
+		element:_emit(element.Value)
+	end
+]==],
+[==[	local function commit()
+		setEdit(Color3.fromHSV(hue, sat, val))
+		refresh(true)
+	end
+]==],
+    },
+    {
+[==[	element._render = function(color)
+		-- Keep the current hue for greys, where ToHSV can't recover one.
+		local h, s, v = color:ToHSV()
+]==],
+[==[	element._render = function(color)
+		if ext.restoring then
+			ext.restoring = false
+		else
+			setEdit(color)
+		end
+		color = getEdit()
+		-- Keep the current hue for greys, where ToHSV can't recover one.
+		local h, s, v = color:ToHSV()
+]==],
+    },
+    {
+[==[		sat, val = s, v
+		paint()
+	end
+]==],
+[==[		sat, val = s, v
+		refresh(false)
+	end
+]==],
+    },
+    {
+[==[	paint()
+	return Base.Finish(element)
+]==],
+[==[	paint()
+	syncAnim()
+	return Base.Finish(element)
+]==],
+    },
+}
+    -- the ColorPicker element of the library, patched; nil when the library is not the one the patches were made for
+    local function patchPicker(source)
+        local startAt = string.find(source, 'loaders[newNode("ColorPicker", N_Window_Elements)]', 1, true)
+        local endAt = string.find(source, 'loaders[newNode("Dropdown", N_Window_Elements)]', 1, true)
+        if not (startAt and endAt and endAt > startAt) then return nil end
+        local segment = string.sub(source, startAt, endAt - 1)
+        for _, patch in ipairs(PICKER_PATCHES) do
+            local from, to = string.find(segment, patch[1], 1, true)
+            if not from then return nil end
+            segment = string.sub(segment, 1, from - 1) .. patch[2] .. string.sub(segment, to + 1)
+        end
+        return string.sub(source, 1, startAt - 1) .. segment .. string.sub(source, endAt)
+    end
+    -- The library's ripple is a circle parented straight to the pressed row; a row sizes itself to its content
+    -- (AutomaticSize.Y), so the growing circle (up to the farthest corner, twice over) stretched the row to a few hundred
+    -- pixels. The circle now lives in a clipping layer, the row keeps its size while a ripple runs (see freeze below), and a
+    -- timer removes the ripple whatever happens to the tweens.
+    local function patchRipple(lib)
+        local ripple = type(lib) == "table" and lib.Ripple or nil
+        if type(ripple) ~= "table" or type(ripple.Emit) ~= "function" or ripple._lyFixed then return end
+        ripple._lyFixed = true
+        local TweenService = game:GetService("TweenService")
+        -- Roblox counts every descendant of an AutomaticSize frame, clipped or not, so a clipping layer is not enough: while a
+        -- ripple runs the row is held at its current size (AutomaticSize off) and handed back when the last ripple is gone.
+        local frozen = setmetatable({}, { __mode = "k" })
+        local function freeze(parent, absSize)
+            local f = frozen[parent]
+            if f ~= nil then
+                f.count += 1
+                return
+            end
+            if parent.AutomaticSize == Enum.AutomaticSize.None then return end
+            f = { count = 1, auto = parent.AutomaticSize, size = parent.Size }
+            frozen[parent] = f
+            local sz = parent.Size
+            parent.AutomaticSize = Enum.AutomaticSize.None
+            if f.auto == Enum.AutomaticSize.Y then
+                parent.Size = UDim2.new(sz.X.Scale, sz.X.Offset, 0, absSize.Y)
+            elseif f.auto == Enum.AutomaticSize.X then
+                parent.Size = UDim2.new(0, absSize.X, sz.Y.Scale, sz.Y.Offset)
+            else
+                parent.Size = UDim2.fromOffset(absSize.X, absSize.Y)
+            end
+        end
+        local function thaw(parent)
+            local f = frozen[parent]
+            if f == nil then return end
+            f.count -= 1
+            if f.count > 0 then return end
+            frozen[parent] = nil
+            pcall(function()
+                parent.Size = f.size
+                parent.AutomaticSize = f.auto
+            end)
+        end
+        function ripple.Emit(parent, inputPosition, color)
+            if typeof(parent) ~= "Instance" then return end
+            local absPos, absSize = parent.AbsolutePosition, parent.AbsoluteSize
+            if absSize.X <= 0 or absSize.Y <= 0 then return end
+            freeze(parent, absSize)
+            -- one clipping layer per ripple, with a FIXED size (a scale size inside an AutomaticSize row is resolved from the
+            -- row's content, which is the growing circle again) and removed with the ripple (a leftover layer would keep the
+            -- row from shrinking when its content changes)
+            local clip = Instance.new("Frame")
+            clip.Name = "RippleClip"
+            clip.BackgroundTransparency = 1
+            clip.BorderSizePixel = 0
+            clip.Size = UDim2.fromOffset(absSize.X, absSize.Y)
+            clip.ClipsDescendants = true
+            clip.ZIndex = parent.ZIndex + 2
+            do
+                local corner = parent:FindFirstChildOfClass("UICorner")
+                if corner ~= nil then
+                    local c = Instance.new("UICorner")
+                    c.CornerRadius = corner.CornerRadius
+                    c.Parent = clip
+                end
+            end
+            clip.Parent = parent
+            local localPos = Vector2.new(inputPosition.X, inputPosition.Y) - absPos
+            local maxDist = math.max(
+                localPos.Magnitude,
+                (localPos - Vector2.new(absSize.X, 0)).Magnitude,
+                (localPos - Vector2.new(0, absSize.Y)).Magnitude,
+                (localPos - absSize).Magnitude
+            )
+            local circle = Instance.new("Frame")
+            circle.Name = "Ripple"
+            circle.AnchorPoint = Vector2.new(0.5, 0.5)
+            circle.Position = UDim2.fromOffset(localPos.X, localPos.Y)
+            circle.Size = UDim2.fromOffset(0, 0)
+            circle.BackgroundColor3 = color
+            circle.BackgroundTransparency = 0.7
+            circle.BorderSizePixel = 0
+            circle.ZIndex = clip.ZIndex
+            local round = Instance.new("UICorner")
+            round.CornerRadius = UDim.new(1, 0)
+            round.Parent = circle
+            circle.Parent = clip
+            TweenService:Create(circle, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = UDim2.fromOffset(maxDist * 2, maxDist * 2) }):Play()
+            task.delay(0.15, function()
+                if circle.Parent ~= nil then
+                    TweenService:Create(circle, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
+                end
+            end)
+            task.delay(0.9, function()
+                pcall(function() clip:Destroy() end)
+                thaw(parent)
+            end)
+        end
+    end
+    function M.lib()
+        if M._lib ~= nil then return M._lib end
+        if tried then
+            local waited = 0
+            while M._loading and waited < 25 and coroutine.isyieldable() do
+                task.wait(0.05)
+                waited = waited + 0.05
+            end
+            return M._lib
+        end
+        tried = true
+        M._loading = true
+        local ok, lib = pcall(function()
+            local source = game:HttpGet(M.Url)
+            local patched = patchPicker(source)
+            if patched ~= nil then
+                local fn = loadstring(patched, "=MaterialDesign3")
+                if fn ~= nil then
+                    local okRun, res = pcall(fn)
+                    if okRun and type(res) == "table" and res.Switch ~= nil and res.Theme ~= nil then
+                        pcall(patchRipple, res)
+                        M.pickerExt = true
+                        if K.Log then pcall(K.Log, "ui", "colour picker: Solid / Gradient / animation rows are on") end
+                        return res
+                    end
+                end
+            end
+            if K.Log then pcall(K.Log, "ui", "colour picker: the library did not match the patches, plain picker") end
+            local plain = assert(loadstring(source, "=MaterialDesign3"))()
+            pcall(patchRipple, plain)
+            return plain
+        end)
+        M._loading = false
+        if ok and type(lib) == "table" and lib.Switch ~= nil and lib.Theme ~= nil then
+            M._lib = lib
+        elseif K.Log then
+            pcall(K.Log, "ui", "the Material 3 library could not be loaded: " .. tostring(lib))
+        end
+        return M._lib
+    end
+    -- the dark colour scheme from a seed colour (nil = the library's baseline purple)
+    function M.theme(seed)
+        local lib = M.lib()
+        if lib == nil then return nil end
+        if M._theme == nil then
+            local ok, theme = pcall(lib.Theme.new, seed or lib.Theme.DefaultSeed, "Dark")
+            if ok then M._theme = theme end
+        elseif seed ~= nil then
+            pcall(M._theme.SetSeedColor, M._theme, seed)
+        end
+        return M._theme
+    end
+    return M
+end)()
 K.ClassicGlass = (function()
     local G = {}
     local env = (getgenv and getgenv()) or {}
-    local enabled = env.KiciaClassicGlass ~= false
+    local killed = env.KiciaClassicGlass == false
+    local enabled = not killed -- the frost glass look (see-through surfaces): off in the Material 3 skin
+    local styled = not killed  -- glass or Material 3: palette, font, radii, corners
+    local skin = "glass"
+    G.Skin = skin
     G.Enabled = enabled
     local rgb = Color3.fromRGB
     -- the palette before the glass skin (the config defaults still carry it)
@@ -15370,11 +16156,28 @@ K.ClassicGlass = (function()
         GradientDark = rgb(31, 37, 48), GradientDeep = rgb(16, 20, 27), TabHighlight = rgb(104, 116, 136),
         TabShadow = rgb(52, 66, 82), Shadow = rgb(0, 0, 0),
     }
+    -- Material 3: the dark baseline scheme of the Material-Design-3-Roblox-lua-ui library (surface #141218,
+    -- surface containers, primary #D0BCFF, secondary container #4A4458); flat, opaque, large rounded shapes
+    local M3 = {
+        Accent = rgb(208, 188, 255), Outline = rgb(73, 69, 79), Background = rgb(20, 18, 24),
+        ElementBackground = rgb(33, 31, 38), TabButtonSelected = rgb(74, 68, 88), Unselected = rgb(202, 196, 208),
+        TextColor = rgb(230, 224, 233), ToggleCircleUnselected = rgb(147, 143, 153),
+        ToggleBackgroundUnselected = rgb(54, 52, 59), GradientTop = rgb(43, 41, 48), GradientMid = rgb(33, 31, 38),
+        GradientDark = rgb(29, 27, 32), GradientDeep = rgb(20, 18, 24), TabHighlight = rgb(74, 68, 88),
+        TabShadow = rgb(51, 45, 65), Shadow = rgb(0, 0, 0),
+    }
+    local SKINS = { glass = GLASS, m3 = M3 }
     G.Palette = enabled and GLASS or OLD
-    if enabled then
-        local function nunito(weight) return Font.new("rbxasset://fonts/families/Nunito.json", weight, Enum.FontStyle.Normal) end
-        G.Fonts = { Medium = nunito(Enum.FontWeight.Medium), SemiBold = nunito(Enum.FontWeight.SemiBold), Bold = nunito(Enum.FontWeight.Bold) }
+    -- the font table is filled in place (the menu modules keep a reference to it), so the skin can change it live
+    local FONT_FILES = { glass = "rbxasset://fonts/families/Nunito.json", m3 = "rbxasset://fonts/families/GothamSSm.json" }
+    local function fillFonts(file)
+        local t = G.Fonts or {}
+        t.Medium = Font.new(file, Enum.FontWeight.Medium, Enum.FontStyle.Normal)
+        t.SemiBold = Font.new(file, Enum.FontWeight.SemiBold, Enum.FontStyle.Normal)
+        t.Bold = Font.new(file, Enum.FontWeight.Bold, Enum.FontStyle.Normal)
+        G.Fonts = t
     end
+    if enabled then fillFonts(FONT_FILES.glass) end
     G.WindowRadius = enabled and 16 or 6
     G.SectionRadius = enabled and 12 or 6
     G.BubbleRadius = enabled and 13 or 6
@@ -15464,7 +16267,11 @@ K.ClassicGlass = (function()
         cornerDone[c] = true
         local r = c.CornerRadius
         if r.Scale == 0 and r.Offset >= 2 and r.Offset <= 8 then
-            c.CornerRadius = UDim.new(0, math.floor(r.Offset * 1.5 + 0.5))
+            if skin == "m3" then
+                c.CornerRadius = UDim.new(0, math.min(16, math.floor(r.Offset * 2 + 0.5)))
+            else
+                c.CornerRadius = UDim.new(0, math.floor(r.Offset * 1.5 + 0.5))
+            end
         end
     end
     local function onAdded(d)
@@ -15530,7 +16337,7 @@ K.ClassicGlass = (function()
     end
     -- the Classic menu's three ScreenGuis
     function G.attach(trove, win, hud, pop)
-        if not enabled then return end
+        if not styled then return end
         for gui, name in { [win] = "win", [hud] = "hud", [pop] = "pop" } do
             layers[gui] = name
             trove:Connect(gui.DescendantAdded, onAdded)
@@ -15547,10 +16354,76 @@ K.ClassicGlass = (function()
         return math.abs(a.R - b.R) < 0.003 and math.abs(a.G - b.G) < 0.003 and math.abs(a.B - b.B) < 0.003
     end
     function G.migrate(key, c)
-        if not enabled or typeof(c) ~= "Color3" then return c end
-        local o, n = OLD[key], GLASS[key]
-        if o ~= nil and n ~= nil and same(o, c) then return n end
+        if not styled or typeof(c) ~= "Color3" then return c end
+        local n = SKINS[skin][key]
+        if n == nil then return c end
+        -- a colour equal to the stock value of any skin was never picked by the user: it takes the current skin's
+        for _, palette in { OLD, GLASS, M3 } do
+            local o = palette[key]
+            if o ~= nil and same(o, c) then return n end
+        end
         return c
+    end
+    -- UI Style "Material 3" / "Classic": the Classic menu in Material 3 colours, shapes and font, or in the frost glass.
+    -- Called when the menu is built; the palette, the fonts and the radii change in place, the menu is built after.
+    -- the menu tokens from the library's colour roles
+    local function derive(theme)
+        local c = theme.Colors
+        return {
+            Accent = c.Primary, Outline = c.OutlineVariant, Background = c.Surface, ElementBackground = c.SurfaceContainer,
+            TabButtonSelected = c.SecondaryContainer, Unselected = c.OnSurfaceVariant, TextColor = c.OnSurface,
+            ToggleCircleUnselected = c.Outline, ToggleBackgroundUnselected = c.SurfaceContainerHighest,
+            GradientTop = c.SurfaceContainerHigh, GradientMid = c.SurfaceContainer, GradientDark = c.SurfaceContainerLow,
+            GradientDeep = c.Surface, TabHighlight = c.SecondaryContainer, TabShadow = c.SurfaceContainerHighest,
+            Shadow = c.Shadow,
+        }
+    end
+    function G.setSkin(name)
+        if killed then return end
+        local new = (name == "Material 3") and "m3" or "glass"
+        if new == skin then return end
+        local old = skin
+        if new == "m3" then
+            -- an accent colour the user picked becomes the seed of the scheme; otherwise the baseline purple
+            local seed
+            local okT, tokens0 = pcall(function() return tbl17.z() end)
+            if okT and type(tokens0) == "table" and typeof(tokens0.Accent) == "Color3" then
+                local a = tokens0.Accent
+                if not (same(a, OLD.Accent) or same(a, GLASS.Accent) or same(a, M3.Accent)
+                    or (G.M3Dynamic ~= nil and same(a, G.M3Dynamic.Accent))) then
+                    seed = a
+                end
+            end
+            local theme = K.MD3.theme(seed)
+            if theme ~= nil then
+                local okD, palette = pcall(derive, theme)
+                if okD then
+                    G.M3Dynamic = palette
+                    SKINS.m3 = palette
+                end
+            end
+        end
+        skin = new
+        G.Skin = new
+        enabled = (new == "glass")
+        G.Enabled = enabled
+        local ok, tokens = pcall(function() return tbl17.z() end)
+        if ok and type(tokens) == "table" then
+            for key, c in SKINS[new] do
+                local cur = tokens[key]
+                -- the old skin's own colours (and the stock ones) move to the new skin; a colour the user picked stays
+                if typeof(cur) ~= "Color3" or (key == "Accent" and new == "m3")
+                    or same(cur, SKINS[old][key] or c) or same(cur, OLD[key] or c) then
+                    tokens[key] = c
+                end
+            end
+        end
+        fillFonts(FONT_FILES[new])
+        if new == "m3" then
+            G.WindowRadius, G.SectionRadius, G.BubbleRadius = 28, 16, 16
+        else
+            G.WindowRadius, G.SectionRadius, G.BubbleRadius = 16, 12, 13
+        end
     end
     -- the blur behind the window (as Lite makes it); off while the window is hidden, made again on a new camera
     function G.acrylic(trove, frame, radius)
@@ -16626,7 +17499,7 @@ return r.c
 end
 end
 do -- s
-local function fn35()return table.freeze(K.ClassicGlass.Fonts or {Medium=Font.new("rbxassetid://12187365364",Enum.FontWeight.Medium,Enum.FontStyle.Normal),SemiBold=Font.new("rbxassetid://12187365364",Enum.FontWeight.SemiBold,Enum.FontStyle.Normal),Bold=Font.new("rbxassetid://12187365364",Enum.FontWeight.Bold,Enum.FontStyle.Normal)});end
+local function fn35()return (K.ClassicGlass.Fonts or {Medium=Font.new("rbxassetid://12187365364",Enum.FontWeight.Medium,Enum.FontStyle.Normal),SemiBold=Font.new("rbxassetid://12187365364",Enum.FontWeight.SemiBold,Enum.FontStyle.Normal),Bold=Font.new("rbxassetid://12187365364",Enum.FontWeight.Bold,Enum.FontStyle.Normal)});end
 
 tbl17.s = function()
 local s = tbl17.cache.s
@@ -16806,7 +17679,7 @@ local tbl19 = { Tokens = v115 }
 
 local function fn36(arg, arg2)
 local n = #arg
-if n == 1 then
+if n == 1 or K.ClassicGlass.Skin == "m3" then
 return ColorSequence.new(v115[arg[1]])
 end
 local tbl20 = {}
@@ -17462,6 +18335,7 @@ end
 index2.SetLabel = function(arg, label)
 arg.Label = label
 arg._menu:InvalidateSearch()
+if arg._m3Title ~= nil then arg._m3Title(label) end
 local titleLabel = arg.TitleLabel
 
 if titleLabel ~= nil then
@@ -17479,6 +18353,7 @@ if arg._visible == visible then
 return
 end
 arg._visible = visible
+if arg._m3Vis ~= nil then arg._m3Vis() end
 local frame = arg.Frame
 
 if frame ~= nil then
@@ -17598,6 +18473,59 @@ local function createFrame(arg, parent, arg2)
 local menu = arg._menu
 local variant = arg._variant
 local button = v117.get().Button
+local md3, md3Theme = K.MD3._lib, K.MD3._theme
+if K.ClassicGlass.Skin == "m3" and md3 ~= nil and md3Theme ~= nil then
+-- Material 3: the library's Button (primary = Filled, default = Tonal, ghost = Text) in the same slot
+local holder = Instance.new("Frame")
+holder.AnchorPoint = Vector2.new(v86[63], v86[186])
+holder.Position = UDim2.new(1, -v86[63], 0, 1)
+holder.Size = UDim2.fromOffset(v86[186], button.VisualHeight)
+holder.BorderSizePixel = 0
+holder.BackgroundTransparency = 1
+holder.Parent = parent
+local okButton, mb = pcall(md3.Button.new, {
+Text = arg.Label,
+Variant = variant == "primary" and "Filled" or (variant == "ghost" and "Text" or "Tonal"),
+Theme = md3Theme,
+Size = UDim2.fromScale(1, 1),
+Parent = holder,
+})
+if okButton and mb ~= nil then
+arg._title = mb._label
+local function fire()
+arg._onClick()
+arg.Clicked:Fire()
+end
+local counting = false
+mb.Activated:Connect(function()
+if not arg._requiresConfirm then
+fire()
+return
+end
+if not counting then
+counting = true
+task.spawn(function()
+for i = 3, 1, -1 do
+if not counting then return end
+mb:SetText(string.format("%s (%s)", "Are you sure?", tostring(i)))
+task.wait(1)
+end
+if counting then
+counting = false
+mb:SetText(arg.Label)
+end
+end)
+else
+counting = false
+mb:SetText(arg.Label)
+fire()
+end
+end)
+arg2.Trove:Add(function() pcall(mb.Destroy, mb) end)
+return holder
+end
+holder:Destroy()
+end
 local transparency = 0
 local n = 0
 
@@ -18024,6 +18952,12 @@ uiGradient.Parent = frame
 local uiCorner = Instance.new("UICorner")
 uiCorner.CornerRadius = UDim.new(0, arg3.CornerRadius or 5)
 uiCorner.Parent = frame
+if K.ClassicGlass.Skin == "m3" then
+-- Material 3 menu surface: the container colour, flat
+uiGradient.Enabled = false
+v119:Bind(frame, "BackgroundColor3", "GradientMid")
+uiCorner.CornerRadius = UDim.new(0, 12)
+end
 end
 
 local uiCorner = Instance.new("UICorner")
@@ -18032,6 +18966,10 @@ uiCorner.Parent = canvasGroup
 local uiStroke = Instance.new("UIStroke")
 v119:Bind(uiStroke, "Color", "Outline")
 uiStroke.Parent = canvasGroup
+if K.ClassicGlass.Skin == "m3" then
+uiCorner.CornerRadius = UDim.new(0, 12)
+uiStroke.Transparency = 0.6
+end
 
 if arg3.Glow then
 v115.addGlow(v119, canvasGroup, { Amount = 5, DampingFactor = 0.6 })
@@ -18314,6 +19252,10 @@ return value == arg2
 end
 
 local function fn42(arg, arg2, arg3, arg4)
+if arg2.Paint ~= nil then
+arg2.Selected = arg3 and true or false
+arg2.Paint()
+end
 local Unselected = v121.get("Unselected")
 local imageTransparency = 1
 
@@ -18426,13 +19368,39 @@ imageLabel.Size = UDim2.fromOffset(14, 14)
 imageLabel.BorderSizePixel = 0
 imageLabel.Parent = textButton
 
+local row = { Button = textButton, Tick = imageLabel }
+if K.ClassicGlass.Skin == "m3" then
+local itemCorner = Instance.new("UICorner")
+itemCorner.CornerRadius = UDim.new(0, 8)
+itemCorner.Parent = textButton
+row.Paint = function()
+if row.Selected then
+textButton.BackgroundColor3 = v121.get("TabButtonSelected")
+textButton.BackgroundTransparency = 0
+elseif row.Hover then
+textButton.BackgroundColor3 = v121.get("TextColor")
+textButton.BackgroundTransparency = 0.9
+else
+textButton.BackgroundTransparency = 1
+end
+end
+arg._trove:Connect(textButton.MouseEnter, function()
+row.Hover = true
+row.Paint()
+end)
+arg._trove:Connect(textButton.MouseLeave, function()
+row.Hover = false
+row.Paint()
+end)
+end
+
 v119.connectClick(arg._trove, textButton, function()
 if arg2.Popup:IsOpen() then
 fn45(arg, layoutOrder)
 end
 end)
 
-return { Button = textButton, Tick = imageLabel }
+return row
 end
 
 local function fn47(arg)
@@ -18705,6 +19673,13 @@ end
 uiStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 arg2.Batch:Bind(uiStroke, "Color", "Outline")
 uiStroke.Parent = textButton
+if K.ClassicGlass.Skin == "m3" then
+-- Material 3 outlined field: no fill, 1 px outline
+uiGradient.Enabled = false
+textButton.BackgroundTransparency = 1
+uiCorner.CornerRadius = UDim.new(0, 8)
+uiStroke.Thickness = 1
+end
 local imageLabel = Instance.new("ImageLabel")
 imageLabel.Image = "rbxassetid://84796267467531"
 imageLabel.BackgroundTransparency = v86[63]
@@ -19487,6 +20462,35 @@ arg2.Batch:Bind(uiStroke, v86[27], v86[139])
 uiStroke.Parent = frame
 local v123 = v119.buildThumb(frame)
 v123.Position = UDim2.fromScale(1, 0.5)
+local md3, md3Theme = K.MD3._lib, K.MD3._theme
+if K.ClassicGlass.Skin == "m3" and md3 ~= nil and md3Theme ~= nil then
+-- Material 3: the library's Slider draws the track, the fill and the handle; the Classic track keeps the dragging,
+-- the step and the value box
+local okSlider, ms = pcall(md3.Slider.new, {
+Min = arg.Min, Max = arg.Max, Value = arg.Value, Theme = md3Theme, Size = UDim2.new(1, 0, 0, 28), Parent = v121,
+})
+if okSlider and ms ~= nil then
+v121.BackgroundTransparency = 1
+frame.BackgroundTransparency = 1
+v123.BackgroundTransparency = 1
+for _, holder in { v121, frame } do
+local st = holder:FindFirstChildOfClass("UIStroke")
+if st ~= nil then st.Enabled = false end
+local gr = holder:FindFirstChildOfClass("UIGradient")
+if gr ~= nil then gr.Enabled = false end
+end
+ms.Instance.AnchorPoint = Vector2.new(0, 0.5)
+ms.Instance.Position = UDim2.fromScale(0, 0.5)
+for _, part in { ms._trackHitArea, ms._handleArea } do
+part.Active = false
+part.Interactable = false
+end
+arg2.Trove:Connect(arg.ValueChanged, function()
+ms:SetValue(arg.Value, true)
+end)
+arg2.Trove:Add(function() pcall(ms.Destroy, ms) end)
+end
+end
 local instance = Instance.new(v86[128])
 instance.AnchorPoint = Vector2.new(1, 0.5)
 instance.Position = UDim2.fromScale(v86[63], 0.5)
@@ -19731,6 +20735,11 @@ uiCorner.Parent = frame
 local instance2 = Instance.new(v86[85])
 instance2.Color = v122.get("Outline")
 instance2.Parent = frame
+if K.ClassicGlass.Skin == "m3" then
+instance2.Enabled = false
+frame.BackgroundColor3 = v122.get("ToggleBackgroundUnselected")
+uiCorner.CornerRadius = UDim.new(0, 8)
+end
 local textBox = Instance.new("TextBox")
 textBox.ClearTextOnFocus = false
 textBox.FontFace = v117.SemiBold
@@ -20917,6 +21926,7 @@ v122.Repaint(true)
 end
 
 local function createTextButton(arg, parent, arg2)
+if arg._m3NoSwatch then return nil end
 local textButton = Instance.new("TextButton")
 textButton.AnchorPoint = Vector2.new(1, 0.5)
 textButton.Position = UDim2.fromScale(1, 0.5)
@@ -20928,6 +21938,7 @@ textButton.AutoButtonColor = false
 textButton.Parent = parent
 local uiCorner = Instance.new("UICorner")
 uiCorner.CornerRadius = UDim.new(v86[186], v86[175])
+if K.ClassicGlass.Skin == "m3" then uiCorner.CornerRadius = UDim.new(0.5, 0) end
 uiCorner.Parent = textButton
 -- a black swatch (Background, Element Background) was invisible on the black menu: give every swatch an outline
 local swatchStroke = Instance.new("UIStroke")
@@ -21563,6 +22574,26 @@ local index2 = {}
 index2.__index = index2
 
 local function fn37(arg, arg2, arg3, arg4)
+if arg2.Stroke ~= nil then -- Material 3 switch
+local accent = v117.get("Accent")
+local hue, sat = accent:ToHSV()
+local thumbOn = Color3.fromHSV(hue, math.min(1, sat + 0.1), 0.3)
+local center = UDim2.fromOffset(arg3 and 36 or 16, 16)
+local size = UDim2.fromOffset(arg3 and 24 or 16, arg3 and 24 or 16)
+local circleColor = arg3 and thumbOn or v117.get("ToggleCircleUnselected")
+if arg4 then
+arg2.Fill.BackgroundTransparency = arg3 and 0 or 1
+arg2.Stroke.Transparency = arg3 and 1 or 0
+arg2.Circle.BackgroundColor3 = circleColor
+arg2.Circle.Position = center
+arg2.Circle.Size = size
+return
+end
+arg._menu:Tween(arg2.Fill, { BackgroundTransparency = arg3 and 0 or 1 })
+arg._menu:Tween(arg2.Stroke, { Transparency = arg3 and 1 or 0 })
+arg._menu:Tween(arg2.Circle, { BackgroundColor3 = circleColor, Position = center, Size = size })
+return
+end
 local backgroundTransparency = v86[63]
 local ToggleCircleUnselected = v117.get("ToggleCircleUnselected")
 local udim2 = UDim2.fromOffset(v86[155], 2)
@@ -21585,17 +22616,49 @@ arg._menu:Tween(arg2.Circle, { BackgroundColor3 = ToggleCircleUnselected, Positi
 end
 
 local function fn38(arg, parent, arg2)
+local md3, md3Theme = K.MD3._lib, K.MD3._theme
+if K.ClassicGlass.Skin == "m3" and md3 ~= nil and md3Theme ~= nil then
+local okSwitch, sw = pcall(md3.Switch.new, { Value = arg.Value, Theme = md3Theme, Parent = parent })
+if okSwitch and sw ~= nil then
+sw.Instance.AnchorPoint = Vector2.new(1, v86[101])
+sw.Instance.Position = UDim2.fromScale(1, v86[101])
+sw.Instance.Active = false
+sw.Instance.Interactable = false -- the row's click toggles it (as in the other forms); the switch only shows the state
+local rowFrame = arg.Row.Frame
+if rowFrame ~= nil then
+v116.connectClick(arg2.Trove, rowFrame, function()
+arg:Set(not arg.Value)
+end)
+end
+arg2.Trove:Connect(arg.ValueChanged, function(value)
+sw:SetValue(value, true)
+end)
+arg2.Trove:Add(function() pcall(sw.Destroy, sw) end)
+arg._rt = { Switch = sw }
+return sw.Instance
+end
+end
 local instance = Instance.new(v86[128])
 instance.AnchorPoint = Vector2.new(1, v86[101])
 instance.Position = UDim2.fromScale(1, v86[101])
-instance.Size = UDim2.fromOffset(32, 20)
+local m3 = K.ClassicGlass.Skin == "m3"
+instance.Size = m3 and UDim2.fromOffset(52, 32) or UDim2.fromOffset(32, 20)
 instance.BorderSizePixel = 0
-instance.BackgroundColor3 = color
+instance.BackgroundColor3 = m3 and v117.get("ToggleBackgroundUnselected") or color
 instance.Parent = parent
+local m3Stroke
+if m3 then
+m3Stroke = Instance.new("UIStroke")
+m3Stroke.Color = v117.get("ToggleCircleUnselected")
+m3Stroke.Thickness = 2
+m3Stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+m3Stroke.Parent = instance
+else
 local instance2 = Instance.new(v86[46])
 instance2.Rotation = 90
 arg2.Batch:BindGradient(instance2, { "ToggleBackgroundUnselected", "GradientDark" })
 instance2.Parent = instance
+end
 local uiCorner = Instance.new("UICorner")
 uiCorner.CornerRadius = UDim.new(1, 0)
 uiCorner.Parent = instance
@@ -21615,10 +22678,11 @@ frame.Size = UDim2.fromOffset(16, 16)
 frame.BorderSizePixel = v86[186]
 frame.BackgroundColor3 = v117.get("ToggleCircleUnselected")
 frame.Parent = instance
+if m3 then frame.AnchorPoint = Vector2.new(0.5, 0.5) end
 local uiCorner3 = Instance.new("UICorner")
 uiCorner3.CornerRadius = UDim.new(1, v86[186])
 uiCorner3.Parent = frame
-local rt = { Fill = instance3, Circle = frame }
+local rt = { Fill = instance3, Circle = frame, Stroke = m3Stroke }
 arg._rt = rt
 local frame2 = arg.Row.Frame
 
@@ -21673,7 +22737,7 @@ _rt = nil,
 
 arg2:AttachRight(function(arg5, arg6)
 return fn38(obj, arg5, arg6)
-end, 32, nil, arg3)
+end, K.ClassicGlass.Skin == "m3" and 52 or 32, nil, arg3)
 
 return obj
 end
@@ -22934,6 +23998,7 @@ uiCorner.Parent = frame
 local instance = Instance.new(v86[85])
 arg:Bind(instance, v86[27], "Outline")
 instance.Parent = frame
+if K.ClassicGlass.Skin == "m3" then instance.Enabled = false end
 return frame
 end,
 elementsContainer = function(parent, position, size)
@@ -24382,6 +25447,19 @@ uiPadding.PaddingRight = UDim.new(0, v86[175])
 uiPadding.PaddingLeft = UDim.new(0, 1)
 uiPadding.Parent = instance
 arg._rt = { Outline = frame, Input = instance }
+if K.ClassicGlass.Skin == "m3" then
+frame.BackgroundTransparency = 1
+uiCorner.CornerRadius = UDim.new(0, 8)
+uiStroke.Thickness = 1
+arg2.Trove:Connect(instance.Focused, function()
+uiStroke.Thickness = 2
+uiStroke.Color = v118.get("Accent")
+end)
+arg2.Trove:Connect(instance.FocusLost, function()
+uiStroke.Thickness = 1
+uiStroke.Color = v118.get("Outline")
+end)
+end
 local tweenInfo = TweenInfo.new(0.05, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, v86[186], false, 0)
 
 local function fn36(arg3)
@@ -24956,6 +26034,11 @@ end))
 end
 
 local function fn39(arg, arg2, arg3)
+if arg._m3ms ~= nil then
+-- a row added to a section the library window draws: made after its control exists
+task.defer(K.M3Menu.realizeEntry, arg, arg2)
+return
+end
 local elements = arg._elements
 local ctx = arg._ctx
 local batch = arg._batch
@@ -25342,6 +26425,7 @@ local function fn43()
 local v141 = arg2:Get(config)
 arg:SetAnimationMode(v141.Mode, v86[34])
 arg:SetAnimationSpeed(v141.Speed, true)
+arg.AnimStops = v141.Stops
 
 if v141.BreathingMin ~= nil or v141.BreathingMax ~= nil then
 arg:SetAnimationBreathingRange({
@@ -25672,6 +26756,10 @@ return
 end
 arg._visible = visible
 arg._menu:InvalidateSearch()
+if arg._m3ms ~= nil then
+K.M3Menu.containerVisible(arg)
+return
+end
 local rootFrame = arg._rootFrame
 if rootFrame == nil then
 return
@@ -25697,6 +26785,7 @@ end
 arg._trove:Destroy()
 end
 
+if K.M3Menu ~= nil then K.M3Menu.wrapContainer(index2) else K.M3Pending = index2 end
 return index2
 end
 
@@ -26267,6 +27356,12 @@ uiGradient.Parent = frame
 local uiCorner3 = Instance.new("UICorner")
 uiCorner3.CornerRadius = UDim.new(0, 8)
 uiCorner3.Parent = canvasGroup2
+if K.ClassicGlass.Skin == "m3" then
+uiGradient.Enabled = false
+v127:Bind(frame, "BackgroundColor3", "GradientTop")
+uiCorner2.CornerRadius = UDim.new(0, 28)
+uiCorner3.CornerRadius = UDim.new(0, 28)
+end
 local uiStroke = Instance.new("UIStroke")
 v127:Bind(uiStroke, "Color", "Outline")
 uiStroke.Parent = canvasGroup2
@@ -26369,6 +27464,7 @@ frame6.BorderSizePixel = 0
 frame6.ZIndex = 3
 v127:Bind(frame6, "BackgroundColor3", "Accent")
 frame6.Parent = canvasGroup2
+if K.ClassicGlass.Skin == "m3" then frame6.Visible = false end
 local uiGradient2 = Instance.new("UIGradient")
 local numberSequence = NumberSequence.new
 local tbl18 = {}
@@ -29588,7 +30684,7 @@ textButton.AutoButtonColor = false
 v122:Bind(textButton, "BackgroundColor3", "TabButtonSelected")
 textButton.Parent = subtabs
 local instance = Instance.new(v86[98])
-instance.CornerRadius = UDim.new(v86[186], 6)
+instance.CornerRadius = UDim.new(v86[186], K.ClassicGlass.Skin == "m3" and 16 or 6)
 instance.Parent = textButton
 local flag19 = arg5.Icon ~= nil and arg5.Icon ~= ""
 local imageLabel = nil
@@ -29973,6 +31069,10 @@ local uiStroke = Instance.new("UIStroke")
 uiStroke.Color = v119.get("TabHighlight")
 uiStroke.Transparency = v86[186]
 uiStroke.Parent = frame
+if K.ClassicGlass.Skin == "m3" then
+uiStroke.Enabled = false
+uiCorner.CornerRadius = UDim.new(0.5, 0)
+end
 local imageLabel = Instance.new("ImageLabel")
 imageLabel.AnchorPoint = Vector2.new(0, 0.5)
 imageLabel.Position = UDim2.new(0, n, 0.5, 0)
@@ -30137,6 +31237,10 @@ frame3.Size = UDim2.new(1, -1, 0, 1)
 frame3.BorderSizePixel = 0
 arg2:Bind(frame3, "BackgroundColor3", "Outline")
 frame3.Parent = frame2
+if K.ClassicGlass.Skin == "m3" then
+frame3.Visible = false
+frame2.BackgroundTransparency = 1
+end
 local frame4 = Instance.new("Frame")
 frame4.BackgroundTransparency = v86[63]
 frame4.Position = UDim2.fromOffset(horizontalInset, v86[186])
@@ -30392,7 +31496,7 @@ instance.BorderSizePixel = v86[186]
 instance.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 instance.Parent = frame
 -- (frost glass) no rail surface of its own: square corners would stick out of the round window
-instance.Visible = not K.ClassicGlass.Enabled
+instance.Visible = not K.ClassicGlass.Enabled and K.ClassicGlass.Skin ~= "m3"
 local uiGradient = Instance.new("UIGradient")
 uiGradient.Rotation = 90
 v115.bindSurfaceGradient(arg3, uiGradient, { v86[134], "GradientMid", "GradientDark" })
@@ -30402,7 +31506,7 @@ frame2.BackgroundColor3 = Color3.fromRGB(255, 255, v86[108])
 frame2.Size = UDim2.new(1, v86[186], 0, rail.HeaderHeight)
 frame2.BorderSizePixel = 0
 frame2.Parent = frame
-if K.ClassicGlass.Enabled then frame2.BackgroundTransparency = 1 end
+if K.ClassicGlass.Enabled or K.ClassicGlass.Skin == "m3" then frame2.BackgroundTransparency = 1 end
 local instance2 = Instance.new(v86[46])
 instance2.Rotation = 90
 v115.bindSurfaceGradient(arg3, instance2, { "GradientTop", v86[187], "GradientDark" })
@@ -30429,6 +31533,7 @@ frame3.Size = UDim2.new(v86[63], 0, 0, v86[63])
 frame3.BorderSizePixel = 0
 arg3:Bind(frame3, v86[5], "Accent")
 frame3.Parent = frame2
+if K.ClassicGlass.Skin == "m3" then frame3.Visible = false end
 local uiGradient2 = Instance.new("UIGradient")
 local numberSequence = NumberSequence.new
 local tbl18 = {}
@@ -30489,6 +31594,12 @@ instance5.Parent = frame5
 local instance6 = Instance.new(v86[98])
 instance6.CornerRadius = UDim.new(0, K.ClassicGlass.BubbleRadius)
 instance6.Parent = frame5
+if K.ClassicGlass.Skin == "m3" then
+instance5.Enabled = false
+arg3:Bind(frame5, "BackgroundColor3", "TabButtonSelected")
+frame5.Size = UDim2.fromOffset(56, 32)
+instance6.CornerRadius = UDim.new(0, 16)
+end
 v117.attachOverflowCues(arg2, arg3, instance3, frame, v86[197])
 
 return setmetatable({
@@ -30510,7 +31621,7 @@ index2.MoveIndicator = function(arg, arg2)
 local indicator = arg._indicator
 
 if not (n26 >= 4814) then
-local udim2 = UDim2.new(v86[101], 0, 0, arg2.AbsolutePosition.Y - arg._holder.AbsolutePosition.Y)
+local udim2 = UDim2.new(v86[101], 0, 0, arg2.AbsolutePosition.Y - arg._holder.AbsolutePosition.Y + (K.ClassicGlass.Skin == "m3" and (10 + v116.get().Rail.TabIconSize / 2 - 16) or 0))
 v117.scrollIntoView(arg._scroll, arg2, "Y")
 
 if not indicator.Visible then
@@ -31427,7 +32538,7 @@ frame.Size = arg3.Size or v123.resolveDefaultSize()
 frame.BorderSizePixel = v86[186]
 frame.Active = true
 frame.Visible = false
-v125:Bind(frame, "BackgroundColor3", "Background")
+v125:Bind(frame, "BackgroundColor3", K.ClassicGlass.Skin == "m3" and "ElementBackground" or "Background")
 frame.Parent = parent
 local v126 = v116.get()
 local instance = Instance.new(v86[92])
@@ -31454,6 +32565,7 @@ local instance2 = Instance.new(v86[85])
 instance2.Transparency = v86[84]
 v125:Bind(instance2, v86[27], "Outline")
 instance2.Parent = frame
+if K.ClassicGlass.Skin == "m3" then instance2.Enabled = false end
 v115.addGlow(v125, frame, { Amount = 5, DampingFactor = v86[84], Token = K.ClassicGlass.Enabled and "Shadow" or nil })
 local size = frame.Size
 local stateData = arg:GetStateData()
@@ -31490,7 +32602,7 @@ instance3.BorderSizePixel = 0
 instance3.BackgroundColor3 = Color3.fromRGB(v86[108], 255, v86[108])
 instance3.Parent = frame
 -- (frost glass) this opaque bottom band would read as a dark stripe across the glass
-instance3.Visible = not K.ClassicGlass.Enabled
+instance3.Visible = not K.ClassicGlass.Enabled and K.ClassicGlass.Skin ~= "m3"
 local uiGradient = Instance.new("UIGradient")
 uiGradient.Rotation = v86[45]
 v125:BindGradient(uiGradient, { "Background", "GradientDeep" })
@@ -31502,6 +32614,7 @@ frame2.Size = UDim2.new(1, 0, v86[186], 5)
 frame2.BorderSizePixel = v86[186]
 frame2.ZIndex = frame.ZIndex + 1
 frame2.Parent = frame
+if K.ClassicGlass.Skin == "m3" then frame2.Visible = false end
 local instance4 = Instance.new(v86[128])
 instance4.BackgroundTransparency = 0.08
 instance4.Position = UDim2.new(0, v86[186], 0, 0)
@@ -31552,6 +32665,10 @@ uiCorner2.Parent = frame3
 local uiStroke2 = Instance.new("UIStroke")
 uiStroke2.Parent = frame3
 v125:Bind(uiStroke2, "Color", "Outline")
+if K.ClassicGlass.Skin == "m3" then
+uiStroke2.Enabled = false
+uiCorner2.CornerRadius = UDim.new(0, 20)
+end
 
 local obj = setmetatable({
 _trove = v124,
@@ -31960,6 +33077,18 @@ textLabel.TextTransparency = v86[63]
 textLabel.TextXAlignment = Enum.TextXAlignment.Left
 textLabel.TextYAlignment = Enum.TextYAlignment.Center
 textLabel.Parent = instance
+if K.ClassicGlass.Skin == "m3" then
+-- Material 3 snackbar: the inverse surface, dark text, 8 px corners, no outline
+local colors = K.MD3._theme ~= nil and K.MD3._theme.Colors or nil
+local surface = colors ~= nil and colors.InverseSurface or Color3.fromRGB(230, 224, 233)
+local onSurface = colors ~= nil and colors.InverseOnSurface or Color3.fromRGB(50, 47, 53)
+local emphasis = colors ~= nil and colors.InversePrimary or Color3.fromRGB(103, 80, 164)
+instance.BackgroundColor3 = surface
+uiCorner.CornerRadius = UDim.new(0, 8)
+uiStroke.Enabled = false
+textLabel.TextColor3 = onSurface
+textLabel.Text = fn38(arg2, onSurface, emphasis)
+end
 frame.Parent = arg.Parent
 
 local tbl19 = {
@@ -31991,7 +33120,7 @@ index2._AnimateIn = function(arg)
 local trove = arg._trove
 local motionTrove = arg._motionTrove
 local bar = arg._bar
-trove:Add(tweenService:Create(bar, tweenInfo, { BackgroundTransparency = 0.4 })):Play()
+trove:Add(tweenService:Create(bar, tweenInfo, { BackgroundTransparency = K.ClassicGlass.Skin == "m3" and 0 or 0.4 })):Play()
 trove:Add(tweenService:Create(arg._stroke, tweenInfo, { Transparency = 0.4 })):Play()
 trove:Add(tweenService:Create(arg._label, tweenInfo, { TextTransparency = v86[186] })):Play()
 local v116 = motionTrove:Add(tweenService:Create(bar, tweenInfo, { Position = fn39(arg._alignX, 4) }))
@@ -32751,13 +33880,29 @@ end,
 end
 arg:AddDropdown({
 Label = "UI Style",
-Options = { "Starlight", "Lite", "Matcha", "KH V2", "Setsuna", "Setsuna Drop", "Classic" },
+Options = { "Starlight", "Lite", "Matcha", "KH V2", "Setsuna", "Setsuna Drop", "Classic", "Material 3" },
 Default = K.UIMode(),
-Tooltip = "Classic (default) is the script's own menu. Starlight is built into the script; if it fails, the classic menu is shown for that session.",
+Tooltip = "Classic (default) is the script's own menu. Material 3 is the same menu in Material Design 3 colours and shapes. Starlight is built into the script; if it fails, the classic menu is shown for that session.",
 OnChanged = function(mode)
 if mode ~= nil and mode ~= K.UIMode() then K.SwitchUI(mode) end
 end,
 })
+if K.ClassicGlass.Skin == "m3" and K.M3Desc ~= nil then
+    local descState = arg2:GetStateData()
+    K.M3Desc.set(descState ~= nil and descState.ShowDescriptions == true)
+    arg:AddToggle({
+        Label = "Show Descriptions",
+        Default = K.M3Desc.on,
+        Tooltip = "Show the small description under each feature in the Material 3 menu (off by default)",
+        OnChanged = function(on)
+            K.M3Desc.set(on)
+            if descState ~= nil then
+                descState.ShowDescriptions = on == true
+                arg2:SaveState()
+            end
+        end,
+    })
+end
 arg:AddDropdown({
 Label = "Low-Load Mode",
 Options = K.PerfOrder or { "Auto (window inactive)", "Auto, keep 3D on", "Always", "Off" },
@@ -33015,7 +34160,7 @@ setthreadidentity(v143)
 local tbl18 = { Title = obj.Title, Icon = obj.Icon, Username = obj._watermarkUsername }
 
 obj._chrome = {
-Window = v134.new(obj:View(), v138, v136, tbl18),
+Window = K.M3Menu.pick(obj:View(), v138, v136, tbl18, v134),
 Watermark = v133.new(obj:View(), v137, v136, tbl18),
 SearchPalette = v125.new(obj:View(), v136),
 }
@@ -34903,6 +36048,41 @@ Scale = 100,
 PosX = 50,
 PosY = 12,
 Color = Color3.fromRGB(80, 210, 110),
+}
+
+--  Music Lyrics (player + 3D lyrics, fed by NowPlaying.exe / the Now Playing service on 127.0.0.1:9863)
+assert(tbl19.MusicLyrics == nil, "Duplicate default configuration key 'MusicLyrics'")
+tbl19.MusicLyrics = {
+Enabled = false,
+Hud = true,
+HudStyle = "Card",
+Cover = true,
+CoverColor = true,
+Lyrics3D = true,
+Translation = false,
+Rainbow = false,
+Follow = true,
+Glow = true,
+NeonGlow = false,
+WallMount = false,
+NeonLevel = 1.2,
+LyricsBloom = true,
+BloomLevel = 0.7,
+BloomThreshold = 0.95,
+Wiggle = true,
+WordPop = true,
+Fallback = true,
+Spread = 20,
+Distance = 14,
+OffsetX = 0,
+OffsetY = -2.5,
+Size = 100,
+Offset = 0,
+Scale = 100,
+PosX = 2,
+PosY = 40,
+IslandY = 10,
+Color = Color3.fromRGB(30, 215, 96),
 }
 
 return (table.freeze(tbl19))
@@ -48109,8 +49289,9 @@ end
 arg.IsCaptured = true
 end
 
-index2.new = function(arg)
+index2.new = function(arg, exclude)
 local tbl18 = {
+_exclude = exclude,
 _trove = v115.new("AppearanceOverride"),
 _root = arg,
 _snapshotByPart = {},
@@ -48360,6 +49541,9 @@ arg2.AreTexturesStripped = false
 end
 
 index2._TrackPart = function(arg, arg2)
+if arg._exclude ~= nil and arg._exclude(arg2) then
+return
+end
 if arg._snapshotByPart[arg2] ~= nil then
 if arg._spec ~= nil then
 arg:_ApplyPart(arg._snapshotByPart[arg2])
@@ -49749,7 +50933,29 @@ arg.RevertTransparency(arg2.TransparencyPath)
 end
 end
 
-local tbl18 = { None = v86[75], Rainbow = "Rainbow", Breathing = "Breathing" }
+local tbl18 = { None = v86[75], Rainbow = "Rainbow", Breathing = "Breathing", Gradient = "Gradient" }
+local function decodeStops(text)
+    if type(text) ~= "string" then return nil end
+    local list = {}
+    for pos, hex in text:gmatch("([%d%.]+):(%x+)") do
+        local ok, color = pcall(Color3.fromHex, hex)
+        if ok and tonumber(pos) then table.insert(list, { pos = math.clamp(tonumber(pos), 0, 1), color = color }) end
+    end
+    if #list < 2 then return nil end
+    table.sort(list, function(a, b) return a.pos < b.pos end)
+    table.insert(list, { pos = list[1].pos + 1, color = list[1].color })
+    return list
+end
+local function sampleStops(list, p)
+    p = list[1].pos + p
+    for i = 2, #list do
+        if p <= list[i].pos then
+            local a, b = list[i - 1], list[i]
+            return a.color:Lerp(b.color, (p - a.pos) / math.max(b.pos - a.pos, 1e-4))
+        end
+    end
+    return list[#list].color
+end
 local index2 = {}
 index2.__index = index2
 
@@ -49789,6 +50995,10 @@ end
 
 v117.BreathingMin = arg3.BreathingMin or v117.BreathingMin
 v117.BreathingMax = arg3.BreathingMax or v117.BreathingMax
+if v117.StopText ~= arg3.Stops then
+v117.StopText = arg3.Stops
+v117.Stops = decodeStops(arg3.Stops)
+end
 return
 end
 
@@ -49809,6 +51019,8 @@ Mode = flag19,
 Speed = arg3.Speed,
 BreathingMin = arg3.BreathingMin or 0,
 BreathingMax = arg3.BreathingMax or 1,
+StopText = arg3.Stops,
+Stops = decodeStops(arg3.Stops),
 }
 end
 
@@ -49825,6 +51037,8 @@ if v117.Mode == "Rainbow" then
 arg._callbacks.WriteColor(v117.ColorPath, v115.rainbow(n))
 elseif v117.Mode == "Breathing" and v117.TransparencyPath ~= nil then
 arg._callbacks.WriteTransparency(v117.TransparencyPath, v115.breathing(v117.BreathingMin, v117.BreathingMax, n))
+elseif v117.Mode == "Gradient" and v117.Stops ~= nil then
+arg._callbacks.WriteColor(v117.ColorPath, sampleStops(v117.Stops, n * 0.2 % 1))
 end
 end
 end
@@ -71062,6 +72276,15 @@ local v116 = tbl17.k()
 local v117 = tbl17.ez()
 tbl17.g3()
 
+tbl17.__isClawModel = function(m)
+if m.ClassName ~= "Model" or (m.Name ~= "_left_arm" and m.Name ~= "_right_arm") then return false end
+local arm = m.Parent
+if arm == nil or (arm.Name ~= "LeftArm" and arm.Name ~= "RightArm") then return false end
+local vm = arm.Parent
+local iv = vm ~= nil and vm:FindFirstChild("ItemVisual") or nil
+return iv ~= nil and #iv:GetChildren() == 0
+end
+
 local function fn36(arg)
 local tbl18 = {}
 local tbl19 = {}
@@ -71074,6 +72297,9 @@ if name == "ItemVisual" then
 table.insert(tbl18, v118)
 elseif name == "LeftArm" or name == "RightArm" then
 table.insert(tbl19, v118)
+for _, claw in v118:GetChildren() do
+if tbl17.__isClawModel(claw) then table.insert(tbl18, claw) end
+end
 end
 end
 
@@ -71187,6 +72413,18 @@ local groups = v117.Groups
 local configGroupMap = v117.ConfigGroupMap
 local data = v116.Data
 
+local function mkExclude(self)
+return function(p)
+if not self._enabledGroups.Items then return false end
+local a = p
+while a ~= nil do
+if tbl17.__isClawModel(a) then return true end
+a = a.Parent
+end
+return false
+end
+end
+
 local function fn36(arg)
 local v121 = data.Chams[configGroupMap[arg]]
 
@@ -71247,11 +72485,21 @@ end
 enabledGroups[arg2] = arg3
 
 if arg3 then
+if arg2 == "Items" then arg:_RebuildArms() end
 for k, v121 in arg._collector.Entries, nil, nil do
 arg:_AddOverridesToEnabledGroup(arg2, k, v121)
 end
 else
 arg:_RemoveOverridesFromGroup(arg2, true)
+if arg2 == "Items" then arg:_RebuildArms() end
+end
+end
+
+index2._RebuildArms = function(arg)
+if not arg._enabledGroups.Arms then return end
+arg:_RemoveOverridesFromGroup("Arms", true)
+for k, v121 in arg._collector.Entries, nil, nil do
+arg:_AddOverridesToEnabledGroup("Arms", k, v121)
 end
 end
 
@@ -71261,7 +72509,7 @@ local v121 = fn36(arg4)
 local tbl18 = {}
 
 for _, v122 in arg3[arg4], nil, nil do
-local v123 = v115.new(v122)
+local v123 = v115.new(v122, arg4 == "Arms" and mkExclude(arg) or nil)
 v123:SetSpec(v121)
 table.insert(tbl18, v123)
 end
@@ -71276,7 +72524,7 @@ local v121 = fn36(arg2)
 local tbl18 = {}
 
 for _, v122 in arg4[arg2], nil, nil do
-local v123 = v115.new(v122)
+local v123 = v115.new(v122, arg2 == "Arms" and mkExclude(arg) or nil)
 v123:SetSpec(v121)
 table.insert(tbl18, v123)
 end
@@ -77669,7 +78917,7 @@ return iz.c
 end
 end
 do -- i_
-local function fn35() tbl17 .aE(); tbl17 .hN();local I,W,N,P,a,e= tbl17 .iB(), tbl17 .iL(), tbl17 .iQ(), tbl17 .iR(), tbl17 .iZ(),{Visuals="rbxassetid://127234874352422",PlayerEsp="rbxassetid://85332511060401",Crosshair="rbxassetid://83752373575368",Weapon="rbxassetid://121406454377051",Camera="rbxassetid://114084146151777",Sound="rbxassetid://102139623610548"};return function(l,c)local E=c:AddTab({Label="Visuals",Icon=e.Visuals,Description="Player information, crosshair, weapon, camera, and sound visuals."});N(l,c,(E:AddTab({Label="Player ESP",Icon=e.PlayerEsp,Description="Player overlays, team-specific styling, and a synchronized preview."}):Grid({Columns=2})));W(l,c,(E:AddTab({Label="Crosshair",Icon=e.Crosshair,Description="Crosshair lines, images, text, motion, and target-follow effects."}):Grid({Columns=2})));a((E:AddTab({Label="Weapon Visuals",Icon=e.Weapon,Description="Viewmodel position, materials, motion, and projectile effects."}):Grid({Columns=2})));I((E:AddTab({Label="Camera & Screen",Icon=e.Camera,Description="Third person, camera field of view, overlays, and screen scaling."}):Grid({Columns=2})));P((E:AddTab({Label="Sound ESP",Icon=e.Sound,Description="Visualize footsteps and other sounds by source and loudness."}):Grid({Columns=2})));end;end
+local function fn35() tbl17 .aE(); tbl17 .hN();local I,W,N,P,a,e= tbl17 .iB(), tbl17 .iL(), tbl17 .iQ(), tbl17 .iR(), tbl17 .iZ(),{Visuals="rbxassetid://127234874352422",PlayerEsp="rbxassetid://85332511060401",Crosshair="rbxassetid://83752373575368",Weapon="rbxassetid://121406454377051",Camera="rbxassetid://114084146151777",Sound="rbxassetid://102139623610548"};return function(l,c)local E=c:AddTab({Label="Visuals",Icon=e.Visuals,Description="Player information, crosshair, weapon, camera, and sound visuals."});N(l,c,(E:AddTab({Label="Player ESP",Icon=e.PlayerEsp,Description="Player overlays, team-specific styling, and a synchronized preview."}):Grid({Columns=2})));tbl17.iQH()(l,c,(E:AddTab({Label="HUD",Icon=e.Camera,Description="On-screen HUDs: Division HUD, Team HUD and Score HUD."}):Grid({Columns=2})));W(l,c,(E:AddTab({Label="Crosshair",Icon=e.Crosshair,Description="Crosshair lines, images, text, motion, and target-follow effects."}):Grid({Columns=2})));a((E:AddTab({Label="Weapon Visuals",Icon=e.Weapon,Description="Viewmodel position, materials, motion, and projectile effects."}):Grid({Columns=2})));I((E:AddTab({Label="Camera & Screen",Icon=e.Camera,Description="Third person, camera field of view, overlays, and screen scaling."}):Grid({Columns=2})));P((E:AddTab({Label="Sound ESP",Icon=e.Sound,Description="Visualize footsteps and other sounds by source and loudness."}):Grid({Columns=2})));K.BuildMusicPage((E:AddTab({Label="Music",Icon=e.Sound,Description="Spotify now playing: player card or island, cover, 3D lyrics."}):Grid({Columns=2})));end;end
 
 tbl17.i_ = function()
 local i = tbl17.cache.i_
@@ -77915,14 +79163,15 @@ if current~=nil then local old=current; current=nil; pcall(function() e:Remove(o
 end
 local function build(mode)
 local MenuClass=W.Menu
-if mode~="Classic" and K.LoadAltUI~=nil then K.LoadAltUI() end
+if mode~="Classic" and mode~="Material 3" and K.LoadAltUI~=nil then K.LoadAltUI() end
+pcall(K.ClassicGlass.setSkin,mode)
 if mode=="Starlight" and K.StarUI~=nil then MenuClass=K.StarUI.Menu end
 if mode=="Lite" and K.SetsunaUI~=nil then MenuClass=K.SetsunaUI.Lite end
 if mode=="Setsuna" and K.SetsunaUI~=nil then MenuClass=K.SetsunaUI.Menu end
 if mode=="Setsuna Drop" and K.SetsunaUI~=nil then MenuClass=K.SetsunaUI.Drop end
 if mode=="Matcha" and K.SetsunaUI~=nil and K.SetsunaUI.Matcha~=nil then MenuClass=K.SetsunaUI.Matcha end
 if mode=="KH V2" and K.SetsunaUI~=nil and K.SetsunaUI.V2~=nil then MenuClass=K.SetsunaUI.V2 end
-local t=MenuClass.new({Icon=(K.LoadLogo and K.LoadLogo() or K.LithiumLogo),Title=string.format("LxYHook | Rivals | %s",tostring("Premium Build")),Directory=K.AccountDir,Config=l.ReactiveStoreAdapter,ColorAnimation=l.ColorAnimation,Persistence=I,State=l.GeneralState,StateData=l.GeneralStateData,OnUnload=function()e:Destroy();end})
+local t=MenuClass.new({Icon=(K.LoadLogo and K.LoadLogo() or K.LithiumLogo),Title="LxYHook",Directory=K.AccountDir,Config=l.ReactiveStoreAdapter,ColorAnimation=l.ColorAnimation,Persistence=I,State=l.GeneralState,StateData=l.GeneralStateData,OnUnload=function()e:Destroy();end})
 if K.L10N then K.L10N.attach(t) end
 current=t
 e:Add(t)
@@ -82501,7 +83750,7 @@ updateCard = function(target, isFallback)
 local settings = config.Data.Ragebot.TargetHud
 local lyCard = K.TargetHudLY
 if lyCard ~= nil then
-if not isFallback then lyCard.target, lyCard.at = target, os.clock() end
+lyCard.target, lyCard.at = target, os.clock()
 hide()
 return
 end
@@ -89397,7 +90646,7 @@ local v117 = v86[68]
 tbl19 = type(tbl19) == v117 and tbl19 or {}
 local breathingMin = tbl19.BreathingMin
 local breathingMax = tbl19.BreathingMax
-local tbl20 = { Mode = v115.ParseMode(tbl19.Mode), Speed = type(tbl19.Speed) == "number" and tbl19.Speed or 1 }
+local tbl20 = { Mode = v115.ParseMode(tbl19.Mode), Speed = type(tbl19.Speed) == "number" and tbl19.Speed or 1, Stops = type(tbl19.Stops) == "string" and tbl19.Stops or nil }
 local v118 = v86[95]
 tbl20.BreathingMin = type(breathingMin) == v118 and breathingMin or nil
 tbl20.BreathingMax = type(breathingMax) == "number" and breathingMax or nil
@@ -89438,7 +90687,12 @@ Mode = arg4.Mode,
 Speed = arg4.Speed,
 BreathingMin = arg4.BreathingMin or n,
 BreathingMax = arg4.BreathingMax or 1,
+Stops = arg4.Stops,
 })
+end
+
+index2.SetStops = function(arg, arg2, arg3)
+v116:Set(fn36(arg2, "Stops"), arg3)
 end
 
 return index2
@@ -89982,7 +91236,7 @@ K.Mark("ui form")
 do
     -- one file per account (like the rest of its settings, in K.AccountDir), so each account keeps its own menu form
     local MODE_FILE = K.AccountDir .. "/ui_style.txt"
-    local function valid(m) return m == "Classic" or m == "Starlight" or m == "Lite" or m == "Setsuna" or m == "Setsuna Drop" or m == "Matcha" or m == "KH V2" end
+    local function valid(m) return m == "Classic" or m == "Material 3" or m == "Starlight" or m == "Lite" or m == "Setsuna" or m == "Setsuna Drop" or m == "Matcha" or m == "KH V2" end
     function K.UIMode()
         local m = getgenv().LxYUI
         if valid(m) then return m end
@@ -96660,8 +97914,22 @@ local function chamKind(part, model)
 	if kind ~= nil then
 		return kind
 	end
+	local inClaw = false
+	do
+		local node = part.Parent
+		while node ~= nil and node ~= model do
+			if (node.Name == "_left_arm" or node.Name == "_right_arm") and node.Parent ~= nil
+				and (node.Parent.Name == "LeftArm" or node.Parent.Name == "RightArm") then
+				inClaw = true
+				break
+			end
+			node = node.Parent
+		end
+	end
 	if CHAM_EXCLUDED_PARTS[part.Name] or part.Transparency >= 0.99 or isHelperPart(part) then
 		kind = false
+	elseif inClaw then
+		kind = "Gun"
 	elseif isArmViewModel(model) or hasArmAncestor(part, model) or isArmNamedPart(part.Name) then
 		kind = "Arm"
 	else
@@ -99149,7 +100417,7 @@ K.Mark("division hud")
 --  velocity (speed). Shield is shown only when the game puts a numeric Shield / Armor attribute on the
 --  character or the player (Rivals has none, so the shield cell stays hidden there).
 --  3D Mode (default): drawn on a SurfaceGui in the world, tilted, with parallax; off: flat ScreenGui overlay.
---  Settings: config.Data.DivisionHud, menu: Visuals > Player ESP > Division HUD.
+--  Settings: config.Data.DivisionHud, menu: Visuals > HUD > Division HUD.
 --==========================================================================
 do -- DH
     local started = false
@@ -99558,7 +100826,7 @@ K.Mark("team hud")
 --  Status: KH's own Hacker Detector (the "Hacker" player tag, K.IsTaggedHacker): RAGE once the detector has
 --  tagged the enemy, LEGIT otherwise. The detector runs while Hacker Detector, Prioritize Hackers, Evade When
 --  Target Hacking or Knife Mode Auto is on; "Clear Hacker Tags" resets it.
---  Settings: config.Data.TeamHud, menu: Visuals > Player ESP > Team HUD.
+--  Settings: config.Data.TeamHud, menu: Visuals > HUD > Team HUD.
 --==========================================================================
 do -- TMH
     local started = false
@@ -99677,6 +100945,52 @@ do -- TMH
         local footer = text(root, 8, 0, WIDTH - 16, FOOTER_H, 13, FONT_BOLD, WHITE)
 
         --  write a property only when it changed (each write is a call into the engine)
+        --  Material 3: with the Material 3 style the HUD wears the menu's theme (colours, rounded shapes, font)
+        local rootCorner = root:FindFirstChildOfClass("UICorner")
+        local DEFAULTS = { WHITE, GREY, BG, LINE, GREEN, RED, YELLOW, Color3.fromRGB(32, 32, 40) }
+        local current = { WHITE, GREY, BG, LINE, GREEN, RED, YELLOW, Color3.fromRGB(32, 32, 40) }
+        local function skin()
+            local p = K.M3HudSkin ~= nil and K.M3HudSkin.palette() or nil
+            local new = DEFAULTS
+            if p ~= nil then
+                new = { p.Text, p.Muted, p.Bg, p.Line, p.Primary, p.Error, p.Tertiary, p.Highest }
+            end
+            local function map(c)
+                for i = 1, 8 do
+                    if current[i] == c then return new[i] end
+                end
+                return c
+            end
+            WHITE, GREY, BG, LINE, GREEN, RED, YELLOW = new[1], new[2], new[3], new[4], new[5], new[6], new[7]
+            root.BackgroundColor3 = BG
+            root.BackgroundTransparency = p ~= nil and 0.04 or 0.12
+            if rootCorner ~= nil then rootCorner.CornerRadius = UDim.new(0, p ~= nil and p.Radius or 4) end
+            for _, d in root:GetDescendants() do
+                if d:IsA("TextLabel") then
+                    if d:GetAttribute("m3b") == nil then d:SetAttribute("m3b", d.Font == Enum.Font.GothamBold) end
+                    d.TextColor3 = map(d.TextColor3)
+                    d.TextStrokeTransparency = p ~= nil and 1 or 0.6
+                    if p ~= nil and p.Face ~= nil then
+                        d.FontFace = d:GetAttribute("m3b") and p.Bold or p.Face
+                    else
+                        d.Font = d:GetAttribute("m3b") and FONT_BOLD or FONT
+                    end
+                elseif d:IsA("UICorner") then
+                    if d:GetAttribute("m3r") == nil then d:SetAttribute("m3r", d.CornerRadius.Offset) end
+                    d.CornerRadius = p == nil and UDim.new(0, d:GetAttribute("m3r")) or (d:GetAttribute("m3r") <= 3 and UDim.new(1, 0) or UDim.new(0, p.Radius))
+                elseif d:IsA("UIStroke") then
+                    d.Color = map(d.Color)
+                elseif d:IsA("Frame") or d:IsA("ImageLabel") then
+                    if d.BackgroundTransparency < 1 then d.BackgroundColor3 = map(d.BackgroundColor3) end
+                end
+            end
+            for _, d in root:GetChildren() do
+                if d:IsA("UIStroke") then d.Color = LINE end
+            end
+            current = new
+        end
+        if K.M3HudSkin ~= nil then K.M3HudSkin.register(skin) end
+
         local written = setmetatable({}, { __mode = "k" })
         local function put(instance, property, value)
             local row = written[instance]
@@ -99870,7 +101184,7 @@ K.Mark("score hud")
 --  shown rounded up like the game does; its Infinite icon is visible when the round has no time limit). Our team is the
 --  TeamID player attribute; players of the match share the EnvironmentID attribute. The duel data carries no
 --  "rounds to win" value, so none is shown. With more than two teams the enemy side is the best enemy score.
---  Settings: config.Data.ScoreHud, menu: Visuals > Player ESP > Score HUD.
+--  Settings: config.Data.ScoreHud, menu: Visuals > HUD > Score HUD.
 --==========================================================================
 do -- SCH
     local started = false
@@ -99972,6 +101286,52 @@ do -- SCH
         --  bottom: round + state | lead
         local roundLine = text(root, 8, HEIGHT - 24, (WIDTH - 16) / 2, 20, 12, FONT, GREY)
         local leadLine = text(root, WIDTH / 2, HEIGHT - 24, (WIDTH - 16) / 2, 20, 12, FONT_BOLD, WHITE, "R")
+
+        --  Material 3: with the Material 3 style the HUD wears the menu's theme (colours, rounded shapes, font)
+        local rootCorner = root:FindFirstChildOfClass("UICorner")
+        local DEFAULTS = { WHITE, GREY, BG, LINE, GREEN, RED, YELLOW, Color3.fromRGB(32, 32, 40) }
+        local current = { WHITE, GREY, BG, LINE, GREEN, RED, YELLOW, Color3.fromRGB(32, 32, 40) }
+        local function skin()
+            local p = K.M3HudSkin ~= nil and K.M3HudSkin.palette() or nil
+            local new = DEFAULTS
+            if p ~= nil then
+                new = { p.Text, p.Muted, p.Bg, p.Line, p.Primary, p.Error, p.Tertiary, p.Highest }
+            end
+            local function map(c)
+                for i = 1, 8 do
+                    if current[i] == c then return new[i] end
+                end
+                return c
+            end
+            WHITE, GREY, BG, LINE, GREEN, RED, YELLOW = new[1], new[2], new[3], new[4], new[5], new[6], new[7]
+            root.BackgroundColor3 = BG
+            root.BackgroundTransparency = p ~= nil and 0.04 or 0.12
+            if rootCorner ~= nil then rootCorner.CornerRadius = UDim.new(0, p ~= nil and p.Radius or 4) end
+            for _, d in root:GetDescendants() do
+                if d:IsA("TextLabel") then
+                    if d:GetAttribute("m3b") == nil then d:SetAttribute("m3b", d.Font == Enum.Font.GothamBold) end
+                    d.TextColor3 = map(d.TextColor3)
+                    d.TextStrokeTransparency = p ~= nil and 1 or 0.6
+                    if p ~= nil and p.Face ~= nil then
+                        d.FontFace = d:GetAttribute("m3b") and p.Bold or p.Face
+                    else
+                        d.Font = d:GetAttribute("m3b") and FONT_BOLD or FONT
+                    end
+                elseif d:IsA("UICorner") then
+                    if d:GetAttribute("m3r") == nil then d:SetAttribute("m3r", d.CornerRadius.Offset) end
+                    d.CornerRadius = p == nil and UDim.new(0, d:GetAttribute("m3r")) or (d:GetAttribute("m3r") <= 3 and UDim.new(1, 0) or UDim.new(0, p.Radius))
+                elseif d:IsA("UIStroke") then
+                    d.Color = map(d.Color)
+                elseif d:IsA("Frame") or d:IsA("ImageLabel") then
+                    if d.BackgroundTransparency < 1 then d.BackgroundColor3 = map(d.BackgroundColor3) end
+                end
+            end
+            for _, d in root:GetChildren() do
+                if d:IsA("UIStroke") then d.Color = LINE end
+            end
+            current = new
+        end
+        if K.M3HudSkin ~= nil then K.M3HudSkin.register(skin) end
 
         local written = setmetatable({}, { __mode = "k" })
         local function put(instance, property, value)
@@ -100146,6 +101506,3603 @@ end
 task.defer(function()
     local ok, err = pcall(K.StartScoreHud)
     if not ok then KQ("[Kicia ScoreHud] could not start: " .. tostring(err)) end
+end)
+
+--==========================================================================================================================
+--  Material 3 menu: the menu drawn by the library's own Window (Material-Design-3-Roblox-lua-ui).
+--  The window, the tab rail, the sub-tab pills, the section cards and the controls (switch, slider, dropdown, text field,
+--  button, colour picker with an opacity bar) are the library's. The menu's page builders are unchanged: they still call
+--  AddTab / Grid / AddSection / AddToggle ..., and the Classic container objects keep the logic (the config binding, the
+--  groups that show with an option, the values and signals the features read). Only the drawing is the library's: for every
+--  row of a Classic container a library control is made and linked to the Classic object both ways.
+--  Rows that have no library control (key binds, lists, the skin changer, a colour with a gradient or an animation, a
+--  dropdown whose options are made when it opens, a row with a gear) are drawn by the Classic row inside the library section.
+--  If the library or the window cannot be made, the menu falls back to the Classic window in the Material 3 colours.
+--==========================================================================================================================
+--  The description under a feature's title (the Classic tooltip, shown by the library's rows) is hidden unless Settings >
+--  General > Show Descriptions is on (default off, kept in the menu's state data).
+K.M3Desc = (function()
+    local D = { on = false }
+    local labels = setmetatable({}, { __mode = "k" })
+    local function shown(label)
+        return D.on and label.Text ~= ""
+    end
+    function D.apply()
+        for label in labels do
+            if label.Parent ~= nil and label.Visible ~= shown(label) then label.Visible = shown(label) end
+        end
+    end
+    function D.set(on)
+        D.on = on == true
+        D.apply()
+    end
+    -- a row control of the library: its Description label follows the switch, also when the library shows / hides it itself
+    function D.watch(el)
+        local inst = el ~= nil and el.Instance or nil
+        local label = typeof(inst) == "Instance" and inst:FindFirstChild("Description", true) or nil
+        if label == nil or not label:IsA("TextLabel") or labels[label] then return end
+        labels[label] = true
+        local busy = false
+        local function fit()
+            if busy then return end
+            busy = true
+            if label.Visible ~= shown(label) then label.Visible = shown(label) end
+            busy = false
+        end
+        label:GetPropertyChangedSignal("Visible"):Connect(fit)
+        label:GetPropertyChangedSignal("Text"):Connect(fit)
+        fit()
+    end
+    return D
+end)()
+
+K.M3Menu = (function()
+    local M = {}
+
+    local function log(text)
+        if K.Log then
+            pcall(K.Log, "ui", text)
+        else
+            warn("[Material 3] " .. tostring(text))
+        end
+    end
+
+    local function newSignal() return tbl17.g().new() end
+    local compact -- defined below, used by the faces made above it
+
+    ------------------------------------------------------------------------------------------------------------------
+    --  visibility of a row's face: the row, its section, the groups it sits in
+    ------------------------------------------------------------------------------------------------------------------
+    local function rowFaceVisible(sec, row)
+        if row._visible == false then return false end
+        local c = sec
+        while c ~= nil do
+            if c._visible == false then return false end
+            local gs = c._groupSpec
+            if gs ~= nil then
+                local ok, shown = pcall(gs.Predicate, gs.Source.Value)
+                if not ok or not shown then return false end
+            end
+            c = c._m3parent
+        end
+        return true
+    end
+
+    -- `cond` (optional): a face that only shows while something holds (the gradient stops of a colour that is a gradient)
+    local function track(sec, row, inst, cond)
+        if inst == nil then return end
+        local function update()
+            if inst.Parent ~= nil then
+                local show = rowFaceVisible(sec, row)
+                if show and cond ~= nil then
+                    local ok, res = pcall(cond)
+                    show = ok and res == true
+                end
+                inst.Visible = show
+            end
+        end
+        sec._m3faces = sec._m3faces or {}
+        table.insert(sec._m3faces, update)
+        -- a row can have more than one face (a colour next to a toggle): all are updated
+        local before = row._m3Vis
+        row._m3Vis = before == nil and update or function() before() update() end
+        update()
+        return update
+    end
+
+    local function runAll(c)
+        for _, f in c._m3faces or {} do pcall(f) end
+        for _, k in c._m3kids or {} do runAll(k) end
+    end
+    M.refresh = runAll
+
+    -- a section or group hidden / shown from code
+    function M.containerVisible(c)
+        if c._m3root and c._m3ms ~= nil then pcall(c._m3ms.SetVisible, c._m3ms, c._visible ~= false) end
+        runAll(c)
+    end
+
+    -- the display names of a dropdown (the Classic dropdown keeps ids and a table of labels)
+    local function displayOf(obj)
+        local labels = obj._labelByValue or {}
+        local list, idOf, dispOf = {}, {}, {}
+        for _, id in obj.Options or {} do
+            local d = tostring(labels[id] or id)
+            if idOf[d] ~= nil then d = d .. " (" .. tostring(id) .. ")" end
+            table.insert(list, d)
+            idOf[d] = id
+            dispOf[id] = d
+        end
+        return list, idOf, dispOf
+    end
+
+    local function sameList(a, b)
+        if #a ~= #b then return false end
+        for i = 1, #a do if a[i] ~= b[i] then return false end end
+        return true
+    end
+
+    ------------------------------------------------------------------------------------------------------------------
+    --  one library control for one Classic element; returns the control (nil: the Classic row is drawn instead)
+    ------------------------------------------------------------------------------------------------------------------
+    local function makeFace(sec, row, info, owner)
+    owner = owner or row
+        local ms, obj, spec, kind = sec._m3ms, info.obj, info.spec or {}, info.kind
+        local label = tostring(row.Label or "")
+        local tip = row._tooltip
+        local trove = sec._trove
+        local el
+
+        if kind == "Toggle" then
+            el = ms:AddToggle({
+                Title = label, Description = tip, Default = obj.Value == true,
+                Callback = function(v) obj:Set(v == true) end,
+            })
+            trove:Connect(obj.ValueChanged, function(v) pcall(el.Set, el, v == true, true) end)
+        elseif kind == "Slider" then
+            if type(obj.Min) ~= "number" or type(obj.Max) ~= "number" then return nil end
+            el = ms:AddSlider({
+                Title = label, Description = tip, Min = obj.Min, Max = obj.Max, Default = obj.Value,
+                Step = obj.Step, Suffix = (obj.Suffix ~= nil and obj.Suffix ~= "") and obj.Suffix or nil,
+                Callback = function(v) obj:Set(v) end,
+            })
+            trove:Connect(obj.ValueChanged, function(v) pcall(el.Set, el, v, true) end)
+        elseif kind == "Dropdown" or kind == "MultiDropdown" then
+            if obj._getOptions ~= nil then return nil end -- the options are made when it opens
+            local multi = obj.Multi == true
+            local list, idOf, dispOf = displayOf(obj)
+            local function shownValue()
+                if multi then
+                    local out = {}
+                    for id, on in obj.Value or {} do
+                        if type(id) == "number" then
+                            if dispOf[on] ~= nil then table.insert(out, dispOf[on]) end
+                        elseif on == true and dispOf[id] ~= nil then
+                            table.insert(out, dispOf[id])
+                        end
+                    end
+                    return out
+                end
+                return dispOf[obj.Value]
+            end
+            el = ms:AddDropdown({
+                Title = label, Description = tip, Options = list, Multi = multi, Default = shownValue(),
+                Callback = function(v)
+                    if multi then
+                        local map = {}
+                        for _, d in v or {} do
+                            if idOf[d] ~= nil then map[idOf[d]] = true end
+                        end
+                        obj:Set(map)
+                    else
+                        obj:Set(idOf[v])
+                    end
+                end,
+            })
+            trove:Connect(obj.ValueChanged, function()
+                local nlist, nid, ndisp = displayOf(obj)
+                if not sameList(nlist, list) then
+                    list, idOf, dispOf = nlist, nid, ndisp
+                    pcall(el.SetOptions, el, list)
+                end
+                pcall(el.Set, el, shownValue(), true)
+            end)
+        elseif kind == "RangeSlider" then
+            if type(obj.Min) ~= "number" or type(obj.Max) ~= "number" then return nil end
+            local v = obj.Value or { Min = obj.Min, Max = obj.Max }
+            local lo, hi
+            lo = ms:AddSlider({
+                Title = label .. " · " .. tostring(K.T and K.T("Min") or "Min"), Description = tip,
+                Min = obj.Min, Max = obj.Max, Default = v.Min, Step = obj.Step,
+                Callback = function(x) obj:Set({ Min = x, Max = obj.Value.Max }) end,
+            })
+            hi = ms:AddSlider({
+                Title = label .. " · " .. tostring(K.T and K.T("Max") or "Max"),
+                Min = obj.Min, Max = obj.Max, Default = v.Max, Step = obj.Step,
+                Callback = function(x) obj:Set({ Min = obj.Value.Min, Max = x }) end,
+            })
+            trove:Connect(obj.ValueChanged, function(nv)
+                pcall(lo.Set, lo, nv.Min, true)
+                pcall(hi.Set, hi, nv.Max, true)
+            end)
+            compact(hi.Instance)
+            track(sec, owner, hi.Instance)
+            el = lo
+        elseif kind == "TextBox" then
+            el = ms:AddInput({
+                Title = label, Description = tip, Default = tostring(obj.Value == nil and "" or obj.Value),
+                Placeholder = obj.Placeholder, Finished = true,
+                Callback = function(text) obj:Set(tostring(text)) end,
+            })
+            trove:Connect(obj.ValueChanged, function(v) pcall(el.Set, el, tostring(v == nil and "" or v), true) end)
+        elseif kind == "Button" then
+            local armed = false
+            local function title(text) if el ~= nil then pcall(el.SetTitle, el, text) end end
+            el = ms:AddButton({
+                Title = tostring(obj.Label or label), Description = tip,
+                Callback = function()
+                    if obj._requiresConfirm and not armed then
+                        armed = true
+                        title(tostring(obj.Label) .. " - click again")
+                        task.delay(3, function()
+                            armed = false
+                            title(tostring(obj.Label))
+                        end)
+                        return
+                    end
+                    armed = false
+                    title(tostring(obj.Label))
+                    obj._onClick()
+                    obj.Clicked:Fire()
+                end,
+            })
+            -- Classic's SetLabel writes obj._title.Text
+            obj._title = setmetatable({}, { __newindex = function(_, k, v) if k == "Text" then title(tostring(v)) end end })
+        elseif kind == "Label" then
+            el = ms:AddLabel({ Text = tostring(obj.Label or label) })
+            -- room above the text: a hint right under the section title must not touch it
+            pcall(function()
+                local pad = el.Instance:FindFirstChildOfClass("UIPadding")
+                if pad ~= nil then
+                    pad.PaddingTop = UDim.new(0, 10)
+                    pad.PaddingBottom = UDim.new(0, 4)
+                end
+            end)
+            obj._label = setmetatable({}, { __newindex = function(_, k, v)
+                if k == "Text" then pcall(el.Set, el, v, true) end
+            end })
+        elseif kind == "Divider" then
+            if (obj.Label or "") ~= "" then
+                el = ms:AddLabel({ Text = tostring(obj.Label) })
+            else
+                el = ms:AddDivider({})
+            end
+        elseif kind == "ColorPicker" and K.MD3.pickerExt == true then
+            -- the library's picker with the Solid / Gradient (stops), None / Breathing / Rainbow and speed rows: it is only
+            -- the editor, the Classic colour object keeps the value, the config and the animation
+            local alpha = obj.AlphaEnabled == true
+            local gradientOk = obj.Gradient ~= nil and obj.Gradient ~= "off"
+            -- a colour whose feature cannot draw a gradient gets a "Gradient" animation instead: the colour travels along
+            -- the stops (the stops are kept as text in the colour animation of the config)
+            local travel = (not gradientOk) and obj.Animatable == true
+            local colorAnimation = travel and obj._menu:GetColorAnimation() or nil
+            local configPath = info.spec ~= nil and info.spec.Config or nil
+            if colorAnimation == nil or type(configPath) ~= "table" then travel = false end
+            local anims = nil
+            if obj.Animatable then
+                anims = obj._allowBreathing and { "None", "Breathing", "Rainbow" } or { "None", "Rainbow" }
+            end
+            local fromEl = false
+            local rangeUps = {}
+            local function breathing() return obj._allowBreathing == true and obj.AnimationMode == "Breathing" end
+            local function refreshRange() for _, u in rangeUps do pcall(u) end end
+            -- Classic colour -> the library value
+            local function stateOf()
+                local stops = {}
+                for i, st in obj.Stops do stops[i] = { Pos = st.Time, Color = st.Value } end
+                local anim = obj.AnimationMode
+                if anim ~= "Breathing" and anim ~= "Rainbow" then anim = "None" end
+                local mode = (gradientOk and obj.Mode == "Gradient") and "Gradient" or "Solid"
+                if travel then
+                    mode = obj.AnimationMode == "Gradient" and "Gradient" or "Solid"
+                    stops = nil
+                    if type(obj.AnimStops) == "string" then
+                        stops = {}
+                        for pos, hex in obj.AnimStops:gmatch("([%d%.]+):(%x+)") do
+                            local okc, c = pcall(Color3.fromHex, hex)
+                            if okc and tonumber(pos) then table.insert(stops, { Pos = tonumber(pos), Color = c }) end
+                        end
+                        if #stops < 2 then stops = nil end
+                    end
+                end
+                local v = {
+                    Color = obj.Color, Mode = mode,
+                    Stops = stops, Anim = anim, Speed = obj.AnimationSpeed or 1,
+                }
+                if alpha then v.Transparency = 1 - (obj.Alpha or 1) end
+                return v
+            end
+            el = ms:AddColorPicker({
+                Title = (label ~= "" and label) or "Color", Description = tip,
+                Default = stateOf(), Alpha = alpha, Transparency = alpha and (1 - (obj.Alpha or 1)) or nil,
+                LYGradient = gradientOk or travel, LYAnims = anims,
+                Callback = function(color, transparency)
+                    local sv = el.GetSaveValue and el:GetSaveValue() or nil
+                    if sv == nil then return end
+                    fromEl = true
+                    local ok, err = pcall(function()
+                        local a = alpha and (1 - (sv.Transparency or transparency or 0)) or nil
+                        if travel then
+                            local parts = {}
+                            for _, st in sv.Stops do
+                                table.insert(parts, string.format("%.3f:%s", st.Pos, st.Color:ToHex()))
+                            end
+                            colorAnimation:SetStops(configPath, table.concat(parts, ";"))
+                        end
+                        if anims ~= nil then
+                            local mode = sv.Anim == "Breathing" and "Breathing" or (sv.Anim == "Rainbow" and "Rainbow" or "None")
+                            if travel and mode == "None" and sv.Mode == "Gradient" then mode = "Gradient" end
+                            obj:SetAnimationMode(mode)
+                            obj:SetAnimationSpeed(sv.Speed)
+                        end
+                        if gradientOk and sv.Mode == "Gradient" and #sv.Stops >= 2 then
+                            local stops = {}
+                            for i, st in sv.Stops do stops[i] = { Time = st.Pos, Value = st.Color } end
+                            obj.ActiveStopIndex = 1
+                            obj:Set({ Rgb = stops[1].Value, Alpha = a, Stops = stops })
+                        else
+                            obj.Mode = "Solid"
+                            obj:Set({ Rgb = sv.Color, Alpha = a })
+                        end
+                    end)
+                    fromEl = false
+                    if not ok then log("a colour could not be applied: " .. tostring(err)) end
+                    refreshRange()
+                end,
+            })
+            -- config / profile -> the picker (not while the picker itself is the one changing it, nor while an animation
+            -- is writing the colour)
+            trove:Connect(obj.ValueChanged, function()
+                if fromEl then return end
+                if obj.AnimationMode ~= nil and obj.AnimationMode ~= "None" then return end
+                pcall(el.Set, el, stateOf(), true)
+            end)
+            -- the Breathing alpha range has no row in the picker
+            if obj._allowBreathing then
+                local function range() return obj.AnimationBreathingRange or { Min = 0, Max = 100 } end
+                local function tr(t) return tostring(K.T and K.T(t) or t) end
+                local minEl, maxEl
+                minEl = ms:AddSlider({
+                    Title = tr("Alpha min (%)"), Min = 0, Max = 100, Step = 1, Default = range().Min,
+                    Callback = function(v)
+                        local r = range()
+                        local nv = math.min(v, r.Max)
+                        obj:SetAnimationBreathingRange({ Min = nv, Max = r.Max })
+                        if nv ~= v then pcall(minEl.Set, minEl, nv, true) end
+                    end,
+                })
+                maxEl = ms:AddSlider({
+                    Title = tr("Alpha max (%)"), Min = 0, Max = 100, Step = 1, Default = range().Max,
+                    Callback = function(v)
+                        local r = range()
+                        local nv = math.max(v, r.Min)
+                        obj:SetAnimationBreathingRange({ Min = r.Min, Max = nv })
+                        if nv ~= v then pcall(maxEl.Set, maxEl, nv, true) end
+                    end,
+                })
+                for _, e in { minEl, maxEl } do
+                    compact(e.Instance)
+                    table.insert(rangeUps, track(sec, owner, e.Instance, breathing))
+                end
+            end
+        elseif kind == "ColorPicker" then
+            -- the library's picker is the colour (the active stop's colour while the colour is a gradient) with an opacity
+            -- bar. What the Classic picker also has is made from library controls under it: Solid / Gradient with the stop
+            -- list (colour, position, add, remove), and the animation (None / Rainbow / Breathing, speed, alpha range).
+            local function tr(s) return tostring(K.T and K.T(s) or s) end
+            local alpha = obj.AlphaEnabled == true
+            local gradientOk = obj.Gradient ~= nil and obj.Gradient ~= "off"
+            local gradientOnly = obj.Gradient == "only"
+            local ups = {}
+            local function refreshExtras() for _, u in ups do pcall(u) end end
+            local function inGradient() return obj.Mode == "Gradient" end
+            local function addExtra(c, cond)
+                compact(c.Instance)
+                table.insert(ups, track(sec, owner, c.Instance, cond))
+                return c
+            end
+
+            el = ms:AddColorPicker({
+                Title = (label ~= "" and label) or "Color", Description = tip,
+                Default = obj.Color, Alpha = alpha, Transparency = alpha and (1 - (obj.Alpha or 1)) or nil,
+                Callback = function(color, transparency)
+                    obj:Set({ Rgb = color, Alpha = alpha and (1 - (transparency or 0)) or nil })
+                end,
+            })
+
+            local function sortStops()
+                table.sort(obj.Stops, function(a, b) return a.Time < b.Time end)
+            end
+            -- Solid <-> Gradient, as the Classic picker does it (the colour becomes the active stop's)
+            local function setFill(m)
+                if m == "Gradient" and not gradientOk then m = "Solid" end
+                obj.Mode = m
+                if m == "Gradient" then
+                    obj.ActiveStopIndex = math.clamp(obj.ActiveStopIndex or 1, 1, #obj.Stops)
+                    local st = obj.Stops[obj.ActiveStopIndex]
+                    if st ~= nil then
+                        obj.Color = st.Value
+                        obj.Hue, obj.Sat, obj.Val = st.Value:ToHSV()
+                    end
+                end
+                obj:_ApplyState(false)
+            end
+
+            local fillEl, stopEl, posEl, previewGradient, stopList, stopIdx
+            local function stopOptions()
+                local list, idx = {}, {}
+                for i, st in obj.Stops do
+                    local d = string.format("%d · %d%%", i, math.floor(st.Time * 100 + 0.5))
+                    list[i] = d
+                    idx[d] = i
+                end
+                return list, idx
+            end
+            local fillLabel = { Solid = tr("Solid"), Gradient = tr("Gradient") }
+            if gradientOk then
+                if not gradientOnly then
+                    local fillOf = { [fillLabel.Solid] = "Solid", [fillLabel.Gradient] = "Gradient" }
+                    fillEl = addExtra(ms:AddDropdown({
+                        Title = tr("Fill"), Options = { fillLabel.Solid, fillLabel.Gradient },
+                        Default = fillLabel[obj.Mode] or fillLabel.Solid,
+                        Callback = function(v) if fillOf[v] ~= nil then setFill(fillOf[v]) end end,
+                    }))
+                end
+                -- the gradient as a bar
+                local wrap = Instance.new("Frame")
+                wrap.Name = "GradientPreview"
+                wrap.BackgroundTransparency = 1
+                wrap.Size = UDim2.new(1, 0, 0, 22)
+                wrap.LayoutOrder = ms:_nextOrder()
+                local bar = Instance.new("Frame")
+                bar.BackgroundColor3 = Color3.new(1, 1, 1)
+                bar.BorderSizePixel = 0
+                bar.Position = UDim2.fromOffset(12, 5)
+                bar.Size = UDim2.new(1, -24, 0, 12)
+                bar.Parent = wrap
+                local corner = Instance.new("UICorner")
+                corner.CornerRadius = UDim.new(0, 6)
+                corner.Parent = bar
+                previewGradient = Instance.new("UIGradient")
+                previewGradient.Parent = bar
+                wrap.Parent = ms.Instance
+                table.insert(ups, track(sec, owner, wrap, inGradient))
+
+                stopList, stopIdx = stopOptions()
+                stopEl = addExtra(ms:AddDropdown({
+                    Title = tr("Active stop"), Options = stopList, Default = stopList[obj.ActiveStopIndex] or stopList[1],
+                    Callback = function(v)
+                        local i = stopIdx[v]
+                        if i == nil or obj.Mode ~= "Gradient" then return end
+                        obj.ActiveStopIndex = i
+                        local st = obj.Stops[i]
+                        if st ~= nil then
+                            obj.Color = st.Value
+                            obj.Hue, obj.Sat, obj.Val = st.Value:ToHSV()
+                        end
+                        obj:_ApplyState(true)
+                    end,
+                }), inGradient)
+                posEl = addExtra(ms:AddSlider({
+                    Title = tr("Stop position (%)"), Min = 0, Max = 100, Step = 1, Default = 0,
+                    Callback = function(v)
+                        if obj.Mode ~= "Gradient" then return end
+                        local i, n = obj.ActiveStopIndex, #obj.Stops
+                        if i == 1 or i == n then -- the two ends stay where they are
+                            refreshExtras()
+                            return
+                        end
+                        local st = obj.Stops[i]
+                        st.Time = math.clamp(v / 100, 0.01, 0.99)
+                        sortStops()
+                        obj.ActiveStopIndex = table.find(obj.Stops, st) or i
+                        obj:_ApplyState(false)
+                    end,
+                }), inGradient)
+                addExtra(ms:AddButton({
+                    Title = tr("Add stop"),
+                    Callback = function()
+                        if obj.Mode ~= "Gradient" then setFill("Gradient") end
+                        local i = obj.ActiveStopIndex
+                        local cur = obj.Stops[i]
+                        local t = 0.5
+                        if cur ~= nil then
+                            if i < #obj.Stops then t = (cur.Time + obj.Stops[i + 1].Time) * 0.5
+                            elseif i > 1 then t = (obj.Stops[i - 1].Time + cur.Time) * 0.5 end
+                        end
+                        local ns = { Time = t, Value = obj.Color }
+                        table.insert(obj.Stops, ns)
+                        sortStops()
+                        obj.ActiveStopIndex = table.find(obj.Stops, ns) or i
+                        obj:_ApplyState(false)
+                    end,
+                }), inGradient)
+                addExtra(ms:AddButton({
+                    Title = tr("Remove stop"),
+                    Callback = function()
+                        local i = obj.ActiveStopIndex
+                        if obj.Mode ~= "Gradient" or #obj.Stops <= 2 or i == 1 or i == #obj.Stops then return end
+                        local time = obj.Stops[i].Time
+                        table.remove(obj.Stops, i)
+                        local best, bestD = 1, math.huge
+                        for k, st in obj.Stops do
+                            local d = math.abs(st.Time - time)
+                            if d < bestD then best, bestD = k, d end
+                        end
+                        obj.ActiveStopIndex = best
+                        local st = obj.Stops[best]
+                        if st ~= nil then
+                            obj.Color = st.Value
+                            obj.Hue, obj.Sat, obj.Val = st.Value:ToHSV()
+                        end
+                        obj:_ApplyState(false)
+                    end,
+                }), inGradient)
+            end
+
+            -- animation
+            local animEl, speedEl, minEl, maxEl
+            local animLabel = {}
+            if obj.Animatable then
+                local animOf, animList = {}, {}
+                for _, m in (obj._allowBreathing and { "None", "Rainbow", "Breathing" } or { "None", "Rainbow" }) do
+                    local d = tr(m)
+                    table.insert(animList, d)
+                    animOf[d] = m
+                    animLabel[m] = d
+                end
+                local function breathing() return obj._allowBreathing == true and obj.AnimationMode == "Breathing" end
+                animEl = addExtra(ms:AddDropdown({
+                    Title = tr("Animation"), Options = animList, Default = animLabel[obj.AnimationMode] or animLabel.None,
+                    Callback = function(v)
+                        if animOf[v] ~= nil then
+                            obj:SetAnimationMode(animOf[v])
+                            refreshExtras()
+                        end
+                    end,
+                }))
+                speedEl = addExtra(ms:AddSlider({
+                    Title = tr("Speed"), Min = 0, Max = 5, Step = 0.1, Default = obj.AnimationSpeed or 1,
+                    Callback = function(v) obj:SetAnimationSpeed(v) end,
+                }))
+                local function range() return obj.AnimationBreathingRange or { Min = 0, Max = 100 } end
+                minEl = addExtra(ms:AddSlider({
+                    Title = tr("Alpha min (%)"), Min = 0, Max = 100, Step = 1, Default = range().Min,
+                    Callback = function(v)
+                        local r = range()
+                        local nv = math.min(v, r.Max)
+                        obj:SetAnimationBreathingRange({ Min = nv, Max = r.Max })
+                        if nv ~= v then pcall(minEl.Set, minEl, nv, true) end
+                    end,
+                }), breathing)
+                maxEl = addExtra(ms:AddSlider({
+                    Title = tr("Alpha max (%)"), Min = 0, Max = 100, Step = 1, Default = range().Max,
+                    Callback = function(v)
+                        local r = range()
+                        local nv = math.max(v, r.Min)
+                        obj:SetAnimationBreathingRange({ Min = r.Min, Max = nv })
+                        if nv ~= v then pcall(maxEl.Set, maxEl, nv, true) end
+                    end,
+                }), breathing)
+            end
+
+            local function syncAll()
+                pcall(el.Set, el, alpha and { Color = obj.Color, Transparency = 1 - (obj.Alpha or 1) } or obj.Color, true)
+                if fillEl ~= nil then pcall(fillEl.Set, fillEl, fillLabel[obj.Mode] or fillLabel.Solid, true) end
+                if stopEl ~= nil then
+                    local nl, ni = stopOptions()
+                    if not sameList(nl, stopList) then
+                        stopList, stopIdx = nl, ni
+                        pcall(stopEl.SetOptions, stopEl, nl)
+                    end
+                    pcall(stopEl.Set, stopEl, stopList[obj.ActiveStopIndex], true)
+                    local st = obj.Stops[obj.ActiveStopIndex]
+                    if st ~= nil then pcall(posEl.Set, posEl, math.floor(st.Time * 100 + 0.5), true) end
+                    pcall(function()
+                        local kps = {}
+                        for _, s in obj.Stops do
+                            table.insert(kps, ColorSequenceKeypoint.new(math.clamp(s.Time, 0, 1), s.Value))
+                        end
+                        previewGradient.Color = ColorSequence.new(kps)
+                    end)
+                end
+                if animEl ~= nil then
+                    pcall(animEl.Set, animEl, animLabel[obj.AnimationMode] or animLabel.None, true)
+                    pcall(speedEl.Set, speedEl, obj.AnimationSpeed or 1, true)
+                    local r = obj.AnimationBreathingRange or { Min = 0, Max = 100 }
+                    pcall(minEl.Set, minEl, r.Min, true)
+                    pcall(maxEl.Set, maxEl, r.Max, true)
+                end
+                refreshExtras()
+            end
+            trove:Connect(obj.ValueChanged, syncAll)
+            syncAll()
+        elseif kind == "Keybind" then
+            -- the library's chip does the key; the Classic object keeps the modes and the activation. A key that is
+            -- not a keyboard key (a mouse button) stays a Classic row.
+            local value = obj.Value or {}
+            if value.Key ~= nil and (typeof(value.Key) ~= "EnumItem" or value.Key.EnumType ~= Enum.KeyCode) then return nil end
+            el = ms:AddKeybind({
+                Title = (label ~= "" and label) or tostring(obj.ListLabel or "Keybind"), Description = tip,
+                Default = value.Key, Mode = "Press", Notify = false,
+                ChangedCallback = function(key) obj:SetKey(key) end,
+            })
+            trove:Connect(obj.ValueChanged, function(v)
+                local key = v and v.Key
+                if key == nil or (typeof(key) == "EnumItem" and key.EnumType == Enum.KeyCode) then
+                    pcall(el.Set, el, key, true)
+                end
+            end)
+            local modes = obj.Modes or {}
+            if #modes > 1 then
+                local idOf, dispOf, list = {}, {}, {}
+                for _, m in modes do
+                    local d = tostring(K.T and K.T(m) or m)
+                    table.insert(list, d)
+                    idOf[d] = m
+                    dispOf[m] = d
+                end
+                local modeEl = ms:AddDropdown({
+                    Title = ((label ~= "" and label) or tostring(obj.ListLabel or "Keybind")) .. " · " .. tostring(K.T and K.T("Mode") or "Mode"),
+                    Options = list, Default = dispOf[value.Mode],
+                    Callback = function(v) if idOf[v] ~= nil then obj:SetMode(idOf[v]) end end,
+                })
+                trove:Connect(obj.ValueChanged, function(v)
+                    if v and dispOf[v.Mode] ~= nil then pcall(modeEl.Set, modeEl, dispOf[v.Mode], true) end
+                end)
+                track(sec, owner, modeEl.Instance)
+            end
+            -- the Classic gear popup of a key bind: Mode (above) and Show in list
+            local showEl = ms:AddToggle({
+                Title = ((label ~= "" and label) or tostring(obj.ListLabel or "Keybind")) .. " · " .. tostring(K.T and K.T("Show in list") or "Show in list"),
+                Default = obj.ShowInList == true,
+                Callback = function(v) obj:SetShowInList(v == true) end,
+            })
+            trove:Connect(obj.ShowInListChanged, function(v) pcall(showEl.Set, showEl, v == true, true) end)
+            compact(showEl.Instance)
+            track(sec, owner, showEl.Instance)
+        else
+            return nil
+        end
+        if el ~= nil and row._m3Title == nil and kind ~= "Label" and kind ~= "Divider" then
+            row._m3Title = function(text) pcall(el.SetTitle, el, tostring(text)) end
+        end
+        if el ~= nil then pcall(K.M3Desc.watch, el) end
+        return el
+    end
+
+    -- Classic's rows are compact: the library's row card gets less padding
+    compact = function(inst)
+        local body = inst ~= nil and inst:FindFirstChild("Body") or nil
+        local pad = body ~= nil and body:FindFirstChildOfClass("UIPadding") or nil
+        if pad ~= nil then
+            pad.PaddingTop = UDim.new(0, 9)
+            pad.PaddingBottom = UDim.new(0, 9)
+        end
+        -- more air between the cards of a section
+        local list = inst.Parent ~= nil and inst.Parent:FindFirstChildOfClass("UIListLayout") or nil
+        if list ~= nil then list.Padding = UDim.new(0, 8) end
+    end
+
+    -- the Classic row drawn inside the library section
+    local function delegate(sec, row)
+        local ms = sec._m3ms
+        local ctx = sec._m3ctx
+        if ctx == nil then
+            local tr = sec._trove:Extend()
+            ctx = { Menu = sec._menu, Trove = tr, Batch = tbl17.A().newBatch(tr) }
+            sec._m3ctx = ctx
+        end
+        -- a Classic row has no padding of its own: it sits in a card like the library's rows (same fill, corners, air)
+        local card = Instance.new("Frame")
+        card.Name = "ClassicRow"
+        card.BorderSizePixel = 0
+        card.BackgroundColor3 = Color3.fromRGB(43, 41, 45)
+        card.Size = UDim2.new(1, 0, 0, 0)
+        card.AutomaticSize = Enum.AutomaticSize.Y
+        card.LayoutOrder = ms:_nextOrder()
+        local corner = Instance.new("UICorner")
+        corner.CornerRadius = UDim.new(0, 12)
+        corner.Parent = card
+        local pad = Instance.new("UIPadding")
+        pad.PaddingTop = UDim.new(0, 8)
+        pad.PaddingBottom = UDim.new(0, 8)
+        pad.PaddingLeft = UDim.new(0, 14)
+        pad.PaddingRight = UDim.new(0, 12)
+        pad.Parent = card
+        local lay = Instance.new("UIListLayout")
+        lay.SortOrder = Enum.SortOrder.LayoutOrder
+        lay.Parent = card
+        pcall(function() ms._window._themer:Bind(card, { BackgroundColor3 = "SurfaceContainerHigh" }) end)
+        card.Parent = ms.Instance
+        row:Realize(card, ctx, 1)
+        local list = ms.Instance:FindFirstChildOfClass("UIListLayout")
+        if list ~= nil then list.Padding = UDim.new(0, 8) end
+        track(sec, row, row.Frame)
+        track(sec, row, card)
+    end
+
+    -- one entry of a Classic container (a row, a group of rows, a set of panes) into the library section
+    function M.realizeEntry(sec, entry)
+        local ok, err = pcall(function()
+            local ms = sec._m3ms
+            if ms == nil then return end
+            if entry.Row ~= nil then
+                local row = entry.Row
+                local info = row._m3
+                local face = nil
+                if info ~= nil and not row._m3Classic then
+                    local okFace, result = pcall(makeFace, sec, row, info)
+                    if okFace then face = result else log("a control failed: " .. tostring(result)) end
+                end
+                -- controls attached to this row (a colour next to a toggle) get a row of their own below it
+                local function accessories(onlyKind)
+                    for _, acc in row._m3acc or {} do
+                        if onlyKind == nil or acc.kind == onlyKind then
+                            local suffix = acc.kind == "Keybind" and " Key" or (acc.kind == "ColorPicker" and " Color" or "")
+                            local accRow = { Label = acc.spec and acc.spec.Label or ((row.Label or "") .. suffix), _tooltip = acc.spec and acc.spec.Tooltip or nil, _visible = true }
+                            local okAcc, accFace = pcall(makeFace, sec, accRow, acc, row)
+                            if okAcc and accFace ~= nil then
+                                track(sec, row, accFace.Instance)
+                                compact(accFace.Instance)
+                            elseif not okAcc then
+                                log("a control failed: " .. tostring(accFace))
+                            end
+                        end
+                    end
+                end
+                if face ~= nil then
+                    track(sec, row, face.Instance)
+                    compact(face.Instance)
+                    accessories(nil)
+                else
+                    -- a row drawn by Classic keeps no Classic colour swatch: its colours are the library's picker, below it
+                    for _, acc in row._m3acc or {} do
+                        if acc.kind == "ColorPicker" then acc.obj._m3NoSwatch = true end
+                    end
+                    delegate(sec, row)
+                    accessories("ColorPicker")
+                end
+            elseif entry.Group ~= nil then
+                local group = entry.Group
+                group._m3ms = ms
+                group._m3parent = sec
+                group._realized = true
+                sec._m3kids = sec._m3kids or {}
+                table.insert(sec._m3kids, group)
+                local gs = group._groupSpec
+                if gs ~= nil and gs.Source ~= nil and gs.Source.ValueChanged ~= nil then
+                    sec._trove:Connect(gs.Source.ValueChanged, function() runAll(group) end)
+                end
+                for _, e in group._entries do M.realizeEntry(group, e) end
+                runAll(group)
+            elseif entry.Panes ~= nil then
+                -- panes of a multi section: one block after the other, each with its title
+                for _, pane in entry.Panes do
+                    if (pane.Title or "") ~= "" then ms:AddLabel({ Text = tostring(pane.Title) }) end
+                    pane._m3ms = ms
+                    pane._m3parent = sec
+                    pane._realized = true
+                    sec._m3kids = sec._m3kids or {}
+                    table.insert(sec._m3kids, pane)
+                    for _, e in pane._entries do M.realizeEntry(pane, e) end
+                end
+            end
+        end)
+        if not ok then log("an entry failed: " .. tostring(err)) end
+    end
+
+    -- a Classic section container into a library section
+    function M.realizeSection(sec)
+        if sec._m3ms ~= nil then return end
+        local host = sec._m3host
+        if host == nil then return end
+        local ok, err = pcall(function()
+            local ms
+            if host.sub ~= nil then
+                ms = host.sub:AddSection(host.title, host.side == "right" and "Right" or "Left")
+            else
+                ms = host.tab:AddSection(host.title)
+            end
+            sec._m3ms = ms
+            sec._m3root = true
+            sec._realized = true
+            for _, e in sec._entries do M.realizeEntry(sec, e) end
+            runAll(sec)
+            if sec._visible == false then pcall(ms.SetVisible, ms, false) end
+        end)
+        if not ok then log("a section failed: " .. tostring(err)) end
+    end
+
+    ------------------------------------------------------------------------------------------------------------------
+    --  the Classic containers record which element made which row
+    ------------------------------------------------------------------------------------------------------------------
+    function M.wrapContainer(C)
+        local kinds = {
+            AddToggle = "Toggle", AddSlider = "Slider", AddDropdown = "Dropdown", AddMultiDropdown = "MultiDropdown",
+            AddTextBox = "TextBox", AddButton = "Button", AddLabel = "Label", AddDivider = "Divider", AddColor = "ColorPicker",
+            AddKeybind = "Keybind", AddRangeSlider = "RangeSlider",
+        }
+        for name, kind in kinds do
+            local orig = C[name]
+            if orig ~= nil then
+                C[name] = function(self, spec)
+                    -- Material 3: every colour kept in the config can be animated (Rainbow, and Breathing where it has an
+                    -- alpha path) by the menu's own colour animation. The theme colours stay as they are: the menu's colours
+                    -- would be repainted on every frame.
+                    if kind == "ColorPicker" and K.M3Active and type(spec) == "table" and spec.Animatable == nil
+                        and type(spec.Config) == "table" and spec.Config[1] ~= "Theme" then
+                        spec = table.clone(spec)
+                        spec.Animatable = true
+                    end
+                    local obj = orig(self, spec)
+                    pcall(function()
+                        local row = obj ~= nil and obj.Row or nil
+                        if row == nil then return end
+                        if spec ~= nil and spec.Row ~= nil then
+                            -- sits on a row that has a control already
+                            row._m3acc = row._m3acc or {}
+                            table.insert(row._m3acc, { kind = kind, obj = obj, spec = spec })
+                        elseif row._m3 == nil then
+                            row._m3 = { kind = kind, obj = obj, spec = spec or {} }
+                        end
+                    end)
+                    return obj
+                end
+            end
+        end
+        -- key binds, gears and the rest that attach to a row keep the whole row Classic
+        for _, name in { "AddGear", "AddList", "AddMultiList", "AddSkinChanger", "AddIconStrip", "AddViewport", "AddOrderedList" } do
+            local orig = C[name]
+            if orig ~= nil then
+                C[name] = function(self, spec)
+                    if type(spec) == "table" and spec.Row ~= nil then spec.Row._m3Classic = true end
+                    return orig(self, spec)
+                end
+            end
+        end
+    end
+
+    ------------------------------------------------------------------------------------------------------------------
+    --  tabs: the page builders' Tab / Page / Grid objects on the library's Tab / SubTab
+    ------------------------------------------------------------------------------------------------------------------
+    local function noop() return nil end
+    local function withNoopFallback(class)
+        class.__index = function(_, k)
+            local v = rawget(class, k)
+            if v ~= nil then return v end
+            if type(k) == "string" and k:match("^[A-Z]") then return noop end
+            return nil
+        end
+        return class
+    end
+
+    local Grid = withNoopFallback({})
+    local Page = withNoopFallback({})
+    local Tab = withNoopFallback({})
+
+    local function hostSection(tab, sec, host)
+        sec._m3host = host
+        table.insert(tab._secs, sec)
+        if tab._realized then task.defer(M.realizeSection, sec) end
+    end
+
+    function Grid:AddSection(spec)
+        spec = spec or {}
+        local sec = tbl17.ab().BuildSection(self._menu, self._tab._trove, spec, function() return nil end)
+        hostSection(self._tab, sec, { tab = self._tab._md, sub = self._sub, title = tostring(spec.Title or ""), side = (self._columns == 1) and "left" or spec.Side })
+        return sec
+    end
+    function Grid:AddMultiSection(spec)
+        spec = spec or {}
+        local panes = tbl17.ab().BuildPanes(self._menu, self._tab._trove, spec.Titles or {})
+        for i, pane in panes do
+            hostSection(self._tab, pane, { tab = self._tab._md, sub = self._sub, title = tostring((spec.Titles or {})[i] or ""), side = (self._columns == 1) and "left" or spec.Side })
+        end
+        return table.unpack(panes)
+    end
+    function Grid:Register(fn)
+        table.insert(self._tab._custom, fn)
+    end
+    function Grid:Realize() end
+    function Grid:SetVisible() end
+
+    function Page:Grid(opts)
+        if self._grid == nil then
+            local columns = type(opts) == "table" and opts.Columns or 2
+            self._grid = setmetatable({ _menu = self._menu, _tab = self._tab, _sub = self._sub, _columns = columns }, Grid)
+            if columns == 1 and self._sub ~= nil then
+                -- one full-width column, as Classic's Columns = 1 grid
+                local sub = self._sub
+                pcall(function()
+                    sub.Left.Size = UDim2.new(1, 0, 0, 0)
+                    if sub.Right ~= sub.Left then sub.Right.Visible = false end
+                    if sub.Divider ~= nil then sub.Divider.Visible = false end
+                end)
+            end
+        end
+        return self._grid
+    end
+    function Page:Header(spec)
+        spec = spec or {}
+        local sec = tbl17.ab().BuildSection(self._menu, self._tab._trove, spec, function() return nil end)
+        sec._m3host = { tab = self._tab._md, sub = self._sub, title = tostring(spec.Title or ""), side = "left" }
+        table.insert(self._tab._secs, 1, sec)
+        if self._tab._realized then task.defer(M.realizeSection, sec) end
+        return sec
+    end
+    function Page:OnFirstOpen(fn)
+        if type(fn) ~= "function" then return end
+        if self._opened then
+            task.spawn(fn)
+            return
+        end
+        local connection
+        connection = self.Opened:Connect(function(open)
+            if open ~= true then return end
+            connection:Disconnect()
+            task.spawn(fn)
+        end)
+    end
+    function Page:Open()
+        self._tab:Open()
+        if self._sub ~= nil then pcall(self._tab._md.SelectSubTab, self._tab._md, self._sub.Name) end
+    end
+
+    function Tab:Open()
+        pcall(self._shim._win.SelectTab, self._shim._win, self._md)
+    end
+    function Tab:AddTab(spec)
+        spec = spec or {}
+        local page = setmetatable({
+            _menu = self._menu, _tab = self, Label = spec.Label, Description = spec.Description or "", Icon = spec.Icon,
+            Opened = self._trove:Add(newSignal()), _opened = false,
+        }, Page)
+        page._sub = self._md:AddSubTab(tostring(spec.Label or "Page"), { Columns = 2 })
+        table.insert(self._pages, page)
+        return page
+    end
+    function Tab:Grid(opts)
+        -- a tab without sub-tabs behaves as one page
+        if self._single == nil then
+            self._single = self:AddTab({ Label = self.Label, Icon = self.Icon })
+            self._single._sub.Button.Visible = false
+            pcall(function() self._md._subNav.Visible = false end)
+        end
+        return self._single:Grid(opts)
+    end
+    function Tab:OnFirstOpen(fn)
+        if type(fn) ~= "function" then return end
+        if self._realized then
+            task.spawn(fn)
+            return
+        end
+        local connection
+        connection = self.Opened:Connect(function(open)
+            if open ~= true then return end
+            connection:Disconnect()
+            task.spawn(fn)
+        end)
+    end
+
+    -- the page of the sub-tab that is showing opens (its OnFirstOpen runs)
+    local function pageOpened(tab)
+        local md = tab._md
+        local subs = md._subTabs
+        local current = subs ~= nil and subs[md._selectedSub or 1] or nil
+        for _, page in tab._pages do
+            if page._sub == current and not page._opened then
+                page._opened = true
+                page.Opened:Fire(true)
+            end
+        end
+    end
+
+    function Tab:_realize()
+        if self._realized then return end
+        self._realized = true
+        task.spawn(function()
+            for _, fn in self._custom do pcall(fn) end
+            for _, sec in self._secs do
+                M.realizeSection(sec)
+                task.wait()
+            end
+            self.Opened:Fire(true)
+            pageOpened(self)
+        end)
+    end
+
+    local function newTab(menu, shim, spec)
+        local md = shim._win:AddTab({ Title = tostring(spec.Label or "Tab"), Icon = spec.Icon })
+        -- the rail: a tab is a full-width row
+        pcall(function() md._button.Size = UDim2.new(1, 0, 0, 40) end)
+        local tab = setmetatable({
+            _md = md, _shim = shim, _menu = menu, Label = spec.Label, Description = spec.Description or "", Icon = spec.Icon,
+            _trove = menu._trove:Extend(), _secs = {}, _custom = {}, _pages = {}, _realized = false,
+        }, Tab)
+        tab.Opened = tab._trove:Add(newSignal())
+
+        -- the library draws a tab's content when it is selected: the Classic page is built then
+        local original = md._setActive
+        md._setActive = function(self, active, ...)
+            original(self, active, ...)
+            if active then
+                if shim.Open then
+                    if tab._realized then
+                        tab.Opened:Fire(true)
+                    else
+                        tab:_realize()
+                    end
+                end
+            elseif tab._realized then
+                tab.Opened:Fire(false)
+            end
+        end
+        -- a sub-tab selected: its page opens
+        local originalSelect = md.SelectSubTab
+        md.SelectSubTab = function(self, which)
+            originalSelect(self, which)
+            if tab._realized then pageOpened(tab) end
+        end
+        table.insert(shim._tabs, tab)
+        return tab
+    end
+
+    ------------------------------------------------------------------------------------------------------------------
+    --  the window object the menu holds instead of the Classic window
+    ------------------------------------------------------------------------------------------------------------------
+    -- Classic's layout: the tabs in a rail on the left, the page beside it, the search box at the right of the title bar
+    local function relayout(win)
+        local main = win.Instance
+        local top = main:FindFirstChild("TopBar")
+        if top ~= nil then
+            local box = top:FindFirstChild("TopLeftSearchBox")
+            if box ~= nil then
+                box.AnchorPoint = Vector2.new(1, 0.5)
+                box.Position = UDim2.new(1, -104, 0.5, 0)
+            end
+            local titles = top:FindFirstChild("Titles")
+            if titles ~= nil then
+                titles.Size = UDim2.new(1, -titles.Position.X.Offset - 96 - 220, 1, 0)
+            end
+        end
+        local drop = main:FindFirstChild("SearchDropdown")
+        if drop ~= nil then
+            drop.AnchorPoint = Vector2.new(1, 0)
+            drop.Position = UDim2.new(1, -104, 0, 52)
+        end
+        local nav, pages = win._navList, win._pages
+        if nav ~= nil then
+            nav.Position = UDim2.new(0, 12, 0, 6)
+            nav.Size = UDim2.new(0, 170, 1, -14)
+            nav.ScrollingDirection = Enum.ScrollingDirection.Y
+            nav.AutomaticCanvasSize = Enum.AutomaticSize.Y
+            nav.CanvasSize = UDim2.new()
+            local layout = nav:FindFirstChildOfClass("UIListLayout")
+            if layout ~= nil then
+                layout.FillDirection = Enum.FillDirection.Vertical
+                layout.VerticalAlignment = Enum.VerticalAlignment.Top
+                layout.Padding = UDim.new(0, 6)
+            end
+        end
+        if pages ~= nil then
+            pages.Position = UDim2.new(0, 190, 0, 6)
+            pages.Size = UDim2.new(1, -202, 1, -14)
+        end
+    end
+
+    local function make(menu, gui, trove, props)
+        local lib = K.MD3.lib()
+        if lib == nil or lib.Window == nil then return nil end
+        local theme = K.MD3.theme()
+        if theme == nil then return nil end
+        local okWin, win = pcall(lib.Window.new, {
+            Title = tostring(props.Title or "Kicia"), Icon = props.Icon, Theme = theme, Silent = true,
+            ReplaceExisting = true, Id = "KiciaMaterial3", KeybindNotify = false, Size = UDim2.fromOffset(860, 580),
+            ConfigFolder = "MD3/Kicia", RememberSize = false,
+        })
+        if not okWin or win == nil then
+            log("the library window could not be made: " .. tostring(win))
+            return nil
+        end
+        -- the menu's own key (Settings > Menu) opens and closes it, not the library's
+        win._toggleKey = nil
+        pcall(relayout, win)
+        pcall(win.SetBackdrop, win, false)
+        -- Roblox translates the text of every GuiObject with AutoLocalize on, using the game's own table: "Menu",
+        -- "Notifications", "Settings", "Off" came out in Chinese while the menu language was English. Switch it off
+        -- on everything the window has and on everything it makes later (the Classic menu does the same).
+        do
+            local g = win.Gui
+            if typeof(g) == "Instance" then
+                -- the sub-tab pills are a sideways scroll bar the mouse cannot move (the wheel scrolls up and down, a mouse
+                -- drag does not scroll): the wheel and a drag over the bar move it
+                local bars = {}
+                local function noLocalize(i)
+                    if i:IsA("TextLabel") or i:IsA("TextButton") or i:IsA("TextBox") then
+                        pcall(function() i.AutoLocalize = false end)
+                    elseif i.Name == "SubNavBar" and i:IsA("ScrollingFrame") then
+                        bars[i] = true
+                        if M._onBar ~= nil then M._onBar(i) end
+                    end
+                end
+                local UIS = game:GetService("UserInputService")
+                local function shown(inst)
+                    local p = inst
+                    while p ~= nil and p ~= g do
+                        if p:IsA("GuiObject") and not p.Visible then return false end
+                        p = p.Parent
+                    end
+                    return p == g
+                end
+                local function barAt(pos)
+                    -- the mouse location counts from the top of the screen, a gui position from below the top bar
+                    pos = pos - game:GetService("GuiService"):GetGuiInset()
+                    for bar in bars do
+                        if bar.Parent == nil then
+                            bars[bar] = nil
+                        else
+                            local p, sz = bar.AbsolutePosition, bar.AbsoluteSize
+                            if pos.X >= p.X and pos.X <= p.X + sz.X and pos.Y >= p.Y and pos.Y <= p.Y + sz.Y and shown(bar) then return bar end
+                        end
+                    end
+                    return nil
+                end
+                -- the page the bar sits in scrolls up and down with the same wheel: while the mouse is over the bar the
+                -- pages around it stand still
+                local hovered, held = nil, {}
+                local function setHover(bar)
+                    if bar == hovered then return end
+                    hovered = bar
+                    for frame, was in held do
+                        if frame.Parent ~= nil then pcall(function() frame.ScrollingEnabled = was end) end
+                    end
+                    table.clear(held)
+                    if bar ~= nil then
+                        local a = bar.Parent
+                        while a ~= nil and a ~= g do
+                            if a:IsA("ScrollingFrame") then
+                                held[a] = a.ScrollingEnabled
+                                a.ScrollingEnabled = false
+                            end
+                            a = a.Parent
+                        end
+                    end
+                end
+                trove:Connect(g.Destroying, function() setHover(nil) end)
+                local function scrollTo(bar, x)
+                    local max = math.max(bar.AbsoluteCanvasSize.X - bar.AbsoluteWindowSize.X, 0)
+                    bar.CanvasPosition = Vector2.new(math.clamp(x, 0, max), 0)
+                end
+                local drag
+                local lastWheel, noBar = 0, 0
+                local function wheel(bar, z)
+                    -- the same turn of the wheel arrives from the bar and from the input service: once
+                    if os.clock() - lastWheel < 0.03 then return end
+                    lastWheel = os.clock()
+                    scrollTo(bar, bar.CanvasPosition.X - z * 90)
+                end
+                M._onBar = function(bar)
+                    trove:Connect(bar.InputChanged, function(input)
+                        if input.UserInputType == Enum.UserInputType.MouseWheel then wheel(bar, input.Position.Z) end
+                    end)
+                end
+                for _, d in g:GetDescendants() do noLocalize(d) end
+                trove:Connect(g.DescendantAdded, noLocalize)
+                trove:Connect(UIS.InputChanged, function(input)
+                    if input.UserInputType == Enum.UserInputType.MouseWheel then
+                        local bar = barAt(UIS:GetMouseLocation())
+                        setHover(bar)
+                        if bar ~= nil then
+                            wheel(bar, input.Position.Z)
+                        elseif noBar < 3 then
+                            noBar += 1
+                            local n = 0
+                            for _ in bars do n += 1 end
+                            log(string.format("sub-tab wheel: no bar under the mouse (%d bars, mouse %s)", n, tostring(UIS:GetMouseLocation())))
+                        end
+                    elseif input.UserInputType == Enum.UserInputType.MouseMovement then
+                        local m = UIS:GetMouseLocation()
+                        if drag ~= nil then
+                            scrollTo(drag.bar, drag.from + (drag.x - m.X))
+                        elseif K.MenuOpen == true or hovered ~= nil then
+                            setHover(barAt(m))
+                        end
+                    end
+                end)
+                trove:Connect(UIS.InputBegan, function(input)
+                    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+                        local m = UIS:GetMouseLocation()
+                        local bar = barAt(m)
+                        if bar ~= nil then drag = { bar = bar, x = m.X, from = bar.CanvasPosition.X } end
+                    end
+                end)
+                trove:Connect(UIS.InputEnded, function(input)
+                    if input.UserInputType == Enum.UserInputType.MouseButton1 then drag = nil end
+                end)
+            end
+        end
+        local shim = { _win = win, _tabs = {}, MenuFrame = win.Instance, Open = false, Title = props.Title }
+        M.menu = menu -- the menu object (for the tests that open and close it from outside)
+        function shim:AddTab(spec) return newTab(menu, self, spec or {}) end
+        local rawSetVisible = win.SetVisible
+        local inner = false
+        -- the library's own close button / mobile button go through the menu so that everything stays in step
+        win.SetVisible = function(self, visible)
+            if inner then return rawSetVisible(self, visible) end
+            return menu:SetVisible(visible == true)
+        end
+        function shim:SetVisible(open)
+            if self.Open == open then return false end
+            self.Open = open
+            K.MenuOpen = open and true or false
+            inner = true
+            -- the library opens the window by scaling it from 94 % to 100 % over 0.3 s: with some 12 000 instances (every
+            -- text is drawn again at each step) frames take 20-35 ms. It scales a stand-in, the window just appears.
+            local real = win._uiScale
+            if open and typeof(real) == "Instance" then
+                local standIn = Instance.new("UIScale")
+                standIn.Scale = real.Scale
+                win._uiScale = standIn
+                pcall(rawSetVisible, win, open)
+                win._uiScale = real
+                standIn:Destroy()
+            else
+                pcall(rawSetVisible, win, open)
+            end
+            inner = false
+            if open then
+                for _, tab in self._tabs do
+                    if tab._md == win.SelectedTab then tab:_realize() end
+                end
+            end
+            return true
+        end
+        function shim:SetTitle(title)
+            self.Title = title
+            pcall(win.SetTitle, win, tostring(title))
+        end
+        function shim:Destroy() pcall(win.Destroy, win) end
+        trove:Add({ Destroy = function() pcall(win.Destroy, win) end })
+        -- an accent picked in the menu becomes the seed of the scheme
+        if menu.AccentChanged ~= nil then
+            trove:Connect(menu.AccentChanged, function(color)
+                if typeof(color) == "Color3" then pcall(theme.SetSeedColor, theme, color) end
+            end)
+        end
+        return shim
+    end
+
+    -- Menu.new: the library window in the Material 3 style, else the Classic window
+    function M.pick(menu, gui, trove, props, Classic)
+        K.M3Active = false
+        local result
+        -- the saved Show Descriptions switch (default off)
+        do
+            local okState, stateData = pcall(menu.GetStateData, menu)
+            K.M3Desc.on = okState and type(stateData) == "table" and stateData.ShowDescriptions == true
+        end
+        if K.ClassicGlass.Skin == "m3" and not (getgenv and getgenv().KiciaM3Window == false) then
+            local ok, shim = pcall(make, menu, gui, trove, props)
+            if ok and shim ~= nil then
+                K.M3Active = true
+                result = shim
+            elseif not ok then
+                log("the Material 3 window failed: " .. tostring(shim))
+            end
+        end
+        -- the Material 3 Target HUD card is used with the Material 3 style (the library window or the Classic window in
+        -- the Material 3 colours), the Classic card with every other style
+        if K.M3TargetHud ~= nil then
+            if K.ClassicGlass.Skin == "m3" then
+                pcall(K.M3TargetHud.enable)
+            else
+                pcall(K.M3TargetHud.disable)
+            end
+        end
+        if K.M3KeybindList ~= nil then
+            if K.ClassicGlass.Skin == "m3" then
+                pcall(K.M3KeybindList.enable)
+            else
+                pcall(K.M3KeybindList.disable)
+            end
+        end
+        if K.M3HudSkin ~= nil then pcall(K.M3HudSkin.refresh) end
+        return result or Classic.new(menu, gui, trove, props)
+    end
+
+    return M
+end)()
+-- the container class was made before this module (tbl17.ab runs at load): mark its rows now
+if K.M3Pending ~= nil then
+    pcall(K.M3Menu.wrapContainer, K.M3Pending)
+    K.M3Pending = nil
+end
+--==========================================================================================================================
+--  Material 3 Target HUD: the card of the LY hub (LY.lua), ported. A draggable Material 3 card for the target: avatar, name,
+--  device chip, level / rank, win-streak chip, health bar, the weapon in hand and its ammo, and the four loadout slots with the
+--  weapons' own pictures. It is used automatically while the UI Style is "Material 3" (K.TargetHudLY is set by K.M3TargetHud
+--  .enable, called when the Material 3 menu is built); with any other style the Classic card is used.
+--  The target comes from the same place as the Classic card (the ragebot's target, or with Always Show the nearest enemy), the
+--  settings (Enabled, Scale, PosX, PosY) are the Classic card's, and the colours are the Material 3 theme's.
+--==========================================================================================================================
+--  Material 3 wavy progress indicator (https://m3.material.io/components/progress-indicators): the filled part is a wave
+--  that runs forward while `playing` and flattens when it is not, then a gap, the straight remaining track and the stop dot at
+--  its end. Made of short rounded segments laid along a sine curve. wave.update(fraction, color, trackColor, transparency,
+--  playing, dt) is called every frame; wave.hide() hides it.
+K.M3Wave = {}
+function K.M3Wave.new(parent, width)
+    local THICK, AMP, LENGTH, STEP, MID = 4, 2.6, 30, 3, 8
+    local function make(class, props)
+        local inst = Instance.new(class)
+        for k, v in props do
+            if k ~= "Parent" then inst[k] = v end
+        end
+        inst.Parent = props.Parent
+        return inst
+    end
+    local function round(inst)
+        local c = Instance.new("UICorner")
+        c.CornerRadius = UDim.new(1, 0)
+        c.Parent = inst
+    end
+    local holder = make("Frame", {
+        Name = "Wave", BackgroundTransparency = 1, BorderSizePixel = 0, AnchorPoint = Vector2.new(0, 0.5),
+        Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromOffset(width, MID * 2), ZIndex = 6, Visible = false, Parent = parent,
+    })
+    local segs = {}
+    for i = 1, math.ceil(width / STEP) do
+        local f = make("Frame", {
+            BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(STEP + 1.5, THICK),
+            ZIndex = 6, Visible = false, Parent = holder,
+        })
+        round(f)
+        segs[i] = f
+    end
+    local track = make("Frame", { BorderSizePixel = 0, AnchorPoint = Vector2.new(0, 0.5), Size = UDim2.fromOffset(0, THICK), ZIndex = 6, Parent = holder })
+    round(track)
+    local dot = make("Frame", { BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(THICK, THICK), ZIndex = 6, Parent = holder })
+    round(dot)
+    local wave = { amp = 0, phase = 0, painted = -1, lastFrac = -1, lastColor = nil, lastTransparency = nil }
+    local K2 = 2 * math.pi / LENGTH
+    function wave.hide()
+        if holder.Visible then holder.Visible = false end
+    end
+    function wave.update(frac, color, trackColor, transparency, playing, dt)
+        if not holder.Visible then holder.Visible = true wave.painted = -1 end
+        wave.amp += ((playing and AMP or 0) - wave.amp) * (1 - math.exp(-dt / 0.18))
+        if playing then wave.phase = (wave.phase + dt * 4) % (2 * math.pi) end
+        local now = os.clock()
+        local moving = wave.amp > 0.05
+        local changed = frac ~= wave.lastFrac or color ~= wave.lastColor or transparency ~= wave.lastTransparency
+        if not changed and not (moving and now - wave.painted > 1 / 30) and wave.painted >= 0 then return end
+        wave.painted = now
+        wave.lastFrac, wave.lastColor, wave.lastTransparency = frac, color, transparency
+        local fillX = frac * width
+        for i, seg in segs do
+            local x = (i - 0.5) * STEP
+            if x <= fillX then
+                local arg = K2 * x - wave.phase
+                local slope = wave.amp * K2 * math.cos(arg)
+                seg.Position = UDim2.fromOffset(x, MID + wave.amp * math.sin(arg))
+                seg.Size = UDim2.fromOffset(STEP * math.sqrt(1 + slope * slope) + 1.5, THICK)
+                seg.Rotation = math.deg(math.atan(slope))
+                seg.BackgroundColor3 = color
+                seg.BackgroundTransparency = transparency
+                if not seg.Visible then seg.Visible = true end
+            elseif seg.Visible then
+                seg.Visible = false
+            end
+        end
+        local from, to = fillX + 6, width - THICK - 3
+        if to - from > 2 then
+            track.Position = UDim2.fromOffset(from, MID)
+            track.Size = UDim2.fromOffset(to - from, THICK)
+            track.BackgroundColor3 = trackColor
+            track.BackgroundTransparency = transparency
+            track.Visible = true
+        else
+            track.Visible = false
+        end
+        dot.Position = UDim2.fromOffset(width - THICK / 2, MID)
+        dot.BackgroundColor3 = color
+        dot.BackgroundTransparency = transparency
+        dot.Visible = frac < 0.985
+    end
+    return wave
+end
+
+K.M3TargetHud = (function()
+    local M = {}
+    local Players = game:GetService("Players")
+    local RunService = game:GetService("RunService")
+    local TweenService = game:GetService("TweenService")
+    local UserInputService = game:GetService("UserInputService")
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    local AssetService = game:GetService("AssetService")
+    local LocalPlayer = Players.LocalPlayer
+
+    local function safeIndex(value, key)
+        local ok, result = pcall(function() return value[key] end)
+        return ok and result or nil
+    end
+
+    ------------------------------------------------------------------------------------------------------------------
+    --  player data
+    ------------------------------------------------------------------------------------------------------------------
+    local function leaderstat(player, ...)
+        local stats = player:FindFirstChild("leaderstats")
+        if stats then
+            for _, name in { ... } do
+                local item = stats:FindFirstChild(name)
+                if item and item:IsA("ValueBase") then return item.Value end
+            end
+        end
+        return nil
+    end
+    local function playerLevel(player)
+        local level = player:GetAttribute("Level") or player:GetAttribute("PlayerLevel") or leaderstat(player, "Level", "Rank")
+        return level and tostring(level) or "1"
+    end
+    local function playerRank(player)
+        local rank = player:GetAttribute("Rank") or player:GetAttribute("DisplayRank") or player:GetAttribute("DisplayELO") or leaderstat(player, "Rank", "Elo")
+        return rank and tostring(rank) or "Unranked"
+    end
+    local function playerStreak(player)
+        local streak = player:GetAttribute("StatisticDuelsWinStreak") or player:GetAttribute("WinStreak") or player:GetAttribute("Streak") or leaderstat(player, "Streak", "WinStreak")
+        return tonumber(streak) or 0
+    end
+    local function playerDevice(player)
+        local device = player:GetAttribute("DevicePlatform") or player:GetAttribute("Platform") or player:GetAttribute("Device")
+        if device then
+            local text = string.lower(tostring(device))
+            if text:find("mobile") or text:find("phone") or text:find("tablet") or text:find("touch") then
+                return "Mobile"
+            elseif text:find("console") or text:find("xbox") or text:find("playstation") then
+                return "Console"
+            end
+            return "PC"
+        end
+        if player == LocalPlayer then
+            if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled then
+                return "Mobile"
+            elseif UserInputService.GamepadEnabled and not UserInputService.KeyboardEnabled then
+                return "Console"
+            end
+        end
+        return "PC"
+    end
+
+    local KNOWN_WEAPONS = {
+        ["Assault Rifle"] = true, ["Handgun"] = true, ["Sniper"] = true, ["Shotgun"] = true, ["Katana"] = true, ["Knife"] = true,
+        ["Burst Rifle"] = true, ["Revolver"] = true, ["Submachine Gun"] = true, ["Minigun"] = true, ["Rocket Launcher"] = true,
+        ["Bow"] = true, ["Crossbow"] = true, ["Flamethrower"] = true, ["Grenade Launcher"] = true, ["Energy Rifle"] = true,
+        ["Paintball Gun"] = true, ["Slingshot"] = true, ["Fists"] = true, ["Taser"] = true, ["Medkit"] = true,
+        ["Exo Gauntlets"] = true, ["Chainsaw"] = true, ["Wrench"] = true,
+    }
+    local function equippedWeapon(player)
+        local character = player.Character
+        if not character then return "Fists" end
+        local tool = character:FindFirstChildOfClass("Tool")
+        if tool then return tool.Name end
+        for _, attribute in { "EquippedWeapon", "CurrentWeapon", "Weapon", "EquippedTool" } do
+            local value = character:GetAttribute(attribute) or player:GetAttribute(attribute)
+            if type(value) == "string" and #value > 0 then return value end
+        end
+        for _, child in character:GetChildren() do
+            if KNOWN_WEAPONS[child.Name] then return child.Name end
+        end
+        for _, child in character:GetChildren() do
+            if child:IsA("Model") and (child:FindFirstChild("Muzzle") or child:FindFirstChild("Barrel") or child:FindFirstChild("Handle")) then
+                return child.Name
+            end
+        end
+        return "Fists"
+    end
+
+    -- weapon pictures: ItemLibrary.ViewModels[weapon].Image (a skin's name is mapped back to its weapon first)
+    local libraries = {}
+    local function library(name)
+        if libraries[name] == nil then
+            local ok, result = pcall(function() return require(ReplicatedStorage.Modules[name]) end)
+            libraries[name] = ok and type(result) == "table" and result or false
+        end
+        return libraries[name] or nil
+    end
+    local iconCache = {}
+    local function weaponImage(name)
+        local cached = iconCache[name]
+        if cached ~= nil then return cached end
+        local weapon = name
+        local cosmetics = library("CosmeticLibrary") and safeIndex(library("CosmeticLibrary"), "Cosmetics")
+        local skin = type(cosmetics) == "table" and safeIndex(cosmetics, name)
+        if type(skin) == "table" and type(safeIndex(skin, "ItemName")) == "string" then weapon = skin.ItemName end
+        local image = ""
+        local items = library("ItemLibrary")
+        local viewModels = items and safeIndex(items, "ViewModels")
+        local entry = type(viewModels) == "table" and safeIndex(viewModels, weapon)
+        if type(entry) == "table" then
+            for _, key in { "Image", "ImageHighResolution" } do
+                local value = safeIndex(entry, key)
+                if type(value) == "string" and value ~= "" then image = value break end
+            end
+        end
+        if tonumber(image) then image = "rbxassetid://" .. image end
+        if image ~= "" or (library("ItemLibrary") and viewModels) then iconCache[name] = image end
+        return image
+    end
+
+    -- outlined pictures: the picture is cropped to the weapon and given a soft white halo (EditableImage); without
+    -- EditableImage support the plain picture is shown
+    local outlineEnabled = type(safeIndex(AssetService, "CreateEditableImageAsync")) == "function"
+        and type(safeIndex(AssetService, "CreateEditableImage")) == "function"
+    local HALO = 2
+    local outlinedIcons, outlinePending, editableImages = {}, {}, {}
+    local SLICE = 0.003
+    local sliceStart = os.clock()
+    local function breathe()
+        if os.clock() - sliceStart >= SLICE then
+            task.wait()
+            sliceStart = os.clock()
+        end
+    end
+    local function buildOutlined(imageId)
+        local source = AssetService:CreateEditableImageAsync(Content.fromUri(imageId))
+        sliceStart = os.clock()
+        local w, h = source.Size.X, source.Size.Y
+        local px = source:ReadPixelsBuffer(Vector2.zero, source.Size)
+        source:Destroy()
+        local minX, minY, maxX, maxY = w, h, -1, -1
+        for y = 0, h - 1 do
+            breathe()
+            for x = 0, w - 1 do
+                if buffer.readu8(px, (y * w + x) * 4 + 3) > 12 then
+                    if x < minX then minX = x end
+                    if x > maxX then maxX = x end
+                    if y < minY then minY = y end
+                    if y > maxY then maxY = y end
+                end
+            end
+        end
+        if maxX < 0 then return nil end
+        local pad = HALO + 2
+        local cw, ch = maxX - minX + 1 + 2 * pad, maxY - minY + 1 + 2 * pad
+        local alpha = buffer.create(cw * ch)
+        for y = 0, ch - 1 do
+            breathe()
+            local sy = y - pad + minY
+            for x = 0, cw - 1 do
+                local sx = x - pad + minX
+                if sx >= 0 and sx < w and sy >= 0 and sy < h then
+                    buffer.writeu8(alpha, y * cw + x, buffer.readu8(px, (sy * w + sx) * 4 + 3))
+                end
+            end
+        end
+        local across, grown, soft = buffer.create(cw * ch), buffer.create(cw * ch), buffer.create(cw * ch)
+        for y = 0, ch - 1 do
+            breathe()
+            for x = 0, cw - 1 do
+                local best = 0
+                for k = -HALO, HALO do
+                    local xx = x + k
+                    if xx >= 0 and xx < cw then
+                        local v = buffer.readu8(alpha, y * cw + xx)
+                        if v > best then best = v end
+                    end
+                end
+                buffer.writeu8(across, y * cw + x, best)
+            end
+        end
+        for y = 0, ch - 1 do
+            breathe()
+            for x = 0, cw - 1 do
+                local best = 0
+                for k = -HALO, HALO do
+                    local yy = y + k
+                    if yy >= 0 and yy < ch then
+                        local v = buffer.readu8(across, yy * cw + x)
+                        if v > best then best = v end
+                    end
+                end
+                buffer.writeu8(grown, y * cw + x, best)
+            end
+        end
+        for y = 0, ch - 1 do
+            breathe()
+            for x = 0, cw - 1 do
+                local sum, count = 0, 0
+                for dy = -1, 1 do
+                    for dx = -1, 1 do
+                        local xx, yy = x + dx, y + dy
+                        if xx >= 0 and xx < cw and yy >= 0 and yy < ch then
+                            sum += buffer.readu8(grown, yy * cw + xx)
+                            count += 1
+                        end
+                    end
+                end
+                buffer.writeu8(soft, y * cw + x, sum // count)
+            end
+        end
+        local out = buffer.create(cw * ch * 4)
+        for y = 0, ch - 1 do
+            breathe()
+            local sy = y - pad + minY
+            for x = 0, cw - 1 do
+                local sx = x - pad + minX
+                local i = y * cw + x
+                local sa, sr, sg, sb = 0, 255, 255, 255
+                if sx >= 0 and sx < w and sy >= 0 and sy < h then
+                    local si = (sy * w + sx) * 4
+                    sr, sg, sb = buffer.readu8(px, si), buffer.readu8(px, si + 1), buffer.readu8(px, si + 2)
+                    sa = buffer.readu8(alpha, i) / 255
+                end
+                local glow = buffer.readu8(soft, i) / 255 * 0.85
+                local outA = sa + glow * (1 - sa)
+                local o = i * 4
+                if outA > 0 then
+                    local k = glow * (1 - sa)
+                    buffer.writeu8(out, o, math.floor((sr * sa + 255 * k) / outA + 0.5))
+                    buffer.writeu8(out, o + 1, math.floor((sg * sa + 255 * k) / outA + 0.5))
+                    buffer.writeu8(out, o + 2, math.floor((sb * sa + 255 * k) / outA + 0.5))
+                    buffer.writeu8(out, o + 3, math.floor(outA * 255 + 0.5))
+                end
+            end
+        end
+        local result = AssetService:CreateEditableImage({ Size = Vector2.new(cw, ch) })
+        result:WritePixelsBuffer(Vector2.zero, Vector2.new(cw, ch), out)
+        return Content.fromObject(result), result
+    end
+    local outlineQueue, outlineWorking = {}, false
+    local function runOutlineQueue()
+        if outlineWorking then return end
+        outlineWorking = true
+        task.spawn(function()
+            while #outlineQueue > 0 do
+                local imageId = table.remove(outlineQueue, 1)
+                local ok, content, editable = pcall(buildOutlined, imageId)
+                outlinedIcons[imageId] = ok and content or false
+                if ok and editable then table.insert(editableImages, editable) end
+                outlinePending[imageId] = nil
+            end
+            outlineWorking = false
+        end)
+    end
+    local function outlinedIcon(imageId)
+        if not outlineEnabled or imageId == "" then return nil end
+        local cached = outlinedIcons[imageId]
+        if cached ~= nil then return cached or nil end
+        if not outlinePending[imageId] then
+            outlinePending[imageId] = true
+            table.insert(outlineQueue, imageId)
+            runOutlineQueue()
+        end
+        return nil
+    end
+
+    -- a player's fighter (the game's per-player object): its Items are the four slots and EquippedItem the one in hand
+    local fighterController
+    local function fighterOf(player)
+        if fighterController == nil then
+            local ok, result = pcall(function() return require(LocalPlayer.PlayerScripts.Controllers.FighterController) end)
+            fighterController = ok and type(result) == "table" and result or false
+        end
+        if not fighterController then return nil end
+        local ok, fighter = pcall(function() return fighterController:GetFighter(player) end)
+        if (not ok or not fighter) and player == LocalPlayer then fighter = safeIndex(fighterController, "LocalFighter") end
+        return fighter
+    end
+    local function itemName(item)
+        local ok, name = pcall(function() return item:Get("Name") end)
+        return ok and type(name) == "string" and name or nil
+    end
+    local function ammoOf(item)
+        local ok, loaded = pcall(function() return item:Get("Ammo") end)
+        if not (ok and type(loaded) == "number") then return nil end
+        local okReserve, reserve = pcall(function() return item:Get("AmmoReserve") end)
+        local info = safeIndex(item, "Info")
+        local max = info and safeIndex(info, "MaxAmmo")
+        return {
+            loaded = loaded,
+            reserve = okReserve and type(reserve) == "number" and reserve or nil,
+            max = type(max) == "number" and max or nil,
+        }
+    end
+    local function rounds(n)
+        if n == math.huge then return "∞" end
+        return tostring(math.floor(n))
+    end
+    local function loadoutOf(fighter)
+        local slots, held, ammo, heldAmmo = {}, nil, {}, nil
+        if not fighter then return slots, held, ammo, heldAmmo end
+        pcall(function()
+            local items = rawget(fighter, "Items") or fighter.Items
+            if type(items) == "table" then
+                for position, item in items do
+                    local slot = tonumber(safeIndex(item, "index")) or (type(position) == "number" and position)
+                    local name = itemName(item)
+                    if slot and name and slot >= 1 and slot <= 4 then
+                        slots[slot] = name
+                        ammo[slot] = ammoOf(item)
+                    end
+                end
+            end
+            local equipped = rawget(fighter, "EquippedItem") or fighter.EquippedItem
+            held = equipped and itemName(equipped) or nil
+            heldAmmo = equipped and ammoOf(equipped) or nil
+        end)
+        return slots, held, ammo, heldAmmo
+    end
+
+    ------------------------------------------------------------------------------------------------------------------
+    --  the card
+    ------------------------------------------------------------------------------------------------------------------
+    local function build(lib, theme)
+        local Create, Typography, Shape = lib.Create, lib.Typography, lib.Shape
+        local CARD_W, CARD_H, TEXT_X = 340, 136, 78
+        local config = tbl17.bG()
+
+        local gui = Create("ScreenGui") {
+            Name = game:GetService("HttpService"):GenerateGUID(false), ResetOnSpawn = false, IgnoreGuiInset = true,
+            DisplayOrder = 20, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Parent = K.hudParent(),
+        }
+        local card = Create("Frame") {
+            Name = "TargetHUD", AnchorPoint = Vector2.new(0, 0), Position = UDim2.fromScale(0.5, 0.7),
+            Size = UDim2.fromOffset(CARD_W, CARD_H), BorderSizePixel = 0, Active = true, Visible = false, Parent = gui,
+        }
+        Create("UIScale") { Parent = card, Name = "Scale" }
+        Shape.Corner(Shape.Medium, card)
+        local cardStroke = Create("UIStroke") { ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Thickness = 1, Parent = card }
+
+        local function label(name, role, props)
+            props.Name = name
+            props.BackgroundTransparency = 1
+            props.Parent = card
+            local text = Create("TextLabel")(props)
+            Typography.Apply(text, role)
+            text.TextTruncate = Enum.TextTruncate.AtEnd
+            return text
+        end
+
+        local avatar = Create("ImageLabel") {
+            Name = "Avatar", Position = UDim2.fromOffset(12, 15), Size = UDim2.fromOffset(56, 56), BorderSizePixel = 0, Parent = card,
+        }
+        Shape.Corner(Shape.Full, avatar)
+
+        local nameLabel = label("TargetName", "TitleSmall", {
+            Position = UDim2.fromOffset(TEXT_X, 8), Size = UDim2.fromOffset(110, 22), TextXAlignment = Enum.TextXAlignment.Left, Text = "Target",
+        })
+        local deviceChip = Create("Frame") {
+            Name = "DeviceChip", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 10), Size = UDim2.fromOffset(0, 20),
+            AutomaticSize = Enum.AutomaticSize.X, BorderSizePixel = 0, Parent = card,
+        }
+        Shape.Corner(Shape.Full, deviceChip)
+        Create("UIPadding") { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8), Parent = deviceChip }
+        local deviceLabel = Create("TextLabel") {
+            Name = "DeviceText", BackgroundTransparency = 1, Size = UDim2.fromOffset(0, 20), AutomaticSize = Enum.AutomaticSize.X, Text = "PC", Parent = deviceChip,
+        }
+        Typography.Apply(deviceLabel, "LabelSmall")
+
+        local statsLabel = label("StatsText", "BodySmall", {
+            Position = UDim2.fromOffset(TEXT_X, 30), Size = UDim2.fromOffset(120, 16), TextXAlignment = Enum.TextXAlignment.Left, Text = "Lv.1 · Unranked",
+        })
+        local streakChip = Create("Frame") {
+            Name = "StreakChip", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 30), Size = UDim2.fromOffset(0, 16),
+            AutomaticSize = Enum.AutomaticSize.X, BorderSizePixel = 0, Visible = false, Parent = card,
+        }
+        Shape.Corner(Shape.Full, streakChip)
+        Create("UIPadding") { PaddingLeft = UDim.new(0, 8), PaddingRight = UDim.new(0, 8), Parent = streakChip }
+        local streakLabel = Create("TextLabel") {
+            Name = "StreakText", BackgroundTransparency = 1, Size = UDim2.fromOffset(0, 16), AutomaticSize = Enum.AutomaticSize.X, Text = "", Parent = streakChip,
+        }
+        Typography.Apply(streakLabel, "LabelSmall")
+
+        local healthLabel = label("HealthText", "LabelMedium", {
+            Position = UDim2.fromOffset(TEXT_X, 48), Size = UDim2.fromOffset(80, 16), TextXAlignment = Enum.TextXAlignment.Left, Text = "100 / 100 HP",
+        })
+        local weaponLabel = label("WeaponText", "LabelMedium", {
+            AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12 - 76 - 4, 0, 48), Size = UDim2.fromOffset(88, 16),
+            TextXAlignment = Enum.TextXAlignment.Right, Text = "Fists",
+        })
+        local ammoLabel = label("AmmoText", "LabelMedium", {
+            AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 48), Size = UDim2.fromOffset(76, 16),
+            TextXAlignment = Enum.TextXAlignment.Right, Text = "",
+        })
+        ammoLabel.TextTruncate = Enum.TextTruncate.None
+
+        local barTrack = Create("Frame") {
+            Name = "HealthBarTrack", Position = UDim2.fromOffset(TEXT_X, 70), Size = UDim2.fromOffset(CARD_W - TEXT_X - 12, 6),
+            BorderSizePixel = 0, ClipsDescendants = true, Parent = card,
+        }
+        Shape.Corner(Shape.Full, barTrack)
+        local barFill = Create("Frame") { Name = "HealthBarFill", Size = UDim2.fromScale(1, 1), BorderSizePixel = 0, Parent = barTrack }
+        Shape.Corner(Shape.Full, barFill)
+        -- the health bar is a wavy progress indicator: the plain track and fill only keep the colours and the tweened size
+        barTrack.ClipsDescendants = false
+        barTrack.BackgroundTransparency = 1
+        barFill.BackgroundTransparency = 1
+        local wave = K.M3Wave.new(barTrack, CARD_W - TEXT_X - 12)
+
+        local slotRow = Create("Frame") {
+            Name = "Slots", Position = UDim2.fromOffset(12, 88), Size = UDim2.new(1, -24, 0, 38), BackgroundTransparency = 1, Parent = card,
+            [1] = Create("UIListLayout") { FillDirection = Enum.FillDirection.Horizontal, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 6) },
+        }
+        local slotTiles = {}
+        for i = 1, 4 do
+            local tile = Create("Frame") {
+                Name = "Slot" .. i, LayoutOrder = i, Size = UDim2.new(0.25, -4.5, 1, 0), BorderSizePixel = 0, ClipsDescendants = true, Parent = slotRow,
+            }
+            Shape.Corner(Shape.Small, tile)
+            local icon = Create("ImageLabel") {
+                Name = "Icon", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(92, 92),
+                BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, Visible = false, Parent = tile,
+            }
+            local count = Create("TextLabel") {
+                Name = "Ammo", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -5, 1, -1), Size = UDim2.fromOffset(60, 12),
+                BackgroundTransparency = 1, TextXAlignment = Enum.TextXAlignment.Right, Text = "", Parent = tile,
+            }
+            Typography.Apply(count, "LabelSmall")
+            count.TextSize = 10
+            count.TextTruncate = Enum.TextTruncate.None
+            slotTiles[i] = { tile = tile, icon = icon, count = count }
+        end
+
+        local drag = K.MakeHudDraggable(card, function(px, py)
+            config:Set({ "Ragebot", "TargetHud", "PosX" }, px)
+            config:Set({ "Ragebot", "TargetHud", "PosY" }, py)
+        end)
+        K.TargetHudRoot = card
+
+        -- avatar thumbnails: fetched once per user, applied only if still the target
+        local thumbnails, requested, shownUserId = {}, {}, nil
+        local function setAvatar(userId)
+            shownUserId = userId
+            local cached = thumbnails[userId]
+            if cached then
+                avatar.Image = cached
+            elseif not requested[userId] then
+                requested[userId] = true
+                avatar.Image = ""
+                task.spawn(function()
+                    local ok, url = pcall(Players.GetUserThumbnailAsync, Players, userId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size100x100)
+                    if ok and url then
+                        thumbnails[userId] = url
+                        if shownUserId == userId then avatar.Image = url end
+                    end
+                end)
+            end
+        end
+
+        local lastRatio, fillTween = nil, nil
+        local self = { gui = gui, card = card, drag = drag }
+        -- every frame: the wave follows the (tweened) fill
+        function self.waveStep(dt)
+            if card.Visible then
+                wave.update(barFill.Size.X.Scale, barFill.BackgroundColor3, barTrack.BackgroundColor3, 0, true, dt)
+            else
+                wave.hide()
+            end
+        end
+
+        -- the player the card shows: the target of the Classic card's logic (state.target, kept fresh by updateCard), or
+        -- yourself while the menu is open so the card can be placed
+        local function refresh(state)
+            local settings = config.Data.Ragebot.TargetHud
+            local colors = theme.Colors
+            if not settings.Enabled then
+                if card.Visible then card.Visible = false end
+                return
+            end
+            local player
+            local fresh = state.target ~= nil and os.clock() - (state.at or 0) < 0.6
+            if fresh then
+                player = state.target.FighterState and state.target.FighterState.Player
+            end
+            if player == nil and K.MenuOpen == true then player = LocalPlayer end
+            local humanoid = player and player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+            if player == nil or humanoid == nil then
+                if card.Visible and not (getgenv().LYHud ~= nil and getgenv().LYHud.Editing) then card.Visible = false end
+                return
+            end
+            if not card.Visible then card.Visible = true end
+
+            -- colours: the theme's roles
+            card.BackgroundColor3 = colors.HUDBackground or colors.SurfaceContainer
+            cardStroke.Color = colors.HUDOutline or colors.OutlineVariant
+            avatar.BackgroundColor3 = colors.SurfaceContainerHighest
+            nameLabel.TextColor3 = colors.HUDText or colors.OnSurface
+            deviceChip.BackgroundColor3 = colors.SecondaryContainer
+            deviceLabel.TextColor3 = colors.OnSecondaryContainer
+            statsLabel.TextColor3 = colors.OnSurfaceVariant
+            streakChip.BackgroundColor3 = colors.TertiaryContainer
+            streakLabel.TextColor3 = colors.OnTertiaryContainer
+            healthLabel.TextColor3 = colors.OnSurfaceVariant
+            weaponLabel.TextColor3 = colors.Primary
+            barTrack.BackgroundColor3 = colors.SurfaceContainerHighest
+
+            -- position / scale: the Classic card's settings
+            if not drag.dragging then
+                local pos = UDim2.new(settings.PosX / 100, 0, settings.PosY / 100, 0)
+                if card.Position ~= pos then card.Position = pos end
+            end
+            local scale = settings.Scale / 100
+            local uiScale = card:FindFirstChild("Scale")
+            if uiScale ~= nil and uiScale.Scale ~= scale then uiScale.Scale = scale end
+
+            if shownUserId ~= player.UserId then setAvatar(player.UserId) end
+            nameLabel.Text = player.DisplayName
+            deviceLabel.Text = playerDevice(player)
+            statsLabel.Text = string.format("Lv.%s · %s", playerLevel(player), playerRank(player))
+            local streak = playerStreak(player)
+            streakChip.Visible = streak > 0
+            if streak > 0 then streakLabel.Text = string.format("%d streak", streak) end
+
+            local slots, held, ammo, heldAmmo = loadoutOf(fighterOf(player))
+            local weaponName = held or equippedWeapon(player)
+            weaponLabel.Text = weaponName
+            if heldAmmo then
+                ammoLabel.Text = heldAmmo.reserve and (rounds(heldAmmo.loaded) .. " / " .. rounds(heldAmmo.reserve)) or rounds(heldAmmo.loaded)
+                local low = heldAmmo.loaded <= 0 or (heldAmmo.max ~= nil and heldAmmo.loaded <= heldAmmo.max * 0.25)
+                ammoLabel.TextColor3 = low and colors.Error or colors.OnSurface
+            else
+                ammoLabel.Text = ""
+            end
+            local off = colors.SurfaceContainerHighest or colors.SurfaceContainer
+            for i, entry in slotTiles do
+                local name = slots[i]
+                local image = name and weaponImage(name) or ""
+                local active = name ~= nil and name == weaponName
+                local slotAmmo = ammo[i]
+                entry.count.Text = (not slotAmmo) and ""
+                    or (slotAmmo.reserve and (rounds(slotAmmo.loaded) .. "/" .. rounds(slotAmmo.reserve)) or rounds(slotAmmo.loaded))
+                entry.count.TextColor3 = (slotAmmo and slotAmmo.loaded <= 0) and colors.Error
+                    or (active and colors.OnSecondaryContainer or colors.OnSurfaceVariant)
+                local custom = outlinedIcon(image)
+                local shown = (custom and "c:" or "g:") .. image
+                if entry.shown ~= shown then
+                    entry.shown = shown
+                    if custom then
+                        entry.icon.ImageContent = custom
+                        entry.icon.Size = UDim2.new(1, -10, 1, -6)
+                    else
+                        entry.icon.Image = image
+                        entry.icon.Size = UDim2.fromOffset(92, 92)
+                    end
+                end
+                entry.icon.Visible = image ~= ""
+                entry.icon.ImageTransparency = active and 0 or 0.4
+                entry.tile.BackgroundColor3 = active and colors.SecondaryContainer or off
+            end
+
+            local maxHealth = humanoid.MaxHealth > 0 and humanoid.MaxHealth or 100
+            local health = math.clamp(humanoid.Health, 0, maxHealth)
+            local ratio = health / maxHealth
+            healthLabel.Text = string.format("%d / %d HP", math.floor(health), math.floor(maxHealth))
+            barFill.BackgroundColor3 = ratio <= 0.3 and colors.Error or colors.Primary
+            if ratio ~= lastRatio then
+                lastRatio = ratio
+                if fillTween then fillTween:Cancel() end
+                fillTween = TweenService:Create(barFill, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = UDim2.fromScale(ratio, 1) })
+                fillTween:Play()
+            end
+        end
+        self.refresh = refresh
+        return self
+    end
+
+    ------------------------------------------------------------------------------------------------------------------
+    --  on / off: set by the Material 3 menu
+    ------------------------------------------------------------------------------------------------------------------
+    function M.enable()
+        if M._state ~= nil then return end
+        local lib, theme = K.MD3.lib(), K.MD3.theme()
+        if lib == nil or theme == nil or lib.Create == nil or lib.Typography == nil or lib.Shape == nil then return end
+        local state = { target = nil, at = 0 }
+        local ok, card = pcall(build, lib, theme)
+        if not ok then
+            warn("[Material 3] the Target HUD card could not be built: " .. tostring(card))
+            return
+        end
+        state.card = card
+        local elapsed = 0
+        state.heartbeat = RunService.Heartbeat:Connect(function(dt)
+            elapsed += dt
+            if elapsed < 0.1 then return end
+            elapsed = 0
+            pcall(card.refresh, state)
+        end)
+        state.waveConn = RunService.Heartbeat:Connect(function(dt)
+            if card.waveStep ~= nil then pcall(card.waveStep, dt) end
+        end)
+        M._state = state
+        K.TargetHudLY = state -- the Classic card stands aside, and hands the target over
+    end
+
+    function M.disable()
+        local state = M._state
+        if state == nil then return end
+        M._state = nil
+        if K.TargetHudLY == state then K.TargetHudLY = nil end
+        if state.heartbeat then state.heartbeat:Disconnect() end
+        if state.waveConn then state.waveConn:Disconnect() end
+        if state.card then
+            if K.TargetHudRoot == state.card.card then K.TargetHudRoot = nil end
+            pcall(function() state.card.gui:Destroy() end)
+        end
+        for _, editable in editableImages do
+            pcall(function() editable:Destroy() end)
+        end
+        table.clear(editableImages)
+        table.clear(outlinedIcons)
+    end
+    K.onUnload(M.disable)
+
+    return M
+end)()
+
+--==========================================================================================================================
+--  Material 3 skin for the on-screen HUDs (Team HUD, Score HUD; the Division HUD keeps its own look): with the Material 3 style
+--  they take the menu's theme (surface, outline, primary / error / tertiary, the font and rounded shapes). Each HUD registers a
+--  function that reads K.M3HudSkin.palette(): a table of the theme's colours in the Material 3 style, nil otherwise (then the
+--  HUD draws itself the way it always did). refresh() runs them again: when the style changes and when the theme does.
+--==========================================================================================================================
+K.M3HudSkin = (function()
+    local M = { _subs = {} }
+    local face, bold, themeConn
+
+    function M.palette()
+        if not (K.ClassicGlass ~= nil and K.ClassicGlass.Skin == "m3") then return nil end
+        local lib, theme = K.MD3.lib(), K.MD3.theme()
+        if lib == nil or theme == nil or theme.Colors == nil or lib.Shape == nil then return nil end
+        if face == nil and lib.Typography ~= nil then
+            pcall(function()
+                local probe = Instance.new("TextLabel")
+                lib.Typography.Apply(probe, "LabelLarge")
+                face = probe.FontFace
+                bold = Font.new(face.Family, Enum.FontWeight.Bold, face.Style)
+                probe:Destroy()
+            end)
+        end
+        local c = theme.Colors
+        return {
+            Text = c.HUDText or c.OnSurface, Muted = c.OnSurfaceVariant, Bg = c.HUDBackground or c.SurfaceContainer,
+            Line = c.HUDOutline or c.OutlineVariant, Primary = c.Primary, Error = c.Error, Tertiary = c.Tertiary or c.Secondary or c.Primary,
+            Highest = c.SurfaceContainerHighest or c.SurfaceContainer,
+            Radius = lib.Shape.Medium and lib.Shape.Medium.Offset or 12, Face = face, Bold = bold,
+        }
+    end
+
+    function M.refresh()
+        for _, fn in M._subs do pcall(fn) end
+    end
+
+    function M.register(fn)
+        table.insert(M._subs, fn)
+        pcall(fn)
+        if themeConn == nil then
+            local ok, theme = pcall(K.MD3.theme)
+            if ok and theme ~= nil and theme.Changed ~= nil then
+                themeConn = theme.Changed:Connect(function() M.refresh() end)
+            end
+        end
+    end
+
+    K.onUnload(function()
+        if themeConn ~= nil then pcall(function() themeConn:Disconnect() end) themeConn = nil end
+        table.clear(M._subs)
+    end)
+    return M
+end)()
+
+--==========================================================================================================================
+--  Material 3 keybind list and watermark. The Classic list (a card with a title and one text row per bind) is hidden and
+--  replaced by one pill per bind: the key in a chip, the name, and an ON / OFF chip. The data is the Classic list's own
+--  (menu._keybindList._entries: KeyText, Label, Active, Enabled), the position is the one the Classic list saved. The Classic
+--  watermark bar stays, wearing the Material 3 colours, shape and font (it is re-tinted when the theme repaints it).
+--==========================================================================================================================
+K.M3KeybindList = (function()
+    local M = {}
+    local RunService = game:GetService("RunService")
+    local state
+
+    local function build(lib, theme)
+        local Create, Shape = lib.Create, lib.Shape
+        local menu = K.M3Menu ~= nil and K.M3Menu.menu or nil
+        if menu == nil then return nil end
+        local trove = menu._trove ~= nil and menu._trove:Extend() or nil
+        local gui = Create("ScreenGui") {
+            Name = game:GetService("HttpService"):GenerateGUID(false), ResetOnSpawn = false, IgnoreGuiInset = true,
+            DisplayOrder = 86, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Parent = K.hudParent(),
+        }
+        local root = Create("Frame") {
+            Name = "KeybindsM3", BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromOffset(0, 0),
+            AutomaticSize = Enum.AutomaticSize.XY, Visible = false, Parent = gui,
+        }
+        local vp = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
+        root.Position = UDim2.fromOffset(20, math.floor(vp.Y * 0.45))
+        Create("UIListLayout") { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 6), Parent = root }
+        -- the same place and drag as the Classic list (it saves "KeybindsListPosition")
+        if trove ~= nil then pcall(menu.MakeDraggable, menu, root, trove, { PersistKey = "KeybindsListPosition" }) end
+        return { gui = gui, root = root, trove = trove, rows = {}, lib = lib }
+    end
+
+    local function makeRow(self, order)
+        local Create, Shape = self.lib.Create, self.lib.Shape
+        local frame = Create("Frame") {
+            Name = "Bind", Size = UDim2.fromOffset(250, 40), BorderSizePixel = 0, LayoutOrder = order, Parent = self.root,
+        }
+        Shape.Corner(Shape.Full, frame)
+        local stroke = Create("UIStroke") { ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Thickness = 1, Transparency = 0.35, Parent = frame }
+        Create("UIPadding") { PaddingLeft = UDim.new(0, 7), PaddingRight = UDim.new(0, 8), Parent = frame }
+        Create("UIListLayout") {
+            FillDirection = Enum.FillDirection.Horizontal, VerticalAlignment = Enum.VerticalAlignment.Center,
+            SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 12), Parent = frame,
+        }
+        local function text(name, role, order2)
+            local l = Create("TextLabel") {
+                Name = name, BackgroundTransparency = 1, BorderSizePixel = 0, Text = "", LayoutOrder = order2, Parent = frame,
+            }
+            pcall(self.lib.Typography.Apply, l, role)
+            return l
+        end
+        local key = text("Key", "LabelMedium", 1)
+        key.AutomaticSize = Enum.AutomaticSize.X
+        key.Size = UDim2.fromOffset(0, 28)
+        key.BackgroundTransparency = 0
+        Shape.Corner(Shape.Full, key)
+        Create("UIPadding") { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12), Parent = key }
+        Create("UISizeConstraint") { MinSize = Vector2.new(58, 28), Parent = key }
+        local name = text("Name", "TitleSmall", 2)
+        name.Size = UDim2.fromOffset(0, 28)
+        name.TextXAlignment = Enum.TextXAlignment.Left
+        name.TextTruncate = Enum.TextTruncate.AtEnd
+        Create("UIFlexItem") { FlexMode = Enum.UIFlexMode.Fill, Parent = name }
+        local chip = text("State", "LabelSmall", 3)
+        chip.Size = UDim2.fromOffset(46, 24)
+        chip.BackgroundTransparency = 0
+        Shape.Corner(Shape.Full, chip)
+        return { frame = frame, stroke = stroke, key = key, name = name, chip = chip }
+    end
+
+    local function sync(self)
+        local menu = K.M3Menu ~= nil and K.M3Menu.menu or nil
+        local list = menu ~= nil and menu._keybindList or nil
+        local theme = K.MD3.theme()
+        if list == nil or theme == nil or theme.Colors == nil then return end
+        local c = theme.Colors
+        -- the Classic list stays out of sight
+        local group = list._group
+        if typeof(group) == "Instance" and group.Visible then group.Visible = false end
+        local shown = list._enabled == true
+        local any = false
+        local live = {}
+        for i, e in list._entries do
+            live[e] = true
+            local row = self.rows[e]
+            local want = shown and e.Enabled == true
+            if want and row == nil then
+                row = makeRow(self, i)
+                self.rows[e] = row
+            end
+            if row ~= nil then
+                row.frame.Visible = want
+                row.frame.LayoutOrder = i
+                if want then
+                    any = true
+                    row.frame.BackgroundColor3 = c.HUDBackground or c.SurfaceContainer
+                    row.frame.BackgroundTransparency = 0.04
+                    row.stroke.Color = c.HUDOutline or c.OutlineVariant
+                    row.key.BackgroundColor3 = c.SurfaceContainerHighest or c.SurfaceContainer
+                    row.key.TextColor3 = c.OnSurface
+                    row.name.TextColor3 = c.OnSurface
+                    if row.key.Text ~= e.KeyText then row.key.Text = e.KeyText end
+                    -- "Enable Aimbot" is shown as "Aimbot" (the list is only about what is switched on)
+                    local shownName = tostring(e.Label or "")
+                    shownName = shownName:gsub("^[Ee]nable%s+", ""):gsub("^啟用", "")
+                    if shownName == "" then shownName = tostring(e.Label or "") end
+                    if row.name.Text ~= shownName then row.name.Text = shownName end
+                    local on = e.Active == true
+                    local word = on and "ON" or "OFF"
+                    if K.T ~= nil then word = K.T(word) end
+                    if row.chip.Text ~= word then row.chip.Text = word end
+                    row.chip.BackgroundColor3 = on and (c.PrimaryContainer or c.Primary) or (c.SurfaceContainerHighest or c.SurfaceContainer)
+                    row.chip.TextColor3 = on and (c.OnPrimaryContainer or c.OnPrimary) or c.OnSurfaceVariant
+                end
+            end
+        end
+        for e, row in self.rows do
+            if not live[e] then
+                row.frame:Destroy()
+                self.rows[e] = nil
+            end
+        end
+        if self.root.Visible ~= any then self.root.Visible = any end
+    end
+
+    ------------------------------------------------------------------------------------------------------------------
+    --  the watermark bar of the Classic menu in the Material 3 colours
+    ------------------------------------------------------------------------------------------------------------------
+    local function retintWatermark()
+        local menu = K.M3Menu ~= nil and K.M3Menu.menu or nil
+        local chrome = menu ~= nil and menu._chrome or nil
+        local mark = chrome ~= nil and chrome.Watermark or nil
+        local frame = mark ~= nil and mark._root or nil
+        local theme = K.MD3.theme()
+        if typeof(frame) ~= "Instance" or theme == nil or theme.Colors == nil then return end
+        local c = theme.Colors
+        local p = K.M3HudSkin ~= nil and K.M3HudSkin.palette() or nil
+        local function set(inst, prop, value)
+            if value ~= nil and inst[prop] ~= value then inst[prop] = value end
+        end
+        set(frame, "BackgroundColor3", c.HUDBackground or c.SurfaceContainer)
+        local corner = frame:FindFirstChildOfClass("UICorner")
+        if corner ~= nil and corner.CornerRadius ~= UDim.new(1, 0) then corner.CornerRadius = UDim.new(1, 0) end
+        local stroke = frame:FindFirstChildOfClass("UIStroke")
+        if stroke ~= nil then set(stroke, "Color", c.HUDOutline or c.OutlineVariant) end
+        for _, d in frame:GetChildren() do
+            if d:IsA("TextLabel") then
+                if p ~= nil and p.Face ~= nil then set(d, "FontFace", p.Face) end
+                set(d, "TextColor3", d.Text == "|" and c.OutlineVariant or c.OnSurface)
+            elseif d:IsA("ImageLabel") and d.Size.X.Offset <= 24 then
+                set(d, "ImageColor3", c.Primary)
+            end
+        end
+    end
+
+    function M.enable()
+        if state ~= nil then return end
+        local lib, theme = K.MD3.lib(), K.MD3.theme()
+        if lib == nil or theme == nil or lib.Create == nil or lib.Shape == nil or lib.Typography == nil then return end
+        local self = { rows = {}, tick = 0 }
+        state = self
+        -- the menu (and its list) are made after this runs: the list is built when it can be found
+        self.conn = RunService.Heartbeat:Connect(function(dt)
+            self.tick += dt
+            if self.tick < 0.1 then return end
+            self.tick = 0
+            if self.built == nil then
+                local menu = K.M3Menu ~= nil and K.M3Menu.menu or nil
+                if menu == nil or menu._keybindList == nil then return end
+                local ok, made = pcall(build, lib, theme)
+                if not ok or made == nil then return end
+                self.built = made
+                self.rows = made.rows
+                self.root = made.root
+                self.gui = made.gui
+                self.lib = made.lib
+                self.trove = made.trove
+            end
+            pcall(sync, self)
+            pcall(retintWatermark)
+        end)
+    end
+
+    function M.disable()
+        local self = state
+        if self == nil then return end
+        state = nil
+        if self.conn then self.conn:Disconnect() end
+        if self.gui then pcall(function() self.gui:Destroy() end) end
+        if self.trove then pcall(function() self.trove:Destroy() end) end
+        local menu = K.M3Menu ~= nil and K.M3Menu.menu or nil
+        local list = menu ~= nil and menu._keybindList or nil
+        if list ~= nil and typeof(list._group) == "Instance" then list._group.Visible = true end
+    end
+    K.onUnload(M.disable)
+
+    return M
+end)()
+--==========================================================================
+--  Music Lyrics: a "now playing" HUD and 3D lyrics floating in the world.
+--
+--  The song comes from the Now Playing program (NowPlaying.exe next to this script, or the original
+--  github.com/Widdit/now-playing-service). It reads Spotify (and most other players) through the Windows media
+--  session (SMTC) and serves it on http://127.0.0.1:9863 :
+--      GET /api/query           -> { player = { hasSong, isPaused, ... }, track = { title, author, album, duration } }
+--      GET /api/query/progress  -> { progress = <milliseconds> }
+--      GET /api/lyric           -> { hasLyric, lrc, hasTranslatedLyric, translatedLyric, ... }
+--      GET /api/cover           -> the cover picture
+--  Start it on the PC and play a song; this script only talks to it. getgenv().KiciaMusicHost replaces the address
+--  (for example "http://192.168.1.5:9863"). With no lyric from the program, the public LRCLIB API (lrclib.net) is
+--  asked by title / artist when "Online Lyrics Fallback" is on.
+--
+--  The 3D lyrics follow NeoRaven's WorldLyrics: every line is a block of single glyphs floating in front of the
+--  camera. The glyphs appear one after the other (smooth fade, a small rise and a pop), wiggle at 8 fps, glow, turn
+--  from dim to bright as they are sung, can be rainbow, and each new line shows up at a random spread around the
+--  view; the old line fades out where it was. The translation sits under the line.
+--  Settings: config.Data.MusicLyrics, menu: Visuals > Player ESP > Music Lyrics.
+--==========================================================================
+do -- MUS
+    --  The menu page (Visuals > Music): K.BuildMusicPage(grid) is called where the Visuals pages are created.
+    K.BuildMusicPage = function(grid)
+        local function M(...) return { "MusicLyrics", ... } end
+
+        local player = grid:AddSection({ Title = "Music Player", Side = "left" })
+        local on = player:AddToggle({ Label = "Music Lyrics", Tooltip = "Shows the song you are playing (Spotify and most players) and its lyrics. Needs NowPlaying.exe (or Now Playing) running on this PC; it is read from 127.0.0.1:9863.", Config = M("Enabled") })
+        player:AddColor({ Row = on.Row, Config = M("Color") })
+        player:AddDropdown({ Label = "Player Style", Options = { "Card", "Island" }, Config = M("HudStyle") })
+        player:AddToggle({ Label = "Player HUD", Tooltip = "Cover, title, artist, progress and the current line. Drag the card while the menu is open.", Config = M("Hud") })
+        player:AddToggle({ Label = "Cover Art", Tooltip = "The album cover (read from the Now Playing program)", Config = M("Cover") })
+        player:AddToggle({ Label = "Cover Color", Tooltip = "The player and the lyrics take the main color of the cover", Config = M("CoverColor") })
+        player:AddSlider({ Label = "HUD Scale (%)", Min = 50, Max = 200, Config = M("Scale") })
+        player:AddSlider({ Label = "HUD Position X (%)", Min = 0, Max = 100, Config = M("PosX") })
+        player:AddSlider({ Label = "HUD Position Y (%)", Min = 0, Max = 100, Config = M("PosY") })
+        player:AddSlider({ Label = "Island Top (px)", Min = 0, Max = 300, Config = M("IslandY") })
+
+        local lyrics = grid:AddSection({ Title = "3D Lyrics", Side = "right" })
+        lyrics:AddToggle({ Label = "3D Lyrics", Tooltip = "The current line floats in front of the camera, glyph by glyph, and fills while it is sung", Config = M("Lyrics3D") })
+        lyrics:AddSlider({ Label = "Spread Angle (deg)", Min = 0, Max = 60, Config = M("Spread") })
+        lyrics:AddToggle({ Label = "Glow", Tooltip = "Brighter glow where it is being sung", Config = M("Glow") })
+        lyrics:AddToggle({ Label = "Stick To Walls", Tooltip = "The line is pasted on the wall in front of you (facing out of it; the farther the wall, the smaller it looks) instead of floating in front of the camera; with no wall in range it floats as usual", Config = M("WallMount") })
+        lyrics:AddToggle({ Label = "Neon Glow", Tooltip = "The lyrics shine like a neon sign: a white-hot core in a black outline (works without Glow; Bloom / Future lighting makes it brighter)", Config = M("NeonGlow") })
+        lyrics:AddSlider({ Label = "Neon Intensity", Min = 1, Max = 12, Step = 0.5, Config = M("NeonLevel") })
+        lyrics:AddToggle({ Label = "Lyrics Bloom", Tooltip = "A bloom of its own for the neon lyrics (with Neon Glow): only pixels brighter than the threshold glow, so the scene stays sharp; it is separate from the hub's Bloom", Config = M("LyricsBloom") })
+        lyrics:AddSlider({ Label = "Bloom Strength", Min = 0.1, Max = 3, Step = 0.1, Config = M("BloomLevel") })
+        lyrics:AddSlider({ Label = "Bloom Threshold", Min = 0.5, Max = 3, Step = 0.05, Config = M("BloomThreshold") })
+        lyrics:AddToggle({ Label = "Wiggle", Tooltip = "Hand-drawn wiggle, glyph by glyph at a low rate", Config = M("Wiggle") })
+        lyrics:AddToggle({ Label = "Word Pop", Tooltip = "Each glyph pops as it appears", Config = M("WordPop") })
+        lyrics:AddToggle({ Label = "Rainbow", Tooltip = "The glyphs that were sung turn into a rainbow gradient", Config = M("Rainbow") })
+        lyrics:AddToggle({ Label = "Translation", Tooltip = "Off: only the original lyrics are shown", Config = M("Translation") })
+        lyrics:AddToggle({ Label = "Follow View", Tooltip = "Off: the line stays where it appeared", Config = M("Follow") })
+        lyrics:AddSlider({ Label = "Distance", Min = 4, Max = 40, Config = M("Distance") })
+        lyrics:AddSlider({ Label = "Offset X", Min = -10, Max = 10, Step = 0.1, Config = M("OffsetX") })
+        lyrics:AddSlider({ Label = "Offset Y", Min = -10, Max = 10, Step = 0.1, Config = M("OffsetY") })
+        lyrics:AddSlider({ Label = "Lyric Size (%)", Min = 30, Max = 300, Config = M("Size") })
+
+        local source = grid:AddSection({ Title = "Lyrics Source", Side = "left" })
+        source:AddToggle({ Label = "Online Lyrics Fallback", Tooltip = "When the program finds no lyric, ask lrclib.net with the title and artist", Config = M("Fallback") })
+        source:AddSlider({ Label = "Lyric Offset (ms)", Min = -3000, Max = 3000, Config = M("Offset") })
+    end
+
+    local started = false
+    K.StartMusic = function()
+        if started then return end
+        started = true
+
+        local RunService = game:GetService("RunService")
+        local HttpService = game:GetService("HttpService")
+        local TextService = game:GetService("TextService")
+        local config = tbl17.bG()
+
+        local HOST = (getgenv and getgenv().KiciaMusicHost) or "http://127.0.0.1:9863"
+        local httpRequest = K.fn("request") or K.fn("http_request") or (syn and syn.request) or request or http_request
+
+        local WHITE = Color3.fromRGB(235, 235, 240)
+        local GREY = Color3.fromRGB(150, 150, 160)
+        local BG = Color3.fromRGB(16, 16, 20)
+        local LINE = Color3.fromRGB(48, 48, 56)
+        local FONT = Enum.Font.GothamMedium
+        local FONT_BOLD = Enum.Font.GothamBold
+
+        --  settings ------------------------------------------------------------------------------------------------
+        local function settings()
+            local s = config.Data and config.Data.MusicLyrics
+            return type(s) == "table" and s or nil
+        end
+        local state -- the shared state, filled in just below (accentColor reads it)
+        local themeColor = nil -- the colour in use (follows the cover colour smoothly)
+        local function accentColor(s, dt)
+            local base = (s and typeof(s.Color) == "Color3") and s.Color or Color3.fromRGB(30, 215, 96)
+            local want = base
+            --  cover colour: used when the cover has a real colour; a white / grey / black cover keeps the chosen one,
+            --  and a dark colour is lifted so the text stays readable over the world
+            local c = state.coverColor
+            if s and s.CoverColor ~= false and c ~= nil then
+                local h, sat, v = c:ToHSV()
+                if sat >= 0.14 and v >= 0.12 then
+                    want = Color3.fromHSV(h, math.max(sat, 0.35), math.max(v, 0.78))
+                end
+            end
+            if themeColor == nil then themeColor = want
+            else themeColor = themeColor:Lerp(want, 1 - math.exp(-(dt or 0.016) / 0.35)) end
+            return themeColor
+        end
+
+        --  state shared by the poll thread and the renderer -----------------------------------------------------------
+        state = {
+            online = false,
+            hasSong = false,
+            paused = true,
+            title = "",
+            artist = "",
+            album = "",
+            duration = 0,      -- seconds
+            key = "",
+            posMs = 0,
+            posAt = os.clock(),
+            lyrics = nil,      -- { { t = ms, text = "", tr = "" }, ... } sorted by t
+            lyricsState = "none", -- "none" | "loading" | "ready" | "missing"
+            cover = nil,       -- asset url of the cover picture (getcustomasset), for state.coverKey
+            coverKey = "",
+            status = "Waiting for the Now Playing service",
+        }
+        local alive = true
+
+        --  http ----------------------------------------------------------------------------------------------------
+        --  Some executors decode the response body as Latin-1 and encode it again as UTF-8, so every byte of a Chinese
+        --  character comes back as its own character (the lyrics then show as "æ³å¦³ç..."). Undo that: when every
+        --  character of the body is below U+0100 and the bytes they stand for are valid UTF-8 (or the body is a
+        --  picture, which has to be exact), use those bytes. Correct text (any character above U+00FF, or plain
+        --  ASCII) is left alone.
+        local function fixBody(body, binary)
+            if not string.find(body, "[\194\195]") or not utf8.len(body) then return body end
+            local chars, n = {}, 0
+            for _, cp in utf8.codes(body) do
+                if cp > 255 then return body end
+                n += 1
+                chars[n] = string.char(cp)
+            end
+            local fixed = table.concat(chars)
+            if binary or utf8.len(fixed) then return fixed end
+            return body
+        end
+        local function httpGet(url, binary)
+            if type(httpRequest) ~= "function" then return nil, "this executor has no request()" end
+            local ok, res = pcall(httpRequest, { Url = url, Method = "GET" })
+            if not ok or type(res) ~= "table" then return nil, tostring(res) end
+            if res.StatusCode ~= 200 or type(res.Body) ~= "string" then return nil, "HTTP " .. tostring(res.StatusCode) end
+            return fixBody(res.Body, binary)
+        end
+        local function getJson(url)
+            local body, err = httpGet(url)
+            if not body then return nil, err end
+            local ok, data = pcall(HttpService.JSONDecode, HttpService, body)
+            if not ok or type(data) ~= "table" then return nil, "bad json" end
+            return data
+        end
+
+        --  LRC -----------------------------------------------------------------------------------------------------
+        --  "[01:23.45]text", several tags per line, optional <mm:ss.xx> word tags (dropped), [ar:..] tags ignored
+        local function parseLrc(text)
+            local out = {}
+            if type(text) ~= "string" or text == "" then return out end
+            for rawLine in string.gmatch(string.gsub(text, "\r", ""), "[^\n]+") do
+                local times = {}
+                local rest = rawLine
+                while true do
+                    local mm, ss, frac, after = string.match(rest, "^%s*%[(%d+):(%d+)[%.:]?(%d*)%](.*)$")
+                    if not mm then break end
+                    local ms = tonumber(mm) * 60000 + tonumber(ss) * 1000
+                    if frac ~= "" then
+                        local f = tonumber(frac) or 0
+                        if #frac == 1 then f = f * 100 elseif #frac == 2 then f = f * 10 elseif #frac > 3 then f = f / 10 ^ (#frac - 3) end
+                        ms += math.floor(f)
+                    end
+                    table.insert(times, ms)
+                    rest = after
+                end
+                if #times > 0 then
+                    rest = string.gsub(rest, "<%d+:%d+[%.:]?%d*>", "")
+                    rest = string.match(rest, "^%s*(.-)%s*$") or ""
+                    for _, t in times do table.insert(out, { t = t, text = rest }) end
+                end
+            end
+            table.sort(out, function(a, b) return a.t < b.t end)
+            return out
+        end
+        --  lines with word times, from the program's "lines" list: { t, e, text, words = { { t, text } } }.
+        --  Each word gets its end (the start of the next word, or the end of the line) and its length in glyphs.
+        local function linesFromWords(list)
+            local out = {}
+            for _, raw in list do
+                if type(raw) == "table" and type(raw.text) == "string" and tonumber(raw.t) then
+                    local line = { t = tonumber(raw.t), e = tonumber(raw.e) or 0, text = raw.text, words = {} }
+                    if type(raw.words) == "table" then
+                        for _, w in raw.words do
+                            if type(w) == "table" and type(w.text) == "string" and tonumber(w.t) then
+                                table.insert(line.words, { t = tonumber(w.t), text = w.text })
+                            end
+                        end
+                    end
+                    table.insert(out, line)
+                end
+            end
+            table.sort(out, function(a, b) return a.t < b.t end)
+            for i, line in out do
+                local nextT = out[i + 1] and out[i + 1].t or line.t + 5000
+                if line.e <= line.t then line.e = nextT end
+                for j, w in line.words do
+                    w.e = line.words[j + 1] and line.words[j + 1].t or line.e
+                    if w.e <= w.t then w.e = w.t + 200 end
+                    local trimmed = string.match(w.text, "^%s*(.-)%s*$") or ""
+                    w.n = math.max(utf8.len(trimmed) or #trimmed, 1)
+                end
+                if #line.words == 0 then line.words = nil end
+            end
+            return out
+        end
+        local function buildLyrics(lrc, translated, wordLines)
+            local lines = (type(wordLines) == "table" and #wordLines > 0) and linesFromWords(wordLines) or parseLrc(lrc)
+            if #lines == 0 then return nil end
+            local tr = parseLrc(translated)
+            if #tr > 0 then
+                local j = 1
+                for _, line in lines do
+                    while j < #tr and tr[j].t < line.t - 60 do j += 1 end
+                    if tr[j] and math.abs(tr[j].t - line.t) <= 60 and tr[j].text ~= "" and tr[j].text ~= line.text then
+                        line.tr = tr[j].text
+                    end
+                end
+            end
+            return lines
+        end
+
+        local function fetchLyrics(key, title, artist, duration)
+            state.lyricsState = "loading"
+            state.lyrics = nil
+            task.spawn(function()
+                --  the service finds lyrics a few seconds after the song starts: ask a few times
+                for _ = 1, 6 do
+                    if not alive or state.key ~= key then return end
+                    local data = getJson(HOST .. "/api/lyric")
+                    if data and data.hasLyric and type(data.lrc) == "string" and data.lrc ~= "" then
+                        local lines = buildLyrics(data.lrc, data.hasTranslatedLyric and data.translatedLyric or "", data.lines)
+                        if lines and state.key == key then
+                            state.lyrics = lines
+                            state.lyricsState = "ready"
+                            return
+                        end
+                    end
+                    task.wait(2)
+                end
+                if not alive or state.key ~= key then return end
+                local s = settings()
+                if s and s.Fallback ~= false and title ~= "" then
+                    local url = "https://lrclib.net/api/get?artist_name=" .. HttpService:UrlEncode(artist)
+                        .. "&track_name=" .. HttpService:UrlEncode(title)
+                        .. (duration > 0 and ("&duration=" .. math.floor(duration + 0.5)) or "")
+                    local data = getJson(url)
+                    if data and type(data.syncedLyrics) == "string" and data.syncedLyrics ~= "" and state.key == key then
+                        local lines = buildLyrics(data.syncedLyrics, "")
+                        if lines then
+                            state.lyrics = lines
+                            state.lyricsState = "ready"
+                            return
+                        end
+                    end
+                end
+                if state.key == key then state.lyricsState = "missing" end
+            end)
+        end
+
+        --  cover: GET /api/cover (the picture itself), written to the workspace and shown with getcustomasset. The
+        --  player updates the picture a moment after the title, so it is asked twice (1 s and 4 s after the change).
+        local coverFiles, coverCounter = {}, 0
+        local function applyCover(key, body)
+            local ext
+            if string.sub(body, 1, 4) == "\137PNG" then ext = ".png"
+            elseif string.sub(body, 1, 2) == "\255\216" then ext = ".jpg"
+            elseif string.sub(body, 1, 4) == "RIFF" then ext = ".webp"
+            else return end
+            local writefile_ = K.fn("writefile")
+            local asset_ = K.fn("getcustomasset") or K.fn("getsynasset")
+            if not (writefile_ and asset_) then return end
+            local isfolder_, makefolder_ = K.fn("isfolder"), K.fn("makefolder")
+            for _, dir in { "kiciarebuild", "kiciarebuild/music" } do
+                if makefolder_ and isfolder_ and not isfolder_(dir) then pcall(makefolder_, dir) end
+            end
+            coverCounter += 1
+            local path = "kiciarebuild/music/cover_" .. coverCounter .. ext
+            if not pcall(writefile_, path, body) then return end
+            table.insert(coverFiles, path)
+            local ok, asset = pcall(asset_, path)
+            if ok and type(asset) == "string" and asset ~= "" and state.key == key then
+                state.cover = asset
+                state.coverKey = key
+            end
+        end
+        local function fetchCover(key)
+            state.cover = nil
+            state.coverColor = nil
+            task.spawn(function()
+                local lastSize
+                for _, delay in { 1, 3 } do
+                    task.wait(delay)
+                    if not alive or state.key ~= key then return end
+                    local s = settings()
+                    if not (s and s.Cover ~= false) then return end
+                    local body = httpGet(HOST .. "/api/cover", true)
+                    if body and #body > 100 and #body ~= lastSize then
+                        lastSize = #body
+                        applyCover(key, body)
+                        --  the colour of the cover (the program picks the most common colour of the picture)
+                        local c = getJson(HOST .. "/api/cover/color")
+                        if c and tonumber(c.r) and tonumber(c.g) and tonumber(c.b) and state.key == key then
+                            state.coverColor = Color3.fromRGB(math.clamp(c.r, 0, 255), math.clamp(c.g, 0, 255), math.clamp(c.b, 0, 255))
+                        end
+                    end
+                end
+            end)
+        end
+
+        --  poll thread: /api/query once a second, /api/query/progress about 3 times a second ------------------------------
+        task.spawn(function()
+            local tick = 0
+            while alive do
+                local s = settings()
+                if s and s.Enabled then
+                    if tick % 3 == 0 then
+                        local q, err = getJson(HOST .. "/api/query")
+                        if q then
+                            state.online = true
+                            local player, track = q.player, q.track
+                            state.hasSong = type(player) == "table" and player.hasSong == true and type(track) == "table"
+                            if state.hasSong then
+                                state.paused = player.isPaused == true
+                                local title = tostring(track.title or "")
+                                local artist = tostring(track.author or "")
+                                local dur = tonumber(track.duration) or 0
+                                if dur > 36000 then dur /= 1000 end
+                                state.album = tostring(track.album or "")
+                                state.duration = dur
+                                local key = title .. "|" .. artist
+                                if key ~= state.key then
+                                    state.title, state.artist, state.key = title, artist, key
+                                    state.posMs, state.posAt = 0, os.clock()
+                                    fetchLyrics(key, title, artist, dur)
+                                    fetchCover(key)
+                                end
+                                state.status = state.paused and "Paused" or "Playing"
+                            else
+                                state.status = "No song is playing"
+                                state.key = ""
+                                state.lyrics = nil
+                                state.lyricsState = "none"
+                            end
+                        else
+                            state.online = false
+                            state.hasSong = false
+                            state.status = "Now Playing service not found at " .. HOST .. (err and (" (" .. tostring(err) .. ")") or "")
+                        end
+                    end
+                    if state.online and state.hasSong then
+                        local p = getJson(HOST .. "/api/query/progress")
+                        if p and tonumber(p.progress) then
+                            state.posMs = tonumber(p.progress)
+                            state.posAt = os.clock()
+                        end
+                    end
+                    tick += 1
+                    task.wait(state.online and 0.33 or 2)
+                else
+                    task.wait(1)
+                end
+            end
+        end)
+
+        --  current position in ms, run forward between polls ----------------------------------------------------------------
+        local function positionMs(offset)
+            local pos = state.posMs
+            if not state.paused then pos += (os.clock() - state.posAt) * 1000 end
+            if state.duration > 0 then pos = math.min(pos, state.duration * 1000) end
+            return pos + (offset or 0)
+        end
+        local function currentLine(pos)
+            local lines = state.lyrics
+            if not lines then return nil, nil end
+            local lo, hi, found = 1, #lines, nil
+            while lo <= hi do
+                local mid = (lo + hi) // 2
+                if lines[mid].t <= pos then found = mid; lo = mid + 1 else hi = mid - 1 end
+            end
+            return found, found and lines[found] or nil
+        end
+        local function clockText(seconds)
+            seconds = math.max(0, math.floor(seconds))
+            return string.format("%d:%02d", seconds // 60, seconds % 60)
+        end
+
+        --  helpers ---------------------------------------------------------------------------------------------------
+        local function create(className, props)
+            local instance = Instance.new(className)
+            --  Roblox translates a label whose text is a whole entry of the game's localization table ("R" became
+            --  "右" in a Chinese client): the lyrics and the player texts must stay as they are
+            if className == "TextLabel" or className == "TextButton" then
+                pcall(function() instance.AutoLocalize = false end)
+            end
+            for k, v in props do
+                if k ~= "Parent" then instance[k] = v end
+            end
+            instance.Parent = props.Parent
+            return instance
+        end
+        local written = setmetatable({}, { __mode = "k" })
+        local function put(instance, property, value)
+            local row = written[instance]
+            if row == nil then row = {}; written[instance] = row end
+            if row[property] ~= value then
+                row[property] = value
+                instance[property] = value
+            end
+        end
+
+        --  HUD (2D): cover, title, artist, progress, current line -------------------------------------------------------
+        local W, H = 340, 104
+        local TX = 92 -- the text starts right of the cover picture
+        local gui = create("ScreenGui", {
+            Name = HttpService:GenerateGUID(false),
+            ResetOnSpawn = false,
+            IgnoreGuiInset = true,
+            DisplayOrder = 84,
+            ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+            Parent = K.hudParent(),
+        })
+        local root = create("Frame", {
+            Name = "MusicHud",
+            BackgroundColor3 = BG,
+            BackgroundTransparency = 0.12,
+            BorderSizePixel = 0,
+            Active = true,
+            Position = UDim2.fromScale(0.02, 0.4),
+            Size = UDim2.fromOffset(W, H),
+            Visible = false,
+            ClipsDescendants = true,
+            Parent = gui,
+        })
+        create("UICorner", { CornerRadius = UDim.new(0, 4), Parent = root })
+        create("UIStroke", { Color = LINE, Thickness = 1, Parent = root })
+        local hudScale = create("UIScale", { Parent = root })
+        local function label(x, y, w, h, size, font, color, align)
+            return create("TextLabel", {
+                BackgroundTransparency = 1, BorderSizePixel = 0,
+                Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h),
+                Font = font, Text = "", TextSize = size, TextColor3 = color,
+                TextStrokeTransparency = 0.7, TextTruncate = Enum.TextTruncate.AtEnd,
+                TextXAlignment = align or Enum.TextXAlignment.Left, ZIndex = 3, Parent = root,
+            })
+        end
+        local coverFrame = create("Frame", { BackgroundColor3 = LINE, BorderSizePixel = 0, Position = UDim2.fromOffset(10, 10), Size = UDim2.fromOffset(72, 72), ZIndex = 3, Parent = root })
+        create("UICorner", { CornerRadius = UDim.new(0, 4), Parent = coverFrame })
+        local coverImage = create("ImageLabel", { BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromScale(1, 1), ScaleType = Enum.ScaleType.Crop, Image = "", ZIndex = 4, Parent = coverFrame })
+        create("UICorner", { CornerRadius = UDim.new(0, 4), Parent = coverImage })
+        local hudTitle = label(TX, 8, W - TX - 10, 20, 15, FONT_BOLD, WHITE)
+        local hudArtist = label(TX, 28, W - TX - 10, 16, 12, FONT, GREY)
+        local barBack = create("Frame", { BackgroundColor3 = LINE, BorderSizePixel = 0, Position = UDim2.fromOffset(TX, 52), Size = UDim2.fromOffset(W - TX - 10, 3), ZIndex = 3, Parent = root })
+        local barFill = create("Frame", { BackgroundColor3 = WHITE, BorderSizePixel = 0, Size = UDim2.fromScale(0, 1), ZIndex = 4, Parent = barBack })
+        local hudTime = label(TX, 60, W - TX - 10, 14, 11, FONT, GREY)
+        local hudLine = label(10, 84, W - 20, 18, 13, FONT_BOLD, WHITE, Enum.TextXAlignment.Center)
+        local drag = K.MakeHudDraggable(root, function(px, py)
+            config:Set({ "MusicLyrics", "PosX" }, px)
+            config:Set({ "MusicLyrics", "PosY" }, py)
+        end)
+
+        --  3D lyrics -----------------------------------------------------------------------------------------------------
+        --  Each line is a part that always faces the camera (transparent, with a SurfaceGui on it) holding one TextLabel
+        --  per glyph. There are two of them: the new line and the one that is fading out, each at its own place.
+        local CANVAS_W, CANVAS_H = 1000, 230
+        local PART_W, PART_H = 20, 4.6
+        local MAIN_SIZE, TR_SIZE = 64, 40
+        local MAX_ROW_W = CANVAS_W - 60
+        local MAIN_Y = CANVAS_H * 0.40 -- vertical centre of the sung line
+        local TR_Y = CANVAS_H * 0.84   -- the translation
+
+        local widthCache = {}
+        local function charWidth(ch, size)
+            local key = ch .. size
+            local w = widthCache[key]
+            if w == nil then
+                w = TextService:GetTextSize(ch, size, FONT_BOLD, Vector2.new(100000, 1000)).X
+                if ch == " " then w = math.max(w, size * 0.3) end
+                widthCache[key] = w
+            end
+            return w
+        end
+        --  wraps at MAX_ROW_W: Latin breaks on the last space, CJK anywhere; returns rows of { ch, w } and the row widths
+        local function layoutRows(chars, size)
+            local rows, row, rowW, lastSpace = {}, {}, 0, nil
+            local function flush()
+                table.insert(rows, row)
+                row, rowW, lastSpace = {}, 0, nil
+            end
+            for _, ch in chars do
+                local w = charWidth(ch, size)
+                if rowW + w > MAX_ROW_W and #row > 0 then
+                    if lastSpace and ch ~= " " then
+                        local tail = {}
+                        for i = #row, lastSpace + 1, -1 do table.insert(tail, 1, table.remove(row, i)) end
+                        table.remove(row, lastSpace)
+                        flush()
+                        for _, item in tail do
+                            table.insert(row, item)
+                            rowW += item.w
+                            if item.ch == " " then lastSpace = #row end
+                        end
+                    else
+                        flush()
+                    end
+                end
+                if not (ch == " " and #row == 0) then
+                    table.insert(row, { ch = ch, w = w })
+                    rowW += w
+                    if ch == " " then lastSpace = #row end
+                end
+            end
+            if #row > 0 then flush() end
+            return rows
+        end
+
+        local function newSlot()
+            local part = create("Part", {
+                Name = HttpService:GenerateGUID(false),
+                Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false,
+                Transparency = 1, Size = Vector3.new(PART_W, PART_H, 0.05),
+            })
+            local sgui = create("SurfaceGui", {
+                Name = HttpService:GenerateGUID(false),
+                Face = Enum.NormalId.Front,
+                SizingMode = Enum.SurfaceGuiSizingMode.FixedSize,
+                CanvasSize = Vector2.new(CANVAS_W, CANVAS_H),
+                AlwaysOnTop = true, LightInfluence = 0, ResetOnSpawn = false, Enabled = false,
+                Adornee = part, Parent = K.hudParent(),
+            })
+            local tr = create("TextLabel", {
+                BackgroundTransparency = 1, BorderSizePixel = 0,
+                AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(CANVAS_W / 2, TR_Y),
+                Size = UDim2.fromOffset(10, TR_SIZE + 8), Font = FONT, Text = "", TextSize = TR_SIZE,
+                TextColor3 = WHITE, TextStrokeColor3 = Color3.new(0, 0, 0), TextStrokeTransparency = 1,
+                TextTransparency = 1, Parent = sgui,
+            })
+            return {
+                part = part, sgui = sgui, tr = tr, glyphs = {},
+                alpha = 0, target = 0, line = nil, lineStart = 0, span = 4000, total = 0,
+                pos = nil, yaw = 0, pitch = 0,
+            }
+        end
+        local slots = { newSlot(), newSlot() }
+        local wallParams = RaycastParams.new() -- Stick To Walls: what the line is pasted on
+        wallParams.RespectCanCollide = true
+        local NEAR_DIST = 0.6 -- Neon Glow: how far in front of the camera a floating line is drawn (see the placement)
+        local occParams = RaycastParams.new() -- Neon Glow: is something (the held weapon, a wall) between the camera and the line?
+        local localPlayer = game:GetService("Players").LocalPlayer
+        local bloom = nil -- Neon Glow: a bloom of its own while the lyrics are on screen, the game may have none
+        local active = 1
+        local shownIndex, shownLyrics = nil, nil
+
+        local function clearGlyphs(slot)
+            for _, g in slot.glyphs do g.label:Destroy() end
+            slot.glyphs = {}
+        end
+        --  builds the glyph labels of one line (positions in canvas pixels) and the timing of every glyph
+        local function setSlotLine(slot, line, nextLine, spread)
+            clearGlyphs(slot)
+            slot.line = line
+            slot.yaw = (math.random() * 2 - 1) * spread
+            slot.pitch = (math.random() * 2 - 1) * spread * 0.35
+            slot.pos = nil
+            slot.locked = nil
+            slot.total = 0
+            slot.tr.Text = ""
+            if not line or line.text == "" then return end
+
+            local chars = {}
+            for _, cp in utf8.codes(line.text) do table.insert(chars, utf8.char(cp)) end
+            local size = MAIN_SIZE
+            local rows = layoutRows(chars, size)
+            local guard = 0
+            while #rows > 2 and size > 22 and guard < 6 do
+                size = math.floor(size * 0.85)
+                rows = layoutRows(chars, size)
+                guard += 1
+            end
+            local count = 0
+            for _, row in rows do
+                for _, item in row do if item.ch ~= " " then count += 1 end end
+            end
+            slot.total = count
+
+            --  word timing: glyph k (counting the glyphs, not the spaces) belongs to the word whose glyphs cover k.
+            --  The words have to spell the same text as the line; if they do not, the line is timed as a whole.
+            local wordOf
+            if line.words then
+                local map, k = {}, 0
+                for wi, w in line.words do
+                    local n = 0
+                    for _, cp in utf8.codes(w.text) do
+                        if not string.find(utf8.char(cp), "^%s$") then
+                            n += 1
+                            map[k] = { word = wi, within = n - 1 }
+                            k += 1
+                        end
+                    end
+                    w.n = math.max(n, 1)
+                end
+                if k == count then wordOf = map end
+            end
+            local duration = math.max(400, (nextLine and (nextLine.t - line.t) or 5000))
+            slot.span = math.clamp(duration, 600, 9000) * 0.88
+            local reveal = math.min(math.max(250, count * 55), duration * 0.6)
+            local rowH = size * 1.2
+            local top = MAIN_Y - (#rows * rowH) / 2 + rowH / 2
+            local index = 0
+            for r, row in rows do
+                local rowW = 0
+                for _, item in row do rowW += item.w end
+                local x = (CANVAS_W - rowW) / 2
+                local y = top + (r - 1) * rowH
+                for _, item in row do
+                    if item.ch ~= " " then
+                        local label = create("TextLabel", {
+                            BackgroundTransparency = 1, BorderSizePixel = 0,
+                            AnchorPoint = Vector2.new(0.5, 0.5),
+                            Position = UDim2.fromOffset(x + item.w / 2, y),
+                            Size = UDim2.fromOffset(item.w + 4, size + 8),
+                            Font = FONT_BOLD, Text = item.ch, TextSize = size, TextColor3 = WHITE,
+                            TextStrokeColor3 = Color3.new(0, 0, 0), TextStrokeTransparency = 1,
+                            TextTransparency = 1, Parent = slot.sgui,
+                        })
+                        local scale = create("UIScale", { Parent = label })
+                        local stroke = create("UIStroke", {
+                            ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual,
+                            Color = WHITE, Thickness = 0, Transparency = 1, Parent = label,
+                        })
+                        local info = wordOf and wordOf[index]
+                        table.insert(slot.glyphs, {
+                            label = label, scale = scale, stroke = stroke,
+                            cx = x + item.w / 2, cy = y, index = index,
+                            --  glow width: thin enough that the small holes of a letter (R, e, a) stay open
+                            glow = math.clamp(size * 0.035, 1.5, 3),
+                            --  a glyph with a word appears when the word starts; the others one after the other
+                            word = info and info.word or nil,
+                            within = info and info.within or 0,
+                            appear = info and math.max(0, line.words[info.word].t - line.t)
+                                or (count <= 1 and 0 or (index / (count - 1)) * reveal),
+                            --  a line without word times: with Word Pop on, the glyphs appear as the line is sung
+                            sungAppear = (index / count) * slot.span,
+                        })
+                        index += 1
+                    end
+                    x += item.w
+                end
+            end
+            if line.tr and line.tr ~= "" then
+                local trSize = TR_SIZE
+                local w = TextService:GetTextSize(line.tr, trSize, FONT, Vector2.new(100000, 1000)).X
+                if w > MAX_ROW_W then
+                    trSize = math.max(14, math.floor(trSize * MAX_ROW_W / w))
+                    w = TextService:GetTextSize(line.tr, trSize, FONT, Vector2.new(100000, 1000)).X
+                end
+                slot.tr.Text = line.tr
+                slot.tr.TextSize = trSize
+                slot.tr.Size = UDim2.fromOffset(w + 6, trSize + 8)
+            end
+        end
+
+        --  deterministic wiggle in [-1, 1] for one glyph on one wiggle frame
+        local function hash(i, frame, salt)
+            local h = (i * 73856093 + frame * 19349663 + salt * 83492791) % 2147483647
+            h = (h * 1103515245 + 12345) % 2147483648
+            return (h % 65536) / 32768 - 1
+        end
+
+        --  Island (NeoRaven's MusicIsland): a pill at the top centre that opens into a card with the cover, title, artist,
+        --  the current line, the progress and the transport buttons. It opens while the mouse is over it, while the menu is
+        --  open, and for a few seconds after the song or the play state changes. The buttons send the commands to the
+        --  program (they need the mouse, so they work while the menu is open or the mouse is free).
+        local UserInputService = game:GetService("UserInputService")
+        local ISL_W, ISL_H = 300, 150
+        local PILL_W, PILL_H = 210, 38
+        local function control(cmd)
+            if type(httpRequest) ~= "function" then return end
+            if cmd == "toggle" then
+                state.posMs, state.posAt = positionMs(0), os.clock()
+                state.paused = not state.paused
+            end
+            task.spawn(function()
+                pcall(httpRequest, { Url = HOST .. "/api/control?cmd=" .. cmd, Method = "GET", Headers = { ["X-NowPlaying"] = "1" } })
+            end)
+        end
+        local islandFrame = create("Frame", {
+            Name = "MusicIsland", BackgroundColor3 = Color3.fromRGB(10, 10, 14), BackgroundTransparency = 0.04,
+            BorderSizePixel = 0, Active = true, AnchorPoint = Vector2.new(0.5, 0),
+            Position = UDim2.new(0.5, 0, 0, 10), Size = UDim2.fromOffset(PILL_W, PILL_H),
+            Visible = false, ClipsDescendants = true, Parent = gui,
+        })
+        local islandCorner = create("UICorner", { CornerRadius = UDim.new(0, 19), Parent = islandFrame })
+        local islandScale = create("UIScale", { Parent = islandFrame })
+        create("UIStroke", { Color = LINE, Thickness = 1, Transparency = 0.3, Parent = islandFrame })
+        local function islandText(size, font, color, align)
+            return create("TextLabel", {
+                BackgroundTransparency = 1, BorderSizePixel = 0, Font = font, Text = "", TextSize = size,
+                TextColor3 = color, TextTruncate = Enum.TextTruncate.AtEnd, TextXAlignment = align or Enum.TextXAlignment.Left,
+                ZIndex = 3, Parent = islandFrame,
+            })
+        end
+        local iCover = create("Frame", { BackgroundColor3 = LINE, BorderSizePixel = 0, ZIndex = 3, Parent = islandFrame })
+        create("UICorner", { CornerRadius = UDim.new(0, 6), Parent = iCover })
+        local iCoverImage = create("ImageLabel", { BackgroundTransparency = 1, BorderSizePixel = 0, Size = UDim2.fromScale(1, 1), ScaleType = Enum.ScaleType.Crop, Image = "", ZIndex = 4, Parent = iCover })
+        create("UICorner", { CornerRadius = UDim.new(0, 6), Parent = iCoverImage })
+        local iTitle = islandText(13, FONT_BOLD, WHITE)
+        local iArtist = islandText(12, FONT, GREY)
+        local iLine = islandText(13, FONT_BOLD, WHITE, Enum.TextXAlignment.Center)
+        local iTimeL = islandText(10, FONT, GREY)
+        local iTimeR = islandText(10, FONT, GREY, Enum.TextXAlignment.Right)
+        local iBarBack = create("Frame", { BackgroundColor3 = LINE, BorderSizePixel = 0, ZIndex = 3, Parent = islandFrame })
+        create("UICorner", { CornerRadius = UDim.new(1, 0), Parent = iBarBack })
+        local iBarFill = create("Frame", { BackgroundColor3 = WHITE, BorderSizePixel = 0, Size = UDim2.fromScale(0, 1), ZIndex = 4, Parent = iBarBack })
+        create("UICorner", { CornerRadius = UDim.new(1, 0), Parent = iBarFill })
+        local iBars = {}
+        for i = 1, 3 do
+            iBars[i] = create("Frame", { BackgroundColor3 = WHITE, BorderSizePixel = 0, AnchorPoint = Vector2.new(0, 1), Size = UDim2.fromOffset(3, 4), ZIndex = 3, Parent = islandFrame })
+        end
+        local function islandButton(text, cmd, dx)
+            local b = create("TextButton", {
+                BackgroundColor3 = WHITE, BackgroundTransparency = 1, BorderSizePixel = 0, AutoButtonColor = false,
+                AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(ISL_W / 2 + dx, 114),
+                Size = UDim2.fromOffset(46, 28), Font = FONT_BOLD, Text = text, TextSize = 15, TextColor3 = WHITE,
+                TextTransparency = 1, ZIndex = 5, Parent = islandFrame,
+            })
+            create("UICorner", { CornerRadius = UDim.new(0, 8), Parent = b })
+            b.MouseEnter:Connect(function() if b.TextTransparency < 0.3 then b.BackgroundTransparency = 0.88 end end)
+            b.MouseLeave:Connect(function() b.BackgroundTransparency = 1 end)
+            b.MouseButton1Click:Connect(function() control(cmd) end)
+            return b
+        end
+        local iPrev = islandButton("\226\151\128\226\151\128", "prev", -58)   -- ◀◀
+        local iPlay = islandButton("\226\150\182", "toggle", 0)               -- ▶ / ▌▌
+        local iNext = islandButton("\226\150\182\226\150\182", "next", 58)    -- ▶▶
+        local iButtons = { iPrev, iPlay, iNext }
+        -- the pause sign is drawn (two bars) so it is as big as the play triangle; the font draws ▌▌ much larger than ▶
+        local iPauseBars = {}
+        for i = 1, 2 do
+            iPauseBars[i] = create("Frame", {
+                BackgroundColor3 = WHITE, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5),
+                Position = UDim2.new(0.5, (i == 1 and -3.5 or 3.5), 0.5, 0), Size = UDim2.fromOffset(4, 14),
+                Visible = false, ZIndex = 6, Parent = iPlay,
+            })
+            create("UICorner", { CornerRadius = UDim.new(0, 1.5), Parent = iPauseBars[i] })
+        end
+
+        --  Material 3 wavy progress indicator (https://m3.material.io/components/progress-indicators): the played part is a wave
+        --  that runs forward while the song plays and flattens when it is paused, then a gap, the straight remaining track and
+        --  the stop dot at its end. Made of short rounded segments laid along a sine curve.
+        local function makeWave(parent, width)
+            local THICK, AMP, LENGTH, STEP, MID = 4, 2.6, 30, 3, 8
+            local holder = create("Frame", {
+                Name = "Wave", BackgroundTransparency = 1, BorderSizePixel = 0, AnchorPoint = Vector2.new(0, 0.5),
+                Position = UDim2.fromScale(0, 0.5), Size = UDim2.fromOffset(width, MID * 2), ZIndex = 6, Visible = false, Parent = parent,
+            })
+            local segs = {}
+            for i = 1, math.ceil(width / STEP) do
+                local f = create("Frame", {
+                    BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(STEP + 1.5, THICK),
+                    ZIndex = 6, Visible = false, Parent = holder,
+                })
+                create("UICorner", { CornerRadius = UDim.new(1, 0), Parent = f })
+                segs[i] = f
+            end
+            local track = create("Frame", { BorderSizePixel = 0, AnchorPoint = Vector2.new(0, 0.5), Size = UDim2.fromOffset(0, THICK), ZIndex = 6, Parent = holder })
+            create("UICorner", { CornerRadius = UDim.new(1, 0), Parent = track })
+            local dot = create("Frame", { BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(THICK, THICK), ZIndex = 6, Parent = holder })
+            create("UICorner", { CornerRadius = UDim.new(1, 0), Parent = dot })
+            local wave = { amp = 0, phase = 0, painted = -1, lastFrac = -1, lastColor = nil, lastTransparency = nil }
+            local K2 = 2 * math.pi / LENGTH
+            function wave.hide()
+                if holder.Visible then holder.Visible = false end
+            end
+            function wave.update(frac, color, trackColor, transparency, playing, dt)
+                if not holder.Visible then holder.Visible = true wave.painted = -1 end
+                wave.amp += ((playing and AMP or 0) - wave.amp) * (1 - math.exp(-dt / 0.18))
+                if playing then wave.phase = (wave.phase + dt * 4) % (2 * math.pi) end
+                local now = os.clock()
+                local moving = wave.amp > 0.05
+                local changed = frac ~= wave.lastFrac or color ~= wave.lastColor or transparency ~= wave.lastTransparency
+                if not changed and not (moving and now - wave.painted > 1 / 30) and wave.painted >= 0 then return end
+                wave.painted = now
+                wave.lastFrac, wave.lastColor, wave.lastTransparency = frac, color, transparency
+                local fillX = frac * width
+                for i, seg in segs do
+                    local x = (i - 0.5) * STEP
+                    if x <= fillX then
+                        local arg = K2 * x - wave.phase
+                        local slope = wave.amp * K2 * math.cos(arg)
+                        seg.Position = UDim2.fromOffset(x, MID + wave.amp * math.sin(arg))
+                        seg.Size = UDim2.fromOffset(STEP * math.sqrt(1 + slope * slope) + 1.5, THICK)
+                        seg.Rotation = math.deg(math.atan(slope))
+                        seg.BackgroundColor3 = color
+                        seg.BackgroundTransparency = transparency
+                        if not seg.Visible then seg.Visible = true end
+                    elseif seg.Visible then
+                        seg.Visible = false
+                    end
+                end
+                local from, to = fillX + 6, width - THICK - 3
+                if to - from > 2 then
+                    track.Position = UDim2.fromOffset(from, MID)
+                    track.Size = UDim2.fromOffset(to - from, THICK)
+                    track.BackgroundColor3 = trackColor
+                    track.BackgroundTransparency = transparency
+                    track.Visible = true
+                else
+                    track.Visible = false
+                end
+                dot.Position = UDim2.fromOffset(width - THICK / 2, MID)
+                dot.BackgroundColor3 = color
+                dot.BackgroundTransparency = transparency
+                dot.Visible = frac < 0.985
+            end
+            return wave
+        end
+        local m3Wave = false
+        local cardWave = makeWave(barBack, W - TX - 10)
+        local islandWave = makeWave(iBarBack, ISL_W - 28)
+
+        --  Material 3: with the Material 3 style the card and the island wear the menu's theme (colours, rounded shapes, font)
+        local m3Corner = 0
+        local rootCorner = root:FindFirstChildOfClass("UICorner")
+        local ISLAND_BG = Color3.fromRGB(10, 10, 14)
+        local current = { WHITE, GREY, BG, LINE, ISLAND_BG }
+        local DEFAULTS = { WHITE, GREY, BG, LINE, ISLAND_BG }
+        local function skin()
+            local p = K.M3HudSkin ~= nil and K.M3HudSkin.palette() or nil
+            local new = DEFAULTS
+            if p ~= nil then new = { p.Text, p.Muted, p.Bg, p.Line, p.Bg } end
+            local function map(c)
+                for i = 1, 5 do
+                    if current[i] == c then return new[i] end
+                end
+                return c
+            end
+            WHITE, GREY, BG, LINE = new[1], new[2], new[3], new[4]
+            root.BackgroundColor3 = BG
+            root.BackgroundTransparency = p ~= nil and 0.04 or 0.12
+            islandFrame.BackgroundColor3 = new[5]
+            m3Corner = p ~= nil and 6 or 0
+            m3Wave = p ~= nil
+            barBack.BackgroundTransparency = m3Wave and 1 or 0
+            barFill.BackgroundTransparency = m3Wave and 1 or 0
+            if not m3Wave then
+                cardWave.hide()
+                islandWave.hide()
+            end
+            if rootCorner ~= nil then rootCorner.CornerRadius = UDim.new(0, p ~= nil and p.Radius or 4) end
+            for _, container in { root, islandFrame } do
+                for _, d in container:GetDescendants() do
+                    if d:IsA("TextLabel") or d:IsA("TextButton") then
+                        if d:GetAttribute("m3b") == nil then d:SetAttribute("m3b", d.Font == Enum.Font.GothamBold) end
+                        d.TextColor3 = map(d.TextColor3)
+                        if d:IsA("TextLabel") then d.TextStrokeTransparency = p ~= nil and 1 or 0.7 end
+                        if p ~= nil and p.Face ~= nil then
+                            d.FontFace = d:GetAttribute("m3b") and p.Bold or p.Face
+                        else
+                            d.Font = d:GetAttribute("m3b") and FONT_BOLD or FONT
+                        end
+                        if d:IsA("TextButton") then d.BackgroundColor3 = map(d.BackgroundColor3) end
+                    elseif d:IsA("UICorner") then
+                        if d:GetAttribute("m3r") == nil then d:SetAttribute("m3r", d.CornerRadius.Offset) end
+                        local r = d:GetAttribute("m3r")
+                        if p == nil then
+                            d.CornerRadius = UDim.new(0, r)
+                        elseif d.CornerRadius.Scale == 0 and r > 3 and r < 15 then
+                            d.CornerRadius = UDim.new(0, p.Radius)
+                        end
+                    elseif d:IsA("UIStroke") then
+                        d.Color = map(d.Color)
+                    elseif d:IsA("Frame") or d:IsA("ImageLabel") then
+                        if d.BackgroundTransparency < 1 then d.BackgroundColor3 = map(d.BackgroundColor3) end
+                    end
+                end
+            end
+            for _, container in { root, islandFrame } do
+                for _, d in container:GetChildren() do
+                    if d:IsA("UIStroke") then d.Color = LINE end
+                end
+            end
+            current = new
+        end
+        if K.M3HudSkin ~= nil then K.M3HudSkin.register(skin) end
+
+        local islandOpen, expandUntil, lastKey, lastPaused = 0, 0, "", true
+        local function lerp(a, b, t) return a + (b - a) * t end
+        local function updateIsland(s, show, accent, dt)
+            put(islandFrame, "Visible", show)
+            if not show then return end
+            local now = os.clock()
+            if state.key ~= lastKey or state.paused ~= lastPaused then
+                lastKey, lastPaused = state.key, state.paused
+                expandUntil = now + 4
+            end
+            --  mouse over the island (the pill or the card)
+            local m = UserInputService:GetMouseLocation()
+            local p, z = islandFrame.AbsolutePosition, islandFrame.AbsoluteSize
+            local hover = m.X >= p.X and m.X <= p.X + z.X and m.Y >= p.Y and m.Y <= p.Y + z.Y
+            local want = (hover or K.MenuOpen == true or now < expandUntil) and state.hasSong and 1 or 0
+            islandOpen += (want - islandOpen) * (1 - math.exp(-dt / 0.07))
+            local e = islandOpen
+            local open = math.clamp((e - 0.45) / 0.55, 0, 1) -- the open-only parts fade in late
+            local closed = 1 - math.clamp(e / 0.5, 0, 1)
+
+            put(islandScale, "Scale", (s.Scale or 100) / 100)   -- the "HUD Scale" slider sizes the island too
+            put(islandFrame, "Position", UDim2.new(0.5, 0, 0, s.IslandY or 10))
+            islandFrame.Size = UDim2.fromOffset(lerp(PILL_W, ISL_W, e), lerp(PILL_H, ISL_H, e))
+            islandCorner.CornerRadius = UDim.new(0, lerp(19, 24, e) + m3Corner)
+            local coverSize = lerp(28, 56, e)
+            iCover.Position = UDim2.fromOffset(lerp(5, 14, e), lerp(5, 14, e))
+            iCover.Size = UDim2.fromOffset(coverSize, coverSize)
+            local showCover = s.Cover ~= false and state.hasSong and state.cover ~= nil and state.coverKey == state.key
+            put(iCoverImage, "Image", showCover and state.cover or "")
+
+            local textX = lerp(40, 80, e)
+            iTitle.Position = UDim2.fromOffset(textX, lerp(0, 16, e))
+            iTitle.Size = UDim2.fromOffset(lerp(PILL_W - 40 - 34, ISL_W - 80 - 14, e), lerp(PILL_H, 20, e))
+            iTitle.TextSize = lerp(13, 15, e)
+            if state.hasSong then
+                put(iTitle, "Text", state.title)
+                put(iArtist, "Text", state.artist .. (state.album ~= "" and (" - " .. state.album) or ""))
+            else
+                put(iTitle, "Text", "Music Lyrics")
+                put(iArtist, "Text", state.status)
+            end
+            iArtist.Position = UDim2.fromOffset(80, 36)
+            iArtist.Size = UDim2.fromOffset(ISL_W - 94, 16)
+            iArtist.TextTransparency = 1 - open
+            iLine.Position = UDim2.fromOffset(14, 76)
+            iLine.Size = UDim2.fromOffset(ISL_W - 28, 20)
+            iLine.TextColor3 = accent
+            iLine.TextTransparency = 1 - open
+            local _, line = currentLine(positionMs(s.Offset or 0))
+            local lyricText = line and line.text or ""
+            if lyricText == "" then
+                lyricText = state.lyricsState == "loading" and "..." or (state.lyricsState == "missing" and "no lyrics found" or "")
+            end
+            put(iLine, "Text", lyricText)
+
+            local pos = positionMs(0)
+            local fraction = state.duration > 0 and math.clamp(pos / (state.duration * 1000), 0, 1) or 0
+            iBarBack.Position = UDim2.fromOffset(14, 106)
+            iBarBack.Size = UDim2.fromOffset(ISL_W - 28, 3)
+            iBarBack.BackgroundTransparency = m3Wave and 1 or 1 - open
+            iBarFill.Size = UDim2.fromScale(fraction, 1)
+            iBarFill.BackgroundColor3 = accent
+            iBarFill.BackgroundTransparency = m3Wave and 1 or 1 - open
+            if m3Wave and open > 0.02 then
+                islandWave.update(fraction, accent, LINE, 1 - open, state.hasSong and not state.paused, dt)
+            else
+                islandWave.hide()
+            end
+            local timeY = m3Wave and 112 or 108
+            iTimeL.Position = UDim2.fromOffset(14, timeY)
+            iTimeL.Size = UDim2.fromOffset(60, 12)
+            iTimeR.Position = UDim2.fromOffset(ISL_W - 14 - 60, timeY)
+            iTimeR.Size = UDim2.fromOffset(60, 12)
+            put(iTimeL, "Text", clockText(pos / 1000))
+            put(iTimeR, "Text", clockText(state.duration))
+            iTimeL.TextTransparency = 1 - open
+            iTimeR.TextTransparency = 1 - open
+
+            iPlay.Text = state.paused and "\226\150\182" or "" -- ▶ (paused) or the drawn bars (playing)
+            iPlay.TextSize = 24
+            for _, b in iButtons do
+                b.TextTransparency = 1 - open
+                b.Active = open > 0.8
+                b.TextColor3 = b == iPlay and accent or WHITE
+            end
+            for _, bar in iPauseBars do
+                bar.Visible = not state.paused and open > 0.02
+                bar.BackgroundColor3 = accent
+                bar.BackgroundTransparency = 1 - open
+            end
+
+            --  the little equaliser on the closed pill
+            for i, bar in iBars do
+                local h = state.paused and 4 or (6 + (math.sin(now * (5 + i * 1.9) + i * 2) * 0.5 + 0.5) * 14)
+                bar.Position = UDim2.fromOffset(PILL_W - 26 + (i - 1) * 6, PILL_H / 2 + 8)
+                bar.Size = UDim2.fromOffset(3, h)
+                bar.BackgroundColor3 = accent
+                bar.BackgroundTransparency = 1 - closed
+            end
+        end
+
+        local WIGGLE_FPS = 8
+        local update = LPH_NO_VIRTUALIZE(function(dt)
+            local s = settings()
+            local on = s ~= nil and s.Enabled == true
+            local accent = accentColor(s, dt)
+
+            --  HUD
+            local island = s ~= nil and s.HudStyle == "Island"
+            local showHud = on and s.Hud ~= false and not island and (state.hasSong or not state.online)
+            put(root, "Visible", showHud)
+            updateIsland(s, on and s.Hud ~= false and island, accent, dt)
+            if showHud then
+                put(hudScale, "Scale", (s.Scale or 100) / 100)
+                if not drag.dragging then
+                    put(root, "Position", UDim2.fromScale((s.PosX or 2) / 100, (s.PosY or 40) / 100))
+                end
+                put(barFill, "BackgroundColor3", accent)
+                local showCover = s.Cover ~= false and state.hasSong and state.cover ~= nil and state.coverKey == state.key
+                put(coverFrame, "Visible", s.Cover ~= false)
+                put(coverImage, "Image", showCover and state.cover or "")
+                if state.hasSong then
+                    put(hudTitle, "Text", state.title)
+                    put(hudArtist, "Text", state.artist .. (state.album ~= "" and (" - " .. state.album) or ""))
+                    local pos = positionMs(0)
+                    put(barFill, "Size", UDim2.fromScale(state.duration > 0 and math.clamp(pos / (state.duration * 1000), 0, 1) or 0, 1))
+                    put(hudTime, "Text", clockText(pos / 1000) .. " / " .. clockText(state.duration) .. "   " .. state.status)
+                    local _, line = currentLine(positionMs(s.Offset or 0))
+                    local lyricText = line and line.text or ""
+                    if lyricText == "" then
+                        lyricText = state.lyricsState == "loading" and "..." or (state.lyricsState == "missing" and "no lyrics found" or "")
+                    end
+                    put(hudLine, "Text", lyricText)
+                else
+                    put(hudTitle, "Text", "Music Lyrics")
+                    put(hudArtist, "Text", state.status)
+                    put(barFill, "Size", UDim2.fromScale(0, 1))
+                    put(hudTime, "Text", "Start NowPlaying.exe and play a song")
+                    put(hudLine, "Text", "")
+                end
+            end
+            if showHud and m3Wave then
+                cardWave.update(barFill.Size.X.Scale, accent, LINE, 0, state.hasSong and not state.paused, dt)
+            else
+                cardWave.hide()
+            end
+
+            --  3D lyrics
+            local camera = workspace.CurrentCamera
+            local show3d = on and s.Lyrics3D ~= false and state.hasSong and state.lyrics ~= nil and camera ~= nil
+            if not show3d then
+                for _, sl in slots do put(sl.sgui, "Enabled", false) end
+                shownIndex, shownLyrics = nil, nil
+                if bloom ~= nil then pcall(function() bloom:Destroy() end); bloom = nil end
+                return
+            end
+
+            local pos = positionMs(s.Offset or 0)
+            local index, line = currentLine(pos)
+            if index ~= shownIndex or state.lyrics ~= shownLyrics then
+                --  a new line: the old one fades out where it is, the new one shows up at a random spread around the view
+                slots[active].target = 0
+                active = active == 1 and 2 or 1
+                local new = slots[active]
+                setSlotLine(new, line, index and state.lyrics[index + 1] or nil, s.Spread or 20)
+                new.alpha = 0
+                new.target = (line and line.text ~= "") and 1 or 0
+                shownIndex, shownLyrics = index, state.lyrics
+            end
+
+            local sizeMul = (s.Size or 100) / 100
+            local rainbowPhase = (os.clock() * 0.15) % 1
+            local wiggle = s.Wiggle ~= false
+            local glow = s.Glow ~= false
+            --  Neon: a text cannot have a material, but a SurfaceGui can be emissive: Brightness above 1 makes the glyphs
+            --  shine like a Neon part (Roblox adds the bloom around them when Bloom / Future lighting is on)
+            local neon = s.NeonGlow == true -- off unless switched on; does not need the plain Glow
+            local wordPop = s.WordPop ~= false
+            local showTr = s.Translation ~= false
+            local follow = s.Follow ~= false
+            local rainbow = s.Rainbow == true
+            if neon and s.LyricsBloom ~= false then
+                if bloom == nil then
+                    pcall(function()
+                        bloom = Instance.new("BloomEffect")
+                        bloom.Name = HttpService:GenerateGUID(false)
+                        bloom.Size = 24
+                        bloom.Parent = game:GetService("Lighting")
+                    end)
+                end
+                -- the bloom only lifts what is brighter than the threshold: raise it and just the lyrics glow
+                if bloom ~= nil then
+                    put(bloom, "Intensity", math.clamp(s.BloomLevel or 0.7, 0.1, 3))
+                    put(bloom, "Threshold", math.clamp(s.BloomThreshold or 0.95, 0.5, 3))
+                end
+            elseif bloom ~= nil then
+                pcall(function() bloom:Destroy() end)
+                bloom = nil
+            end
+            local frame = math.floor(os.clock() * WIGGLE_FPS)
+            local fadeStep = math.min(1, dt / 0.4)
+            local followStep = 1 - math.exp(-dt / 0.09)
+            local cf = camera.CFrame
+            local camPos = cf.Position
+            local ink = Color3.new(1, 1, 1)
+            local sungInk = accent:Lerp(ink, 0.25)
+
+            --  Stick To Walls: ONE wall for both lines (the one straight ahead, level: a downward look would hit the floor
+            --  first); a line's own spread then moves it along that wall, at the same angle it would have in the air
+            local wallHit
+            if s.WallMount == true then
+                local filter = { camera }
+                if localPlayer ~= nil and localPlayer.Character ~= nil then table.insert(filter, localPlayer.Character) end
+                wallParams.FilterDescendantsInstances = filter
+                local look = cf.LookVector
+                local level = Vector3.new(look.X, 0, look.Z)
+                if level.Magnitude > 0.05 then
+                    local hit = workspace:Raycast(camPos, level.Unit * ((s.Distance or 14) * 4), wallParams)
+                    if hit ~= nil and math.abs(hit.Normal.Y) < 0.6 then wallHit = hit end
+                end
+            end
+
+            for _, sl in slots do
+                --  fade (0.4 s, linear)
+                if sl.alpha < sl.target then sl.alpha = math.min(sl.target, sl.alpha + fadeStep)
+                elseif sl.alpha > sl.target then sl.alpha = math.max(sl.target, sl.alpha - fadeStep) end
+
+                local visible = sl.alpha > 0.01 and sl.line ~= nil
+                put(sl.sgui, "Enabled", visible)
+                put(sl.sgui, "Brightness", neon and math.clamp(s.NeonLevel or 1.2, 1, 12) or 1)
+                -- Roblox draws an AlwaysOnTop gui after the post effects, so Bloom (the game's or the hub's) never touches it:
+                -- with Neon Glow on the lyrics are part of the scene instead, where something closer (the weapon, a wall)
+                -- would cover them. A floating line is drawn right in front of the camera, so nothing covers it; a line pasted on
+                -- a wall cannot be, so it is drawn on top only while it is covered, and in the scene (with the bloom) the
+                -- rest of the time; a short hold keeps it from flickering at the edge of the weapon.
+                local onTop = not neon
+                if neon and sl.wallPinned == true and sl.alpha > 0.01 and sl.pos ~= nil then
+                    local filter = { camera }
+                    if localPlayer ~= nil and localPlayer.Character ~= nil then table.insert(filter, localPlayer.Character) end
+                    occParams.FilterDescendantsInstances = filter
+                    local toward = sl.pos - camera.CFrame.Position
+                    local hit = workspace:Raycast(camera.CFrame.Position, toward, occParams)
+                    local now = os.clock()
+                    if hit ~= nil and hit.Distance < toward.Magnitude - 0.3 then sl.coveredAt = now end
+                    onTop = sl.coveredAt ~= nil and now - sl.coveredAt < 0.3
+                end
+                put(sl.sgui, "AlwaysOnTop", onTop)
+                if visible then
+                    --  placement: in front of the camera, turned by the line's own spread, nudged by the offsets
+                    local base = cf * CFrame.Angles(math.rad(sl.pitch), math.rad(sl.yaw), 0)
+                    local distance = s.Distance or 14
+                    local target = (base * CFrame.new(0, 0, -distance)).Position
+                        + cf.RightVector * (s.OffsetX or 0) + cf.UpVector * (s.OffsetY or -2.5)
+                    --  pasted on the wall: when a line appears it is put on the wall in front of you, facing out of it, at its
+                    --  own size (it looks smaller the farther the wall is), and it stays THERE whichever way you turn; with no
+                    --  wall at that moment the line floats in front of the camera as usual
+                    local wallNormal
+                    if s.WallMount == true then
+                        if sl.locked == nil then
+                            if wallHit ~= nil then
+                                local n = wallHit.Normal
+                                local along = Vector3.yAxis:Cross(n)
+                                local reach = wallHit.Distance
+                                sl.locked = {
+                                    pos = wallHit.Position + n * 0.08
+                                        + along * ((s.OffsetX or 0) - math.tan(math.rad(sl.yaw)) * reach) -- a positive yaw turns left
+                                        + Vector3.yAxis * ((s.OffsetY or -2.5) + math.tan(math.rad(sl.pitch)) * reach),
+                                    normal = n,
+                                }
+                            else
+                                sl.locked = false
+                            end
+                        end
+                        if sl.locked then
+                            target = sl.locked.pos
+                            wallNormal = sl.locked.normal
+                        end
+                    else
+                        sl.locked = nil
+                    end
+                    if wallNormal ~= nil then
+                        sl.pos = target
+                    elseif sl.pos == nil then
+                        sl.pos = target
+                    elseif follow then
+                        sl.pos = sl.pos:Lerp(target, followStep)
+                    end
+                    sl.wallPinned = wallNormal ~= nil
+                    if wallNormal ~= nil then
+                        sl.part.Size = Vector3.new(PART_W * sizeMul, PART_H * sizeMul, 0.05)
+                        sl.part.CFrame = CFrame.lookAt(sl.pos, sl.pos + wallNormal)
+                    else
+                        --  Neon Glow, a floating line: it is drawn right in front of the camera (closer than the weapon and
+                        --  any wall) and scaled down by the same factor, so it looks exactly the same size and place on
+                        --  screen but nothing can cover it, and it stays part of the scene, so the bloom reaches it
+                        local toLine = sl.pos - camPos
+                        local dist = toLine.Magnitude
+                        local k = (neon and dist > NEAR_DIST * 1.5) and NEAR_DIST / dist or 1
+                        sl.part.Size = Vector3.new(PART_W * sizeMul * k, PART_H * sizeMul * k, 0.05 * k)
+                        sl.part.CFrame = CFrame.lookAt(camPos + toLine * k, camPos)
+                    end
+                    if sl.part.Parent ~= camera then sl.part.Parent = camera end
+
+                    --  glyphs
+                    local line = sl.line
+                    local elapsed = pos - line.t
+                    local progress = math.clamp(elapsed / sl.span, 0, 1)
+                    local total = math.max(sl.total, 1)
+                    for _, g in sl.glyphs do
+                        --  word-timed glyphs appear when their word starts; the others when the singing reaches them
+                        --  (Word Pop on) or one after the other in about half a second (off)
+                        local t = elapsed - ((g.word or not wordPop) and g.appear or g.sungAppear)
+                        local label = g.label
+                        if t < 0 then
+                            label.TextTransparency = 1
+                            label.TextStrokeTransparency = 1
+                            g.stroke.Transparency = 1
+                        else
+                            local k = math.clamp(t / 160, 0, 1)
+                            local appearK = k * k * (3 - 2 * k)
+                            local pop = wordPop and (1 + 0.55 * (1 - k)) or 1
+                            local a = appearK * sl.alpha
+                            local sung
+                            if g.word then
+                                --  a timed word fills glyph by glyph over its own length
+                                local w = line.words[g.word]
+                                local wp = math.clamp((pos - w.t) / math.max(w.e - w.t, 120), 0, 1)
+                                sung = math.clamp(wp * w.n - g.within, 0, 1)
+                            else
+                                sung = math.clamp(progress * total - g.index, 0, 1)
+                            end
+                            local jx, jy = 0, 0
+                            if wiggle then
+                                jx = hash(g.index, frame, 2) * 1.6
+                                jy = hash(g.index, frame, 3) * 3.2
+                            end
+                            label.Position = UDim2.fromOffset(g.cx + jx, g.cy + jy + (1 - appearK) * 8)
+                            g.scale.Scale = pop
+                            local color, alpha
+                            if rainbow then
+                                color = Color3.fromHSV(((g.index / math.max(total - 1, 1)) * 0.6 + rainbowPhase) % 1, 0.55, 1)
+                                alpha = a
+                            else
+                                color = ink:Lerp(sungInk, sung)
+                                alpha = a * (0.34 + 0.66 * sung)
+                            end
+                            label.TextColor3 = color
+                            label.TextTransparency = 1 - alpha
+                            label.TextStrokeTransparency = 1 - a * 0.5
+                            if neon then
+                                -- a neon sign: a white-hot core (it is what blooms) inside a black outline, so the glyphs stay
+                                -- readable on a bright floor and the outline is not washed out by the bloom
+                                local stroke = g.stroke
+                                -- the core: half white, so the cover colour still shows
+                                label.TextColor3 = color:Lerp(ink, 0.5)
+                                label.TextTransparency = 1 - a * (0.6 + 0.4 * sung)
+                                label.TextStrokeColor3 = Color3.new(0, 0, 0)
+                                label.TextStrokeTransparency = 1 - a * 0.9
+                                stroke.Color = Color3.new(0, 0, 0)
+                                stroke.Thickness = g.glow * 1.3
+                                stroke.Transparency = 1 - a * 0.9
+                            elseif glow then
+                                local stroke = g.stroke
+                                stroke.Color = color
+                                stroke.Thickness = g.glow
+                                stroke.Transparency = 1 - a * (0.12 + 0.28 * sung)
+                            else
+                                g.stroke.Transparency = 1
+                            end
+                        end
+                    end
+                    sl.tr.TextTransparency = showTr and (1 - sl.alpha * 0.8) or 1
+                    sl.tr.TextStrokeTransparency = showTr and (1 - sl.alpha * 0.5) or 1
+                end
+            end
+        end)
+
+        local conn = K.track(RunService.RenderStepped:Connect(function(dt)
+            local ok, err = pcall(update, dt)
+            if not ok and not K.__musWarned then
+                K.__musWarned = true
+                KQ("[Kicia Music] " .. tostring(err))
+            end
+        end))
+        K.onUnload(function()
+            alive = false
+            pcall(function() conn:Disconnect() end)
+            if bloom ~= nil then pcall(function() bloom:Destroy() end) end
+            for _, sl in slots do
+                pcall(function() sl.part:Destroy() end)
+                pcall(function() sl.sgui:Destroy() end)
+            end
+            pcall(function() gui:Destroy() end)
+            local delfile_ = K.fn("delfile")
+            if delfile_ then
+                for _, path in coverFiles do pcall(delfile_, path) end
+            end
+        end)
+    end
+end
+task.defer(function()
+    local ok, err = pcall(K.StartMusic)
+    if not ok then KQ("[Kicia Music] could not start: " .. tostring(err)) end
 end)
 
 K.Mark("before main (j1)")
