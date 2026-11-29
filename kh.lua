@@ -91244,7 +91244,7 @@ do
         if rdf and isf then
             local ok, text = pcall(function() if isf(MODE_FILE) then return rdf(MODE_FILE) end end)
             if ok and type(text) == "string" then
-                text = string.gsub(text, "%s+", "")
+                text = string.match(text, "^%s*(.-)%s*$")
                 if valid(text) then return text end
             end
         end
