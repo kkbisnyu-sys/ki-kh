@@ -13217,6 +13217,12 @@ do
         ["Alpha max (%)"] = "透明度上限 (%)",
         ["Neon Intensity"] = "霓虹強度",
         ["Lyrics Bloom"] = "歌詞泛光",
+        ["Lyrics Opacity (%)"] = "歌詞不透明度 (%)",
+        ["Menu Transparency (%)"] = "選單透明度 (%)",
+        ["Target HUD Transparency (%)"] = "目標 HUD 透明度 (%)",
+        ["Keybind List Transparency (%)"] = "按鍵列表透明度 (%)",
+        ["Watermark Transparency (%)"] = "浮水印透明度 (%)",
+        ["How see-through the Material 3 menu and its cards are (the text stays solid)"] = "Material 3 選單和卡片的透明程度 (文字維持不透明)",
         ["A bloom of its own for the neon lyrics (with Neon Glow): only pixels brighter than the threshold glow, so the scene stays sharp; it is separate from the hub's Bloom"] = "歌詞專用的泛光 (需開霓虹發光)：只有比門檻更亮的畫素會發光，場景不會糊；和 Hub 自己的泛光互相獨立",
         ["Bloom Strength"] = "泛光強度",
         ["Bloom Threshold"] = "泛光門檻",
@@ -33902,6 +33908,40 @@ if K.ClassicGlass.Skin == "m3" and K.M3Desc ~= nil then
             end
         end,
     })
+    -- the saved transparency of the menu (the Material 3 surfaces); it is applied when the window is made
+    K.M3Alpha.save = function(value)
+        if descState ~= nil then
+            descState.MenuTransparency = value
+            arg2:SaveState()
+        end
+    end
+    arg:AddSlider({
+        Label = "Menu Transparency (%)",
+        Min = 0, Max = 85, Step = 5,
+        Default = math.floor(K.M3Alpha.value * 100 + 0.5),
+        Tooltip = "How see-through the Material 3 menu and its cards are (the text stays solid)",
+        OnChanged = function(v) K.M3Alpha.set((tonumber(v) or 0) / 100) end,
+    })
+    -- the HUD pieces: each has a transparency of its own
+    local hudKeys = { Target = "TargetHudTransparency", Keybinds = "KeybindsTransparency", Watermark = "WatermarkTransparency" }
+    K.M3HudAlpha.save = function(name, value)
+        if descState ~= nil and hudKeys[name] ~= nil then
+            descState[hudKeys[name]] = value
+            arg2:SaveState()
+        end
+    end
+    for _, item in ipairs({
+        { "Target", "Target HUD Transparency (%)" },
+        { "Keybinds", "Keybind List Transparency (%)" },
+        { "Watermark", "Watermark Transparency (%)" },
+    }) do
+        arg:AddSlider({
+            Label = item[2],
+            Min = 0, Max = 85, Step = 5,
+            Default = math.floor(K.M3HudAlpha[item[1]] * 100 + 0.5),
+            OnChanged = function(v) K.M3HudAlpha.set(item[1], (tonumber(v) or 0) / 100) end,
+        })
+    end
 end
 arg:AddDropdown({
 Label = "Low-Load Mode",
@@ -36067,6 +36107,7 @@ NeonGlow = false,
 WallMount = false,
 NeonLevel = 1.2,
 LyricsBloom = true,
+Opacity = 100,
 BloomLevel = 0.7,
 BloomThreshold = 0.95,
 Wiggle = true,
@@ -40958,7 +40999,7 @@ local n36 = (arg3 + n * n35) * arg5
 local n37 = (arg3 - n * n36) * n34
 local n38 = arg2 + (n35 + n36) * n34
 
-if arg2 - arg > 0 ~= n38 > arg2 then
+if (arg2 - arg > 0) ~= (n38 > arg2) then
 arg2 = n38
 else
 n37 = (arg2 - arg2) / arg5
@@ -101556,6 +101597,56 @@ K.M3Desc = (function()
     return D
 end)()
 
+--  Menu transparency: the surface colour roles of the Material 3 theme get a transparency (the library paints every surface, card
+--  and panel from these roles, so the whole menu and the cards drawn from the theme follow); the text stays solid.
+K.M3Alpha = (function()
+    local A = { value = 0, _token = 0 }
+    local ROLES = {
+        "Surface", "SurfaceDim", "SurfaceBright", "SurfaceContainerLowest", "SurfaceContainerLow",
+        "SurfaceContainer", "SurfaceContainerHigh", "SurfaceContainerHighest",
+    }
+    function A.apply()
+        local theme = K.MD3 ~= nil and K.MD3._theme or nil
+        if theme == nil then return end
+        local trans = {}
+        local okGet, current = pcall(theme.GetTransparencies, theme)
+        if okGet and type(current) == "table" then
+            for role, value in current do trans[role] = value end
+        end
+        for _, role in ROLES do trans[role] = A.value > 0 and A.value or nil end
+        local okOv, overrides = pcall(theme.GetOverrides, theme)
+        pcall(theme.SetOverrides, theme, okOv and overrides or {}, trans)
+    end
+    --  the slider calls this while it is dragged: one repaint (and one save) when it settles
+    function A.set(value)
+        A.value = math.clamp(tonumber(value) or 0, 0, 0.85)
+        A._token += 1
+        local token = A._token
+        task.delay(0.15, function()
+            if A._token ~= token then return end
+            A.apply()
+            if A.save ~= nil then pcall(A.save, A.value) end
+        end)
+    end
+    return A
+end)()
+
+--  the Material 3 HUD pieces each get a transparency of their own (the Target HUD card, the keybind list pills, the watermark bar):
+--  they paint themselves from the theme colours, so the menu's transparency does not touch them
+K.M3HudAlpha = (function()
+    local H = { Target = 0, Keybinds = 0, Watermark = 0, _token = {} }
+    --  the slider calls this while it is dragged: the value is used at once, saved when it settles
+    function H.set(name, value)
+        H[name] = math.clamp(tonumber(value) or 0, 0, 0.85)
+        H._token[name] = (H._token[name] or 0) + 1
+        local token = H._token[name]
+        task.delay(0.2, function()
+            if H._token[name] == token and H.save ~= nil then pcall(H.save, name, H[name]) end
+        end)
+    end
+    return H
+end)()
+
 K.M3Menu = (function()
     local M = {}
 
@@ -102606,6 +102697,7 @@ K.M3Menu = (function()
         if lib == nil or lib.Window == nil then return nil end
         local theme = K.MD3.theme()
         if theme == nil then return nil end
+        if K.M3Alpha ~= nil and K.M3Alpha.value > 0 then pcall(K.M3Alpha.apply) end
         local okWin, win = pcall(lib.Window.new, {
             Title = tostring(props.Title or "Kicia"), Icon = props.Icon, Theme = theme, Silent = true,
             ReplaceExisting = true, Id = "KiciaMaterial3", KeybindNotify = false, Size = UDim2.fromOffset(860, 580),
@@ -102791,6 +102883,10 @@ K.M3Menu = (function()
         do
             local okState, stateData = pcall(menu.GetStateData, menu)
             K.M3Desc.on = okState and type(stateData) == "table" and stateData.ShowDescriptions == true
+            K.M3Alpha.value = okState and type(stateData) == "table" and tonumber(stateData.MenuTransparency) or 0
+            for key, name in { TargetHudTransparency = "Target", KeybindsTransparency = "Keybinds", WatermarkTransparency = "Watermark" } do
+                K.M3HudAlpha[name] = okState and type(stateData) == "table" and tonumber(stateData[key]) or 0
+            end
         end
         if K.ClassicGlass.Skin == "m3" and not (getgenv and getgenv().KiciaM3Window == false) then
             local ok, shim = pcall(make, menu, gui, trove, props)
@@ -103417,6 +103513,7 @@ K.M3TargetHud = (function()
 
             -- colours: the theme's roles
             card.BackgroundColor3 = colors.HUDBackground or colors.SurfaceContainer
+            card.BackgroundTransparency = K.M3HudAlpha ~= nil and K.M3HudAlpha.Target or 0
             cardStroke.Color = colors.HUDOutline or colors.OutlineVariant
             avatar.BackgroundColor3 = colors.SurfaceContainerHighest
             nameLabel.TextColor3 = colors.HUDText or colors.OnSurface
@@ -103699,7 +103796,10 @@ K.M3KeybindList = (function()
                 if want then
                     any = true
                     row.frame.BackgroundColor3 = c.HUDBackground or c.SurfaceContainer
-                    row.frame.BackgroundTransparency = 0.04
+                    local pillAlpha = K.M3HudAlpha ~= nil and K.M3HudAlpha.Keybinds or 0
+                    row.frame.BackgroundTransparency = math.max(0.04, pillAlpha)
+                    row.key.BackgroundTransparency = pillAlpha * 0.6
+                    row.chip.BackgroundTransparency = pillAlpha * 0.6
                     row.stroke.Color = c.HUDOutline or c.OutlineVariant
                     row.key.BackgroundColor3 = c.SurfaceContainerHighest or c.SurfaceContainer
                     row.key.TextColor3 = c.OnSurface
@@ -103744,6 +103844,7 @@ K.M3KeybindList = (function()
             if value ~= nil and inst[prop] ~= value then inst[prop] = value end
         end
         set(frame, "BackgroundColor3", c.HUDBackground or c.SurfaceContainer)
+        set(frame, "BackgroundTransparency", K.M3HudAlpha ~= nil and K.M3HudAlpha.Watermark or 0)
         local corner = frame:FindFirstChildOfClass("UICorner")
         if corner ~= nil and corner.CornerRadius ~= UDim.new(1, 0) then corner.CornerRadius = UDim.new(1, 0) end
         local stroke = frame:FindFirstChildOfClass("UIStroke")
@@ -103842,6 +103943,7 @@ do -- MUS
         lyrics:AddToggle({ Label = "3D Lyrics", Tooltip = "The current line floats in front of the camera, glyph by glyph, and fills while it is sung", Config = M("Lyrics3D") })
         lyrics:AddSlider({ Label = "Spread Angle (deg)", Min = 0, Max = 60, Config = M("Spread") })
         lyrics:AddToggle({ Label = "Glow", Tooltip = "Brighter glow where it is being sung", Config = M("Glow") })
+        lyrics:AddSlider({ Label = "Lyrics Opacity (%)", Min = 10, Max = 100, Step = 5, Config = M("Opacity") })
         lyrics:AddToggle({ Label = "Stick To Walls", Tooltip = "The line is pasted on the wall in front of you (facing out of it; the farther the wall, the smaller it looks) instead of floating in front of the camera; with no wall in range it floats as usual", Config = M("WallMount") })
         lyrics:AddToggle({ Label = "Neon Glow", Tooltip = "The lyrics shine like a neon sign: a white-hot core in a black outline (works without Glow; Bloom / Future lighting makes it brighter)", Config = M("NeonGlow") })
         lyrics:AddSlider({ Label = "Neon Intensity", Min = 1, Max = 12, Step = 0.5, Config = M("NeonLevel") })
@@ -104871,6 +104973,7 @@ do -- MUS
             end
 
             local sizeMul = (s.Size or 100) / 100
+            local lyricOp = math.clamp((s.Opacity or 100) / 100, 0.1, 1)
             local rainbowPhase = (os.clock() * 0.15) % 1
             local wiggle = s.Wiggle ~= false
             local glow = s.Glow ~= false
@@ -105021,7 +105124,7 @@ do -- MUS
                             local k = math.clamp(t / 160, 0, 1)
                             local appearK = k * k * (3 - 2 * k)
                             local pop = wordPop and (1 + 0.55 * (1 - k)) or 1
-                            local a = appearK * sl.alpha
+                            local a = appearK * sl.alpha * lyricOp
                             local sung
                             if g.word then
                                 --  a timed word fills glyph by glyph over its own length
@@ -105071,8 +105174,8 @@ do -- MUS
                             end
                         end
                     end
-                    sl.tr.TextTransparency = showTr and (1 - sl.alpha * 0.8) or 1
-                    sl.tr.TextStrokeTransparency = showTr and (1 - sl.alpha * 0.5) or 1
+                    sl.tr.TextTransparency = showTr and (1 - sl.alpha * lyricOp * 0.8) or 1
+                    sl.tr.TextStrokeTransparency = showTr and (1 - sl.alpha * lyricOp * 0.5) or 1
                 end
             end
         end)
