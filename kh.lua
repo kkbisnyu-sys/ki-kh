@@ -13209,6 +13209,12 @@ do
         ["Online Lyrics Fallback"] = "線上歌詞備援",
         ["When the program finds no lyric, ask lrclib.net with the title and artist"] = "程式找不到歌詞時，用歌名和歌手向 lrclib.net 查詢",
         ["Lyric Offset (ms)"] = "歌詞時間偏移 (ms)",
+        ["Lyrics Over Enemies"] = "敵人頭上歌詞",
+        ["The line being sung floats above the head of every living enemy of your round (needs Music Lyrics on and a song playing). Turn 3D Lyrics off to see only these."] = "正在唱的那句歌詞浮在本局每個還活著的敵人頭上 (需要開啟音樂歌詞並正在播放歌曲)。關閉 3D 歌詞就只會看到這個。",
+        ["Over-Head Range (studs)"] = "頭上歌詞距離 (格)",
+        ["Over-Head Height"] = "頭上歌詞高度",
+        ["Over-Head Size (%)"] = "頭上歌詞大小 (%)",
+        ["Over-Head Glow"] = "頭上歌詞亮度",
         ["Active stop"] = "目前色標",
         ["Stop position (%)"] = "色標位置 (%)",
         ["Add stop"] = "新增色標",
@@ -36123,6 +36129,11 @@ Scale = 100,
 PosX = 2,
 PosY = 40,
 IslandY = 10,
+OverEnemies = false,
+EnemyRange = 150,
+EnemyHeight = 2.5,
+EnemySize = 100,
+EnemyGlow = 3,
 Color = Color3.fromRGB(30, 215, 96),
 }
 
@@ -103963,6 +103974,13 @@ do -- MUS
         local source = grid:AddSection({ Title = "Lyrics Source", Side = "left" })
         source:AddToggle({ Label = "Online Lyrics Fallback", Tooltip = "When the program finds no lyric, ask lrclib.net with the title and artist", Config = M("Fallback") })
         source:AddSlider({ Label = "Lyric Offset (ms)", Min = -3000, Max = 3000, Config = M("Offset") })
+
+        local over = grid:AddSection({ Title = "Lyrics Over Enemies", Side = "left" })
+        over:AddToggle({ Label = "Lyrics Over Enemies", Tooltip = "The line being sung floats above the head of every living enemy of your round (needs Music Lyrics on and a song playing). Turn 3D Lyrics off to see only these.", Config = M("OverEnemies") })
+        over:AddSlider({ Label = "Over-Head Range (studs)", Min = 20, Max = 500, Step = 5, Config = M("EnemyRange") })
+        over:AddSlider({ Label = "Over-Head Height", Min = 0, Max = 8, Step = 0.5, Config = M("EnemyHeight") })
+        over:AddSlider({ Label = "Over-Head Size (%)", Min = 30, Max = 250, Step = 5, Config = M("EnemySize") })
+        over:AddSlider({ Label = "Over-Head Glow", Tooltip = "How bright the lyrics over the enemies are with Neon Glow on: the higher, the more they bloom (too high and the letters wash out to white)", Min = 1, Max = 12, Step = 0.5, Config = M("EnemyGlow") })
     end
 
     local started = false
@@ -104466,6 +104484,27 @@ do -- MUS
         local occParams = RaycastParams.new() -- Neon Glow: is something (the held weapon, a wall) between the camera and the line?
         local localPlayer = game:GetService("Players").LocalPlayer
         local bloom = nil -- Neon Glow: a bloom of its own while the lyrics are on screen, the game may have none
+        --  ONE bloom for both the 3D lyrics and the Lyrics Over Enemies (same Neon Glow / Lyrics Bloom settings)
+        local function syncBloom(s, want)
+            if want then
+                if bloom == nil then
+                    pcall(function()
+                        bloom = Instance.new("BloomEffect")
+                        bloom.Name = HttpService:GenerateGUID(false)
+                        bloom.Size = 24
+                        bloom.Parent = game:GetService("Lighting")
+                    end)
+                end
+                -- the bloom only lifts what is brighter than the threshold: raise it and just the lyrics glow
+                if bloom ~= nil then
+                    put(bloom, "Intensity", math.clamp(s.BloomLevel or 0.7, 0.1, 3))
+                    put(bloom, "Threshold", math.clamp(s.BloomThreshold or 0.95, 0.5, 3))
+                end
+            elseif bloom ~= nil then
+                pcall(function() bloom:Destroy() end)
+                bloom = nil
+            end
+        end
         local active = 1
         local shownIndex, shownLyrics = nil, nil
 
@@ -104525,13 +104564,17 @@ do -- MUS
             local rowH = size * 1.2
             local top = MAIN_Y - (#rows * rowH) / 2 + rowH / 2
             local index = 0
+            local wordStart, newWord = 0, true -- first glyph of the word a glyph belongs to
             for r, row in rows do
+                newWord = true
                 local rowW = 0
                 for _, item in row do rowW += item.w end
                 local x = (CANVAS_W - rowW) / 2
                 local y = top + (r - 1) * rowH
                 for _, item in row do
+                    if item.ch == " " then newWord = true end
                     if item.ch ~= " " then
+                        if newWord then wordStart = index; newWord = false end
                         local label = create("TextLabel", {
                             BackgroundTransparency = 1, BorderSizePixel = 0,
                             AnchorPoint = Vector2.new(0.5, 0.5),
@@ -104556,9 +104599,10 @@ do -- MUS
                             word = info and info.word or nil,
                             within = info and info.within or 0,
                             appear = info and math.max(0, line.words[info.word].t - line.t)
-                                or (count <= 1 and 0 or (index / (count - 1)) * reveal),
-                            --  a line without word times: with Word Pop on, the glyphs appear as the line is sung
-                            sungAppear = (index / count) * slot.span,
+                                or (count <= 1 and 0 or (wordStart / (count - 1)) * reveal),
+                            --  a line without word times: with Word Pop on, the words appear as the line is sung (a whole word at
+                            --  once, never letter by letter)
+                            sungAppear = (wordStart / count) * slot.span,
                         })
                         index += 1
                     end
@@ -104903,7 +104947,215 @@ do -- MUS
             end
         end
 
+        --  The look of one line (shared by the 3D lyrics and the Lyrics Over Enemies): the same settings, the same animation
         local WIGGLE_FPS = 8
+        local function lyricStyle(s, accent)
+            local ink = Color3.new(1, 1, 1)
+            return {
+                ink = ink, sungInk = accent:Lerp(ink, 0.25),
+                lyricOp = math.clamp((s.Opacity or 100) / 100, 0.1, 1),
+                rainbowPhase = (os.clock() * 0.15) % 1,
+                wiggle = s.Wiggle ~= false,
+                glow = s.Glow ~= false,
+                --  Neon: a text cannot have a material, but a SurfaceGui can be emissive: Brightness above 1 makes the glyphs
+                --  shine like a Neon part (Roblox adds the bloom around them when Bloom / Future lighting is on)
+                neon = s.NeonGlow == true, -- off unless switched on; does not need the plain Glow
+                wordPop = s.WordPop ~= false,
+                showTr = s.Translation ~= false,
+                rainbow = s.Rainbow == true,
+                frame = math.floor(os.clock() * WIGGLE_FPS),
+            }
+        end
+        --  the glyphs (and the translation) of one slot: appear, fill while sung, wiggle, neon / glow
+        local function animateGlyphs(sl, pos, st)
+            local wordPop, lyricOp, rainbow, rainbowPhase = st.wordPop, st.lyricOp, st.rainbow, st.rainbowPhase
+            local ink, sungInk, wiggle, frame, glow, neon, showTr = st.ink, st.sungInk, st.wiggle, st.frame, st.glow, st.neon, st.showTr
+            --  glyphs
+            local line = sl.line
+            local elapsed = pos - line.t
+            local progress = math.clamp(elapsed / sl.span, 0, 1)
+            local total = math.max(sl.total, 1)
+            for _, g in sl.glyphs do
+                --  word-timed glyphs appear when their word starts; the others when the singing reaches them
+                --  (Word Pop on) or one after the other in about half a second (off)
+                local t = elapsed - ((g.word or not wordPop) and g.appear or g.sungAppear)
+                local label = g.label
+                if t < 0 then
+                    label.TextTransparency = 1
+                    label.TextStrokeTransparency = 1
+                    g.stroke.Transparency = 1
+                else
+                    local k = math.clamp(t / 160, 0, 1)
+                    local appearK = k * k * (3 - 2 * k)
+                    local pop = wordPop and (1 + 0.55 * (1 - k)) or 1
+                    local a = appearK * sl.alpha * lyricOp
+                    local sung
+                    if g.word then
+                        --  a timed word fills glyph by glyph over its own length
+                        local w = line.words[g.word]
+                        local wp = math.clamp((pos - w.t) / math.max(w.e - w.t, 120), 0, 1)
+                        sung = math.clamp(wp * w.n - g.within, 0, 1)
+                    else
+                        sung = math.clamp(progress * total - g.index, 0, 1)
+                    end
+                    local jx, jy = 0, 0
+                    if wiggle then
+                        jx = hash(g.index, frame, 2) * 1.6
+                        jy = hash(g.index, frame, 3) * 3.2
+                    end
+                    label.Position = UDim2.fromOffset(g.cx + jx, g.cy + jy + (1 - appearK) * 8)
+                    g.scale.Scale = pop
+                    local color, alpha
+                    if rainbow then
+                        color = Color3.fromHSV(((g.index / math.max(total - 1, 1)) * 0.6 + rainbowPhase) % 1, 0.55, 1)
+                        alpha = a
+                    else
+                        color = ink:Lerp(sungInk, sung)
+                        alpha = a * (0.34 + 0.66 * sung)
+                    end
+                    label.TextColor3 = color
+                    label.TextTransparency = 1 - alpha
+                    label.TextStrokeTransparency = 1 - a * 0.5
+                    if neon then
+                        -- a neon sign: a white-hot core (it is what blooms) inside a black outline, so the glyphs stay
+                        -- readable on a bright floor and the outline is not washed out by the bloom
+                        local stroke = g.stroke
+                        -- the core: half white, so the cover colour still shows
+                        label.TextColor3 = color:Lerp(ink, 0.5)
+                        label.TextTransparency = 1 - a * (0.6 + 0.4 * sung)
+                        label.TextStrokeColor3 = Color3.new(0, 0, 0)
+                        label.TextStrokeTransparency = 1 - a * 0.9
+                        stroke.Color = Color3.new(0, 0, 0)
+                        stroke.Thickness = g.glow * 1.3
+                        stroke.Transparency = 1 - a * 0.9
+                    elseif glow then
+                        local stroke = g.stroke
+                        stroke.Color = color
+                        stroke.Thickness = g.glow
+                        stroke.Transparency = 1 - a * (0.12 + 0.28 * sung)
+                    else
+                        g.stroke.Transparency = 1
+                    end
+                end
+            end
+            sl.tr.TextTransparency = showTr and (1 - sl.alpha * lyricOp * 0.8) or 1
+            sl.tr.TextStrokeTransparency = showTr and (1 - sl.alpha * lyricOp * 0.5) or 1
+        end
+
+        --  Lyrics Over Enemies (config MusicLyrics.OverEnemies): the line being sung floats above the head of every living
+        --  enemy of your round. It is the SAME animation as the 3D lyrics (a slot of its own per enemy, animateGlyphs), only
+        --  placed above the head: drawn right in front of the camera on the way to the head, so the bloom reaches it, and
+        --  scaled so it keeps its size on screen. Enemies = other team (TeamID) in your arena (EnvironmentID), same test as
+        --  K.EnemyTeamHpBelowMine.
+        local ENEMY_SCALE = 0.45            -- on-screen size of the canvas at 30 studs and 100 %
+        local enemyLabels = {}              -- [Player] = { slot, id, index, lyrics }
+        local enemyIds = 0
+        local Players_ = game:GetService("Players")
+
+        local function destroyEnemy(e)
+            pcall(function() clearGlyphs(e.slot) end)
+            pcall(function() e.slot.sgui:Destroy(); e.slot.part:Destroy() end)
+        end
+        local function enemyClear()
+            for player, e in enemyLabels do
+                destroyEnemy(e)
+                enemyLabels[player] = nil
+            end
+        end
+        local function isEnemyOf(me, player)
+            if player == me then return false end
+            local env = me:GetAttribute("EnvironmentID")
+            if env == nil or player:GetAttribute("EnvironmentID") ~= env then return false end
+            local mine, theirs = me:GetAttribute("TeamID"), player:GetAttribute("TeamID")
+            if mine ~= nil and theirs ~= nil then return mine ~= theirs end
+            return not (me.Team ~= nil and player.Team ~= nil and me.Team == player.Team)
+        end
+        local function updateEnemyLyrics(s, on, accent, dt)
+            local camera = workspace.CurrentCamera
+            local me = Players_.LocalPlayer
+            if not (on and s.OverEnemies == true and state.hasSong and state.lyrics ~= nil and camera ~= nil and me ~= nil) then
+                if next(enemyLabels) ~= nil then enemyClear() end
+                return
+            end
+            local pos = positionMs(s.Offset or 0)
+            local index, line = currentLine(pos)
+            local lyrics = state.lyrics
+            local nextLine = index and lyrics[index + 1] or nil
+            local range = math.clamp(s.EnemyRange or 150, 10, 1000)
+            local height = s.EnemyHeight or 2.5
+            local sizeMul = math.clamp((s.EnemySize or 100) / 100, 0.3, 3)
+            local fadeStep = math.min(1, dt / 0.4)
+            local cf = camera.CFrame
+            local camPos = cf.Position
+            local NEAR_E = 0.6
+            local st = lyricStyle(s, accent)
+            local neonBright = st.neon and math.clamp(s.EnemyGlow or 3, 1, 12) or 1
+            --  studs per pixel at NEAR_E from the camera (the canvas keeps its pixel size on screen)
+            local studsPerPx = 2 * NEAR_E * math.tan(math.rad(camera.FieldOfView) / 2) / math.max(camera.ViewportSize.Y, 1)
+
+            local seen = {}
+            local shown = 0 -- enemy lines on screen: the 3D lyrics step aside while there are any (one copy of the line only)
+            for _, player in Players_:GetPlayers() do
+                local head
+                if isEnemyOf(me, player) then
+                    local character = player.Character
+                    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+                    if humanoid ~= nil and humanoid.Health > 0 then
+                        head = character:FindFirstChild("Head") or character:FindFirstChild("HumanoidRootPart")
+                    end
+                end
+                if head ~= nil and head:IsA("BasePart") then
+                    seen[player] = true
+                    local e = enemyLabels[player]
+                    if e == nil then
+                        enemyIds += 1
+                        e = { slot = newSlot(), id = enemyIds, index = nil, lyrics = nil }
+                        enemyLabels[player] = e
+                    end
+                    local sl = e.slot
+                    if e.index ~= index or e.lyrics ~= lyrics then -- a new line
+                        e.index, e.lyrics = index, lyrics
+                        setSlotLine(sl, line, nextLine, 0)
+                        sl.alpha = 0
+                        sl.target = (line and line.text ~= "") and 1 or 0
+                    end
+                    if sl.alpha < sl.target then sl.alpha = math.min(sl.target, sl.alpha + fadeStep)
+                    elseif sl.alpha > sl.target then sl.alpha = math.max(sl.target, sl.alpha - fadeStep) end
+
+                    --  where the line goes: above the head, but drawn NEAR_E studs in front of the camera on the way there
+                    local anchor = head.Position + Vector3.new(0, height, 0)
+                    local toAnchor = anchor - camPos
+                    local adist = toAnchor.Magnitude
+                    local inView = adist <= range and adist > 0.5 and toAnchor:Dot(cf.LookVector) > 0.1 * adist
+                    local visible = sl.alpha > 0.01 and sl.line ~= nil and inView
+                    put(sl.sgui, "Enabled", visible)
+                    if visible then
+                        shown += 1
+                        --  Neon Glow: part of the scene (so the bloom reaches it) instead of drawn over everything, like the 3D lyrics
+                        put(sl.sgui, "AlwaysOnTop", not st.neon)
+                        put(sl.sgui, "Brightness", neonBright)
+                        --  about the same size on screen at 30 studs, bigger when close, smaller when far
+                        local dist = math.max((head.Position - camPos).Magnitude, 1)
+                        local k = ENEMY_SCALE * math.clamp(30 / dist, 0.55, 1.3) * sizeMul
+                        local pw, ph = CANVAS_W * studsPerPx * k, CANVAS_H * studsPerPx * k
+                        --  the line sits a bit above the middle of the canvas: put a point 62 % down on the anchor
+                        local center = camPos + toAnchor / adist * NEAR_E + cf.UpVector * (ph * 0.12)
+                        sl.part.Size = Vector3.new(pw, ph, 0.05)
+                        sl.part.CFrame = CFrame.lookAt(center, center - cf.LookVector, cf.UpVector)
+                        if sl.part.Parent ~= camera then sl.part.Parent = camera end
+                        animateGlyphs(sl, pos, st)
+                    end
+                end
+            end
+            for player, e in enemyLabels do
+                if not seen[player] then
+                    destroyEnemy(e)
+                    enemyLabels[player] = nil
+                end
+            end
+            return shown
+        end
+
         local update = LPH_NO_VIRTUALIZE(function(dt)
             local s = settings()
             local on = s ~= nil and s.Enabled == true
@@ -104949,13 +105201,18 @@ do -- MUS
                 cardWave.hide()
             end
 
+            --  Lyrics Over Enemies (independent of the 3D lyrics below)
+            local enemyShown = 0
+            if s ~= nil then enemyShown = updateEnemyLyrics(s, on, accent, dt) or 0 end
+
             --  3D lyrics
             local camera = workspace.CurrentCamera
-            local show3d = on and s.Lyrics3D ~= false and state.hasSong and state.lyrics ~= nil and camera ~= nil
+            local show3d = on and s.Lyrics3D ~= false and state.hasSong and state.lyrics ~= nil and camera ~= nil and enemyShown == 0
             if not show3d then
                 for _, sl in slots do put(sl.sgui, "Enabled", false) end
                 shownIndex, shownLyrics = nil, nil
-                if bloom ~= nil then pcall(function() bloom:Destroy() end); bloom = nil end
+                --  3D lyrics off: the bloom is only for the enemy lyrics, when they are neon too
+                syncBloom(s, on and s.OverEnemies == true and s.NeonGlow == true and s.LyricsBloom ~= false and state.hasSong and state.lyrics ~= nil)
                 return
             end
 
@@ -104973,42 +105230,14 @@ do -- MUS
             end
 
             local sizeMul = (s.Size or 100) / 100
-            local lyricOp = math.clamp((s.Opacity or 100) / 100, 0.1, 1)
-            local rainbowPhase = (os.clock() * 0.15) % 1
-            local wiggle = s.Wiggle ~= false
-            local glow = s.Glow ~= false
-            --  Neon: a text cannot have a material, but a SurfaceGui can be emissive: Brightness above 1 makes the glyphs
-            --  shine like a Neon part (Roblox adds the bloom around them when Bloom / Future lighting is on)
-            local neon = s.NeonGlow == true -- off unless switched on; does not need the plain Glow
-            local wordPop = s.WordPop ~= false
-            local showTr = s.Translation ~= false
+            local st = lyricStyle(s, accent)
+            local neon = st.neon
             local follow = s.Follow ~= false
-            local rainbow = s.Rainbow == true
-            if neon and s.LyricsBloom ~= false then
-                if bloom == nil then
-                    pcall(function()
-                        bloom = Instance.new("BloomEffect")
-                        bloom.Name = HttpService:GenerateGUID(false)
-                        bloom.Size = 24
-                        bloom.Parent = game:GetService("Lighting")
-                    end)
-                end
-                -- the bloom only lifts what is brighter than the threshold: raise it and just the lyrics glow
-                if bloom ~= nil then
-                    put(bloom, "Intensity", math.clamp(s.BloomLevel or 0.7, 0.1, 3))
-                    put(bloom, "Threshold", math.clamp(s.BloomThreshold or 0.95, 0.5, 3))
-                end
-            elseif bloom ~= nil then
-                pcall(function() bloom:Destroy() end)
-                bloom = nil
-            end
-            local frame = math.floor(os.clock() * WIGGLE_FPS)
+            syncBloom(s, neon and s.LyricsBloom ~= false)
             local fadeStep = math.min(1, dt / 0.4)
             local followStep = 1 - math.exp(-dt / 0.09)
             local cf = camera.CFrame
             local camPos = cf.Position
-            local ink = Color3.new(1, 1, 1)
-            local sungInk = accent:Lerp(ink, 0.25)
 
             --  Stick To Walls: ONE wall for both lines (the one straight ahead, level: a downward look would hit the floor
             --  first); a line's own spread then moves it along that wall, at the same angle it would have in the air
@@ -105106,76 +105335,7 @@ do -- MUS
                     end
                     if sl.part.Parent ~= camera then sl.part.Parent = camera end
 
-                    --  glyphs
-                    local line = sl.line
-                    local elapsed = pos - line.t
-                    local progress = math.clamp(elapsed / sl.span, 0, 1)
-                    local total = math.max(sl.total, 1)
-                    for _, g in sl.glyphs do
-                        --  word-timed glyphs appear when their word starts; the others when the singing reaches them
-                        --  (Word Pop on) or one after the other in about half a second (off)
-                        local t = elapsed - ((g.word or not wordPop) and g.appear or g.sungAppear)
-                        local label = g.label
-                        if t < 0 then
-                            label.TextTransparency = 1
-                            label.TextStrokeTransparency = 1
-                            g.stroke.Transparency = 1
-                        else
-                            local k = math.clamp(t / 160, 0, 1)
-                            local appearK = k * k * (3 - 2 * k)
-                            local pop = wordPop and (1 + 0.55 * (1 - k)) or 1
-                            local a = appearK * sl.alpha * lyricOp
-                            local sung
-                            if g.word then
-                                --  a timed word fills glyph by glyph over its own length
-                                local w = line.words[g.word]
-                                local wp = math.clamp((pos - w.t) / math.max(w.e - w.t, 120), 0, 1)
-                                sung = math.clamp(wp * w.n - g.within, 0, 1)
-                            else
-                                sung = math.clamp(progress * total - g.index, 0, 1)
-                            end
-                            local jx, jy = 0, 0
-                            if wiggle then
-                                jx = hash(g.index, frame, 2) * 1.6
-                                jy = hash(g.index, frame, 3) * 3.2
-                            end
-                            label.Position = UDim2.fromOffset(g.cx + jx, g.cy + jy + (1 - appearK) * 8)
-                            g.scale.Scale = pop
-                            local color, alpha
-                            if rainbow then
-                                color = Color3.fromHSV(((g.index / math.max(total - 1, 1)) * 0.6 + rainbowPhase) % 1, 0.55, 1)
-                                alpha = a
-                            else
-                                color = ink:Lerp(sungInk, sung)
-                                alpha = a * (0.34 + 0.66 * sung)
-                            end
-                            label.TextColor3 = color
-                            label.TextTransparency = 1 - alpha
-                            label.TextStrokeTransparency = 1 - a * 0.5
-                            if neon then
-                                -- a neon sign: a white-hot core (it is what blooms) inside a black outline, so the glyphs stay
-                                -- readable on a bright floor and the outline is not washed out by the bloom
-                                local stroke = g.stroke
-                                -- the core: half white, so the cover colour still shows
-                                label.TextColor3 = color:Lerp(ink, 0.5)
-                                label.TextTransparency = 1 - a * (0.6 + 0.4 * sung)
-                                label.TextStrokeColor3 = Color3.new(0, 0, 0)
-                                label.TextStrokeTransparency = 1 - a * 0.9
-                                stroke.Color = Color3.new(0, 0, 0)
-                                stroke.Thickness = g.glow * 1.3
-                                stroke.Transparency = 1 - a * 0.9
-                            elseif glow then
-                                local stroke = g.stroke
-                                stroke.Color = color
-                                stroke.Thickness = g.glow
-                                stroke.Transparency = 1 - a * (0.12 + 0.28 * sung)
-                            else
-                                g.stroke.Transparency = 1
-                            end
-                        end
-                    end
-                    sl.tr.TextTransparency = showTr and (1 - sl.alpha * lyricOp * 0.8) or 1
-                    sl.tr.TextStrokeTransparency = showTr and (1 - sl.alpha * lyricOp * 0.5) or 1
+                    animateGlyphs(sl, pos, st)
                 end
             end
         end)
@@ -105195,6 +105355,7 @@ do -- MUS
                 pcall(function() sl.part:Destroy() end)
                 pcall(function() sl.sgui:Destroy() end)
             end
+            pcall(enemyClear)
             pcall(function() gui:Destroy() end)
             local delfile_ = K.fn("delfile")
             if delfile_ then
