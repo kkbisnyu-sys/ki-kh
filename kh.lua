@@ -15993,6 +15993,11 @@ local PICKER_PATCHES = {
     -- pixels. The circle now lives in a clipping layer, the row keeps its size while a ripple runs (see freeze below), and a
     -- timer removes the ripple whatever happens to the tweens.
     local function patchRipple(lib)
+        --  Not applied any more: since the library's 2026-11-30 update its ripple grows inside the surface's own shape (a
+        --  circle that fills the shape, never leaving it) instead of a circle parented to the row, so it no longer stretches
+        --  an AutomaticSize row, which is what this patch was for (and it replaced the better version). The library is
+        --  always fetched from main/dist, so there is no older copy to support.
+        if true then return end
         local ripple = type(lib) == "table" and lib.Ripple or nil
         if type(ripple) ~= "table" or type(ripple.Emit) ~= "function" or ripple._lyFixed then return end
         ripple._lyFixed = true
@@ -104710,7 +104715,7 @@ do -- MUS
         --  Material 3 wavy progress indicator (https://m3.material.io/components/progress-indicators): the played part is a wave
         --  that runs forward while the song plays and flattens when it is paused, then a gap, the straight remaining track and
         --  the stop dot at its end. Made of short rounded segments laid along a sine curve.
-        local function makeWave(parent, width)
+        local function makeWaveLocal(parent, width)
             local THICK, AMP, LENGTH, STEP, MID = 4, 2.6, 30, 3, 8
             local holder = create("Frame", {
                 Name = "Wave", BackgroundTransparency = 1, BorderSizePixel = 0, AnchorPoint = Vector2.new(0, 0.5),
@@ -104774,6 +104779,63 @@ do -- MUS
                 dot.BackgroundColor3 = color
                 dot.BackgroundTransparency = transparency
                 dot.Visible = frac < 0.985
+            end
+            return wave
+        end
+        --  The wavy progress bar now comes from the Material 3 library (MD3.ProgressIndicator.Linear with Wavy = true: custom
+        --  colours, fading, and a flat state while paused). Same interface as the bar above, which stays as the fallback for
+        --  a library without it (or one that is not loaded yet: the library is only looked up, never downloaded, from here).
+        local function makeWave(parent, width)
+            local fallback, indicator = nil, nil
+            local lastColor, lastTrack, lastTransparency, lastPlaying
+            local function tryLibrary()
+                local lib = K.MD3 ~= nil and K.MD3._lib or nil
+                local PI = type(lib) == "table" and lib.ProgressIndicator or nil
+                if type(PI) ~= "table" or type(PI.Linear) ~= "function" then return nil end
+                local ok, obj = pcall(PI.Linear, {
+                    Wavy = true, Value = 0, Size = UDim2.fromOffset(width, 16), ZIndex = 6,
+                    Thickness = 4, Amplitude = 2.6, Wavelength = 30,
+                    Name = "Wave", Parent = parent,
+                })
+                if not ok or type(obj) ~= "table" or obj.Instance == nil or obj.SetValue == nil then return nil end
+                obj.Instance.AnchorPoint = Vector2.new(0, 0.5)
+                obj.Instance.Position = UDim2.fromScale(0, 0.5)
+                obj.Instance.Visible = false
+                K.onUnload(function() pcall(function() obj:Destroy() end) end)
+                return obj
+            end
+            local wave = {}
+            function wave.hide()
+                if indicator ~= nil then
+                    if indicator.Instance.Visible then indicator.Instance.Visible = false end
+                elseif fallback ~= nil then
+                    fallback.hide()
+                end
+            end
+            function wave.update(frac, color, trackColor, transparency, playing, dt)
+                if indicator == nil and fallback == nil then
+                    indicator = tryLibrary()
+                    if indicator == nil then fallback = makeWaveLocal(parent, width) end
+                end
+                if indicator == nil then
+                    fallback.update(frac, color, trackColor, transparency, playing, dt)
+                    return
+                end
+                local inst = indicator.Instance
+                if not inst.Visible then inst.Visible = true end
+                indicator:SetValue(frac)
+                if color ~= lastColor or trackColor ~= lastTrack then
+                    lastColor, lastTrack = color, trackColor
+                    indicator:SetColors(color, trackColor)
+                end
+                if transparency ~= lastTransparency then
+                    lastTransparency = transparency
+                    indicator:SetTransparency(transparency)
+                end
+                if playing ~= lastPlaying then
+                    lastPlaying = playing
+                    indicator:SetWaving(playing)
+                end
             end
             return wave
         end
